@@ -1,0 +1,4 @@
+Retirados de pruebas: 0 productos, 0 servicios, 0 categorías, 300 usuarios
+Catálogo: se retiraron 5000 productos de volumen
+Bitácora: se retiraron 300000 registros sintéticos (los reales se conservan)
+Estado final → productos: 1.000 · servicios: 16 · categorías: 6 · usuarios: 5 · bitácora: 544 · protección de bitácora: activa

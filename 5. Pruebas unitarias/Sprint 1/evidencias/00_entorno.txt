@@ -1,0 +1,7 @@
+EJECUCIÓN OFICIAL DE PRUEBAS · SPRINT 1 · Multipagos C&G
+Fecha: 18/11/2026 09:34:56 -0500
+Equipo: MINGW64_NT-10.0-19045 · PHP 7.4.33 Windows NT 10.0
+Base de datos: 10.4.27-MariaDB
+Servidor web: Server version: Apache/2.4.54 (Win64)
+Código: rama main · último commit 3a27591 2026-11-16 21:58:53 -0500 · cambios sin confirmar: 7 archivos
+Versión de la aplicación: 1.0.0-sprint1

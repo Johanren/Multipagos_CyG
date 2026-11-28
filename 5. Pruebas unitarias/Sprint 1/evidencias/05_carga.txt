@@ -1,0 +1,19 @@
+
+PRUEBA DE CARGA · 30 sesiones simultáneas · 2000 solicitudes
+Apertura de 30 sesiones: 22.5 s (750 ms por ingreso, incluye Argon2id)
+Duración: 30.6 s · Rendimiento: 65.5 solicitudes/s
+Latencia total  p50  435 ms · p95  699 ms · p99  854 ms · máx 1287 ms
+Errores: 0 (0.00 %)
+
+Pantalla                                              n   p50 ms   p95 ms
+index.php?r=inicio                                  328      627      854
+index.php?r=parametrizacion/categorias               61      267      445
+index.php?r=parametrizacion/categorias&a=ver         82      460      621
+index.php?r=parametrizacion/productos               548      440      609
+index.php?r=parametrizacion/productos&a=datos       288      373      550
+index.php?r=parametrizacion/productos&a=ver          71      305      469
+index.php?r=parametrizacion/servicios               196      366      506
+index.php?r=seguridad/bitacora                      357      458      647
+index.php?r=seguridad/usuarios                       69      324      474
+
+CUMPLE el requisito no funcional: p95 < 3 s y 0 errores
