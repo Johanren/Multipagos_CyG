@@ -1,0 +1,82 @@
+
+PRUEBAS UNITARIAS · MULTIPAGOS C&G · SPRINT 1
+
+Utilidades y formato COP (RN-GEN-06)
+  ✔ PU-UT-01  money() usa separador de miles y sin decimales (0 ms)
+  ✔ PU-UT-02  parse_money() acepta formatos válidos (0 ms)
+  ✔ PU-UT-03  parse_money() rechaza texto, negativos y decimales (0 ms)
+  ✔ PU-UT-04  parse_entero() solo enteros no negativos (0 ms)
+  ✔ PU-UT-05  e() escapa HTML (anti-XSS) (0 ms)
+  ✔ PU-UT-06  limpiar_texto() elimina caracteres de control y UTF-8 inválido (0 ms)
+  ✔ PU-UT-07  estado_stock() clasifica reponer / en mínimo / disponible (RN-INV-04) (0 ms)
+
+Validaciones de formulario (10.1)
+  ✔ PU-VA-01  Campo obligatorio y longitud máxima (0 ms)
+  ✔ PU-VA-02  Longitud cuenta caracteres con tilde como uno solo (0 ms)
+  ✔ PU-VA-03  Lista cerrada de opciones (0 ms)
+
+Política de contraseñas
+  ✔ PU-PW-01  Rechaza contraseñas débiles (0 ms)
+  ✔ PU-PW-02  Rechaza contraseña que contiene el usuario (0 ms)
+  ✔ PU-PW-03  Acepta contraseña fuerte (0 ms)
+  ✔ PU-PW-05  Las claves temporales cumplen la política (200 muestras) y no se repiten (7 ms)
+  ✔ PU-PW-06  Hash con Argon2id/bcrypt y sal única (918 ms)
+
+Autenticación y bloqueos
+  ✔ PU-AU-01  Ingreso correcto crea sesión y registra en bitácora (639 ms)
+  ✔ PU-AU-02  Ingreso con clave errada falla con mensaje genérico (318 ms)
+  ✔ PU-AU-03  Usuario inexistente da el mismo mensaje (no revela cuentas) (313 ms)
+  ✔ PU-AU-04  Usuario inactivo no puede ingresar (311 ms)
+  ✔ PU-AU-05  5 fallos seguidos bloquean la cuenta aunque luego se use la clave correcta (1559 ms)
+  ✔ PU-AU-06  Límite por IP: 20 fallos en 15 min bloquean la IP (27 ms)
+  ✔ PU-AU-07  El ingreso exitoso reinicia el contador de fallos (625 ms)
+  ✔ PU-AU-08  Un usuario desactivado pierde la sesión en la siguiente solicitud (6 ms)
+  ✔ PU-AU-10  Cambio de contraseña: verifica la actual y quita la marca de temporal (1240 ms)
+  ✔ PU-AU-11  Si la contraseña se restablece en otra parte, la sesión abierta se cierra (310 ms)
+
+Sesión: expiración y protección (13.1 Seguridad)
+  ✔ PU-SE-01  La sesión se cierra tras 30 minutos de inactividad (9 ms)
+  ✔ PU-SE-02  Con actividad reciente la sesión se mantiene (8 ms)
+  ✔ PU-SE-03  La sesión se cierra al superar la duración máxima (10 h) (8 ms)
+  ✔ PU-SE-04  Una cookie robada usada desde otro navegador no sirve (11 ms)
+
+Reglas de negocio transversales del Sprint 1
+  ✔ PU-RN-01  RN-INV-08: valor del inventario = existencias × costo (solo activos) (7 ms)
+  ✔ PU-RN-02  RN-GEN-05: el código numérico admite hasta 10 dígitos y no se repite (11 ms)
+  ✔ PU-RN-03  RN-GEN-06: los importes se guardan como enteros (sin decimales) (23 ms)
+  ✔ PU-RN-04  RN-GEN-07: cada operación guarda fecha/hora del servidor (zona Bogotá) (2 ms)
+
+Protección CSRF y doble envío
+  ✔ PU-CS-01  Solicitud sin token se rechaza (0 ms)
+  ✔ PU-CS-02  Token válido + nonce se acepta una sola vez (0 ms)
+  ✔ PU-CS-03  Token alterado se rechaza (0 ms)
+  ✔ PU-CS-04  Origen de otro sitio se rechaza aunque el token sea válido (0 ms)
+  ✔ PU-CS-05  La lista de nonces no crece sin límite (2 ms)
+
+Roles, permisos y módulos (matriz 2.2)
+  ✔ PU-PE-01  Administrador puede todo en módulos disponibles (2 ms)
+  ✔ PU-PE-02  Cajero consulta catálogos pero no los edita ni administra seguridad (3 ms)
+  ✔ PU-PE-03  Auditoría solo consulta (incluida la bitácora) (2 ms)
+  ✔ PU-PE-06  Acción desconocida se niega (1 ms)
+
+Bitácora de auditoría (RN-GEN-07)
+  ✔ PU-BI-01  Registra usuario, IP, acción y diferencias (2 ms)
+  ✔ PU-BI-02  La base de datos impide modificar registros de bitácora (0 ms)
+  ✔ PU-BI-03  La base de datos impide borrar registros de bitácora (0 ms)
+  ✔ PU-BI-04  diff() solo reporta campos cambiados (0 ms)
+
+Parametrización: catálogo (RF-PAR / RN-GEN-05)
+  ✔ PU-PA-01  Carga inicial: 5 categorías unificadas (0 ms)
+  ✔ PU-PA-02  Carga inicial: 5 servicios de papelería con precio y billeteras en $0 (1 ms)
+  ✔ PU-PA-03  SKU consecutivo por categoría (LLA-012 tras 11 llaveros) (2 ms)
+  ✔ PU-PA-04  siguienteSku() exige transacción (0 ms)
+  ✔ PU-PA-05  Códigos y nombres únicos en base de datos (3 ms)
+  ✔ PU-PA-06  El tipo de servicio solo admite Billetera o Papelería (modo estricto) (0 ms)
+  ✔ PU-PA-07  Valores monetarios negativos son rechazados por la base de datos (0 ms)
+  ✔ PU-PA-08  Transacción atómica: si falla, no queda nada guardado (2 ms)
+
+Instalador y scripts SQL
+  ✔ PU-IN-01  Los scripts SQL se dividen respetando DELIMITER (1 ms)
+  ✔ PU-IN-02  El script de datos iniciales es idempotente (re-ejecutable) (179 ms)
+
+Resultado: 56/56 pruebas superadas, 0 fallidas · 6.9 s

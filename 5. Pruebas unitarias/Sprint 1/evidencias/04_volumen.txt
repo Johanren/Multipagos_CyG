@@ -1,0 +1,4 @@
+Productos: +5000
+Usuarios: +300
+Bitácora: +300000
+Totales → productos: 6.000 · usuarios: 305 · bitácora: 300.514 (137.6 s)

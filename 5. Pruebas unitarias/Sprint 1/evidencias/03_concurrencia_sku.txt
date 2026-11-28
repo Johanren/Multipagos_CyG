@@ -1,0 +1,4 @@
+
+CONCURRENCIA DE SKU · 24 procesos × 40 productos simultáneos (2.5 s)
+Registros esperados: 960 · guardados: 960 · SKU únicos: 960 · último consecutivo: CON-960
+CUMPLE: sin duplicados, sin pérdidas y consecutivo sin huecos

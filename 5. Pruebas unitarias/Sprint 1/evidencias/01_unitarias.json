@@ -1,0 +1,458 @@
+{
+ "titulo": "PRUEBAS UNITARIAS · MULTIPAGOS C&G · SPRINT 1",
+ "fecha": "2026-11-18T09:35:08-05:00",
+ "total": 56,
+ "ok": 56,
+ "fallidas": 0,
+ "segundos": 6.9,
+ "casos": [
+  {
+   "id": "PU-UT-01",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "money() usa separador de miles y sin decimales",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-UT-02",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "parse_money() acepta formatos válidos",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-UT-03",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "parse_money() rechaza texto, negativos y decimales",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-UT-04",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "parse_entero() solo enteros no negativos",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-UT-05",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "e() escapa HTML (anti-XSS)",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-UT-06",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "limpiar_texto() elimina caracteres de control y UTF-8 inválido",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-UT-07",
+   "grupo": "Utilidades y formato COP (RN-GEN-06)",
+   "caso": "estado_stock() clasifica reponer / en mínimo / disponible (RN-INV-04)",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-VA-01",
+   "grupo": "Validaciones de formulario (10.1)",
+   "caso": "Campo obligatorio y longitud máxima",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-VA-02",
+   "grupo": "Validaciones de formulario (10.1)",
+   "caso": "Longitud cuenta caracteres con tilde como uno solo",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-VA-03",
+   "grupo": "Validaciones de formulario (10.1)",
+   "caso": "Lista cerrada de opciones",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PW-01",
+   "grupo": "Política de contraseñas",
+   "caso": "Rechaza contraseñas débiles",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PW-02",
+   "grupo": "Política de contraseñas",
+   "caso": "Rechaza contraseña que contiene el usuario",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PW-03",
+   "grupo": "Política de contraseñas",
+   "caso": "Acepta contraseña fuerte",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PW-05",
+   "grupo": "Política de contraseñas",
+   "caso": "Las claves temporales cumplen la política (200 muestras) y no se repiten",
+   "ok": true,
+   "ms": 8,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PW-06",
+   "grupo": "Política de contraseñas",
+   "caso": "Hash con Argon2id/bcrypt y sal única",
+   "ok": true,
+   "ms": 919,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-01",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Ingreso correcto crea sesión y registra en bitácora",
+   "ok": true,
+   "ms": 640,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-02",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Ingreso con clave errada falla con mensaje genérico",
+   "ok": true,
+   "ms": 318,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-03",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Usuario inexistente da el mismo mensaje (no revela cuentas)",
+   "ok": true,
+   "ms": 313,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-04",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Usuario inactivo no puede ingresar",
+   "ok": true,
+   "ms": 312,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-05",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "5 fallos seguidos bloquean la cuenta aunque luego se use la clave correcta",
+   "ok": true,
+   "ms": 1559,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-06",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Límite por IP: 20 fallos en 15 min bloquean la IP",
+   "ok": true,
+   "ms": 28,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-07",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "El ingreso exitoso reinicia el contador de fallos",
+   "ok": true,
+   "ms": 625,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-08",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Un usuario desactivado pierde la sesión en la siguiente solicitud",
+   "ok": true,
+   "ms": 6,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-10",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Cambio de contraseña: verifica la actual y quita la marca de temporal",
+   "ok": true,
+   "ms": 1241,
+   "detalle": ""
+  },
+  {
+   "id": "PU-AU-11",
+   "grupo": "Autenticación y bloqueos",
+   "caso": "Si la contraseña se restablece en otra parte, la sesión abierta se cierra",
+   "ok": true,
+   "ms": 310,
+   "detalle": ""
+  },
+  {
+   "id": "PU-SE-01",
+   "grupo": "Sesión: expiración y protección (13.1 Seguridad)",
+   "caso": "La sesión se cierra tras 30 minutos de inactividad",
+   "ok": true,
+   "ms": 10,
+   "detalle": ""
+  },
+  {
+   "id": "PU-SE-02",
+   "grupo": "Sesión: expiración y protección (13.1 Seguridad)",
+   "caso": "Con actividad reciente la sesión se mantiene",
+   "ok": true,
+   "ms": 8,
+   "detalle": ""
+  },
+  {
+   "id": "PU-SE-03",
+   "grupo": "Sesión: expiración y protección (13.1 Seguridad)",
+   "caso": "La sesión se cierra al superar la duración máxima (10 h)",
+   "ok": true,
+   "ms": 8,
+   "detalle": ""
+  },
+  {
+   "id": "PU-SE-04",
+   "grupo": "Sesión: expiración y protección (13.1 Seguridad)",
+   "caso": "Una cookie robada usada desde otro navegador no sirve",
+   "ok": true,
+   "ms": 11,
+   "detalle": ""
+  },
+  {
+   "id": "PU-RN-01",
+   "grupo": "Reglas de negocio transversales del Sprint 1",
+   "caso": "RN-INV-08: valor del inventario = existencias × costo (solo activos)",
+   "ok": true,
+   "ms": 8,
+   "detalle": ""
+  },
+  {
+   "id": "PU-RN-02",
+   "grupo": "Reglas de negocio transversales del Sprint 1",
+   "caso": "RN-GEN-05: el código numérico admite hasta 10 dígitos y no se repite",
+   "ok": true,
+   "ms": 11,
+   "detalle": ""
+  },
+  {
+   "id": "PU-RN-03",
+   "grupo": "Reglas de negocio transversales del Sprint 1",
+   "caso": "RN-GEN-06: los importes se guardan como enteros (sin decimales)",
+   "ok": true,
+   "ms": 23,
+   "detalle": ""
+  },
+  {
+   "id": "PU-RN-04",
+   "grupo": "Reglas de negocio transversales del Sprint 1",
+   "caso": "RN-GEN-07: cada operación guarda fecha/hora del servidor (zona Bogotá)",
+   "ok": true,
+   "ms": 2,
+   "detalle": ""
+  },
+  {
+   "id": "PU-CS-01",
+   "grupo": "Protección CSRF y doble envío",
+   "caso": "Solicitud sin token se rechaza",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-CS-02",
+   "grupo": "Protección CSRF y doble envío",
+   "caso": "Token válido + nonce se acepta una sola vez",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-CS-03",
+   "grupo": "Protección CSRF y doble envío",
+   "caso": "Token alterado se rechaza",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-CS-04",
+   "grupo": "Protección CSRF y doble envío",
+   "caso": "Origen de otro sitio se rechaza aunque el token sea válido",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-CS-05",
+   "grupo": "Protección CSRF y doble envío",
+   "caso": "La lista de nonces no crece sin límite",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PE-01",
+   "grupo": "Roles, permisos y módulos (matriz 2.2)",
+   "caso": "Administrador puede todo en módulos disponibles",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PE-02",
+   "grupo": "Roles, permisos y módulos (matriz 2.2)",
+   "caso": "Cajero consulta catálogos pero no los edita ni administra seguridad",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PE-03",
+   "grupo": "Roles, permisos y módulos (matriz 2.2)",
+   "caso": "Auditoría solo consulta (incluida la bitácora)",
+   "ok": true,
+   "ms": 2,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PE-06",
+   "grupo": "Roles, permisos y módulos (matriz 2.2)",
+   "caso": "Acción desconocida se niega",
+   "ok": true,
+   "ms": 2,
+   "detalle": ""
+  },
+  {
+   "id": "PU-BI-01",
+   "grupo": "Bitácora de auditoría (RN-GEN-07)",
+   "caso": "Registra usuario, IP, acción y diferencias",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-BI-02",
+   "grupo": "Bitácora de auditoría (RN-GEN-07)",
+   "caso": "La base de datos impide modificar registros de bitácora",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-BI-03",
+   "grupo": "Bitácora de auditoría (RN-GEN-07)",
+   "caso": "La base de datos impide borrar registros de bitácora",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-BI-04",
+   "grupo": "Bitácora de auditoría (RN-GEN-07)",
+   "caso": "diff() solo reporta campos cambiados",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-01",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "Carga inicial: 5 categorías unificadas",
+   "ok": true,
+   "ms": 1,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-02",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "Carga inicial: 5 servicios de papelería con precio y billeteras en $0",
+   "ok": true,
+   "ms": 2,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-03",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "SKU consecutivo por categoría (LLA-012 tras 11 llaveros)",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-04",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "siguienteSku() exige transacción",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-05",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "Códigos y nombres únicos en base de datos",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-06",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "El tipo de servicio solo admite Billetera o Papelería (modo estricto)",
+   "ok": true,
+   "ms": 1,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-07",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "Valores monetarios negativos son rechazados por la base de datos",
+   "ok": true,
+   "ms": 0,
+   "detalle": ""
+  },
+  {
+   "id": "PU-PA-08",
+   "grupo": "Parametrización: catálogo (RF-PAR / RN-GEN-05)",
+   "caso": "Transacción atómica: si falla, no queda nada guardado",
+   "ok": true,
+   "ms": 3,
+   "detalle": ""
+  },
+  {
+   "id": "PU-IN-01",
+   "grupo": "Instalador y scripts SQL",
+   "caso": "Los scripts SQL se dividen respetando DELIMITER",
+   "ok": true,
+   "ms": 1,
+   "detalle": ""
+  },
+  {
+   "id": "PU-IN-02",
+   "grupo": "Instalador y scripts SQL",
+   "caso": "El script de datos iniciales es idempotente (re-ejecutable)",
+   "ok": true,
+   "ms": 180,
+   "detalle": ""
+  }
+ ]
+}

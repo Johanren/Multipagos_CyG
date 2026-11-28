@@ -1,0 +1,514 @@
+{
+ "titulo": "PRUEBAS DE INTEGRACIÓN Y SEGURIDAD (HTTP) · MULTIPAGOS C&G · SPRINT 1",
+ "fecha": "2026-11-18T09:35:35-05:00",
+ "total": 63,
+ "ok": 63,
+ "fallidas": 0,
+ "segundos": 22.9,
+ "casos": [
+  {
+   "id": "PI-SV-01",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Encabezados de seguridad (CSP, anti-clickjacking, nosniff, no-store)",
+   "ok": true,
+   "ms": 12,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-02",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Cookie de sesión HttpOnly, SameSite=Strict y limitada a la ruta de la app",
+   "ok": true,
+   "ms": 10,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-03",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Archivos internos no son accesibles por web",
+   "ok": true,
+   "ms": 42,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-04",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Sin listado de directorios",
+   "ok": true,
+   "ms": 5,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-05",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Métodos no permitidos y rutas inexistentes",
+   "ok": true,
+   "ms": 48,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-01",
+   "grupo": "Autenticación y sesión",
+   "caso": "Sin sesión, cualquier página redirige al ingreso",
+   "ok": true,
+   "ms": 27,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-02",
+   "grupo": "Autenticación y sesión",
+   "caso": "Ingreso sin token CSRF es rechazado",
+   "ok": true,
+   "ms": 31,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-03",
+   "grupo": "Autenticación y sesión",
+   "caso": "Clave errada: mensaje genérico, sin sesión",
+   "ok": true,
+   "ms": 1213,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-04",
+   "grupo": "Autenticación y sesión",
+   "caso": "Ingreso correcto lleva al panel principal",
+   "ok": true,
+   "ms": 22,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-05",
+   "grupo": "Autenticación y sesión",
+   "caso": "Fijación de sesión: el identificador cambia al ingresar",
+   "ok": true,
+   "ms": 716,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-06",
+   "grupo": "Autenticación y sesión",
+   "caso": "Identificador de sesión inventado por un atacante es descartado",
+   "ok": true,
+   "ms": 11,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-07",
+   "grupo": "Autenticación y sesión",
+   "caso": "Cerrar sesión solo por POST con token; la cookie vieja deja de servir",
+   "ok": true,
+   "ms": 784,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-08",
+   "grupo": "Autenticación y sesión",
+   "caso": "Bloqueo de cuenta tras 5 intentos (fuerza bruta)",
+   "ok": true,
+   "ms": 5755,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-10",
+   "grupo": "Autenticación y sesión",
+   "caso": "Restablecer la contraseña de alguien cierra sus sesiones abiertas",
+   "ok": true,
+   "ms": 1367,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-01",
+   "grupo": "Autorización por rol",
+   "caso": "Cajero: sin acceso a Seguridad (ni en menú ni por URL)",
+   "ok": true,
+   "ms": 54,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-02",
+   "grupo": "Autorización por rol",
+   "caso": "Cajero: consulta productos pero no crea ni edita",
+   "ok": true,
+   "ms": 80,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-03",
+   "grupo": "Autorización por rol",
+   "caso": "Cajero: un POST directo (sin pasar por la pantalla) también se bloquea",
+   "ok": true,
+   "ms": 34,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-04",
+   "grupo": "Autorización por rol",
+   "caso": "Auditoría: ve la bitácora pero no puede registrar",
+   "ok": true,
+   "ms": 718,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-05",
+   "grupo": "Autorización por rol",
+   "caso": "Los accesos denegados quedan en la bitácora",
+   "ok": true,
+   "ms": 2,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-01",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "POST sin tokens: rechazado (403) y no se guarda nada",
+   "ok": true,
+   "ms": 15,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-02",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "POST desde otro sitio (Origin ajeno) es rechazado aunque tenga token",
+   "ok": true,
+   "ms": 37,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-03",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "Doble envío del mismo formulario registra una sola vez",
+   "ok": true,
+   "ms": 74,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-04",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "CA-02: servicio sin nombre ni tipo no se guarda e informa los campos",
+   "ok": true,
+   "ms": 27,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-05",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "Papelería exige precio > 0; texto y negativos en precio se rechazan",
+   "ok": true,
+   "ms": 110,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-06",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "Longitudes máximas: nombre de 101 caracteres se rechaza",
+   "ok": true,
+   "ms": 26,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-01",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "XSS almacenado: el nombre malicioso se muestra escapado",
+   "ok": true,
+   "ms": 83,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-02",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "XSS reflejado en filtros de búsqueda",
+   "ok": true,
+   "ms": 14,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-03",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "Inyección SQL en filtros: sin error y sin filtrar datos",
+   "ok": true,
+   "ms": 67,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-04",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "Parámetros numéricos manipulados no rompen la app",
+   "ok": true,
+   "ms": 84,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-05",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "Campos de tipo arreglo inesperado no generan errores",
+   "ok": true,
+   "ms": 26,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-01",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "El listado entrega como máximo 100 registros por bloque",
+   "ok": true,
+   "ms": 19,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-02",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "El bloque 1 empieza en el registro 101 (página 11)",
+   "ok": true,
+   "ms": 18,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-03",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "La página inicial no trae más de 100 productos",
+   "ok": true,
+   "ms": 21,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-04",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Búsqueda en la base de datos por código",
+   "ok": true,
+   "ms": 19,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-05",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Los datos incrustados no permiten cerrar la etiqueta script (XSS)",
+   "ok": true,
+   "ms": 18,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-06",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Servicios y detalle de categoría también van por bloques",
+   "ok": true,
+   "ms": 27,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-07",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Un bloque fuera de rango responde vacío sin error",
+   "ok": true,
+   "ms": 13,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-01",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "En modal el formulario llega sin el marco de la página",
+   "ok": true,
+   "ms": 12,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-02",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Guardar desde el modal responde JSON con el aviso (sin recargar)",
+   "ok": true,
+   "ms": 30,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-03",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "En modal los errores de validación vuelven en el mismo formulario",
+   "ok": true,
+   "ms": 26,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-04",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "En modal, el doble envío responde JSON sin duplicar",
+   "ok": true,
+   "ms": 41,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-05",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "El encabezado de modal no salta la seguridad (sin token sigue rechazado)",
+   "ok": true,
+   "ms": 14,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-06",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Permisos siguen aplicando en modal (auditor no puede crear)",
+   "ok": true,
+   "ms": 14,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-01",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "CA-01: crear servicio asigna código único y aparece en el listado",
+   "ok": true,
+   "ms": 61,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-02",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "CA-03: editar servicio conserva el código y deja rastro antes/después",
+   "ok": true,
+   "ms": 49,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-03",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Servicio de Billetera guarda precio $0 (se calcula por tarifa)",
+   "ok": true,
+   "ms": 48,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-04",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Nombre duplicado de servicio se rechaza",
+   "ok": true,
+   "ms": 30,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-05",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Producto: SKU consecutivo y se conserva al cambiar de categoría",
+   "ok": true,
+   "ms": 111,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-06",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Producto con precio menor al costo: se guarda con advertencia",
+   "ok": true,
+   "ms": 49,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-07",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Categoría inactiva no se puede asignar a productos nuevos",
+   "ok": true,
+   "ms": 31,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-08",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "CA-12: alerta de reposición cuando stock = mínimo",
+   "ok": true,
+   "ms": 22,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-01",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-GEN-01: código y campos calculados son de solo lectura",
+   "ok": true,
+   "ms": 15,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-02",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-GEN-01: el servidor ignora intentos de forzar código o stock actual",
+   "ok": true,
+   "ms": 94,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-03",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-GEN-04: crear, editar y activar/desactivar piden confirmación",
+   "ok": true,
+   "ms": 133,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-04",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-INV-08: el panel muestra el valor del inventario a costo de adquisición",
+   "ok": true,
+   "ms": 20,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-05",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-INV-04 / CA-12: el panel alerta productos en o bajo el mínimo",
+   "ok": true,
+   "ms": 19,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-06",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-INV-07: existencias por categoría y por producto",
+   "ok": true,
+   "ms": 48,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-01",
+   "grupo": "Administración de usuarios",
+   "caso": "Crear usuario muestra la clave temporal una sola vez",
+   "ok": true,
+   "ms": 377,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-02",
+   "grupo": "Administración de usuarios",
+   "caso": "Con clave temporal el sistema obliga a cambiarla antes de usarlo",
+   "ok": true,
+   "ms": 1731,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-03",
+   "grupo": "Administración de usuarios",
+   "caso": "El administrador no puede desactivarse a sí mismo",
+   "ok": true,
+   "ms": 67,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-04",
+   "grupo": "Administración de usuarios",
+   "caso": "Desactivar un usuario cierra su sesión activa",
+   "ok": true,
+   "ms": 849,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-05",
+   "grupo": "Administración de usuarios",
+   "caso": "Cambiar permisos de un rol aplica de inmediato",
+   "ok": true,
+   "ms": 174,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-06",
+   "grupo": "Administración de usuarios",
+   "caso": "El rol Administrador no se puede modificar",
+   "ok": true,
+   "ms": 16,
+   "detalle": ""
+  }
+ ]
+}
