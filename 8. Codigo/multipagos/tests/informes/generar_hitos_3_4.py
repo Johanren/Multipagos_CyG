@@ -1,14 +1,14 @@
-"""Documento técnico de los Hitos 7 y 8 y Acta 003 de aprobación.
+"""Documento técnico de los Hitos 3 y 4 y Acta 003 de aprobación.
 
-  Hito 7. Diseño técnico: modelo E-R, diccionario de datos, matriz de roles
-  Hito 8. Ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en hosting
+  Hito 3. Diseño técnico: modelo E-R, diccionario de datos, matriz de roles
+  Hito 4. Ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en hosting
 
 Toma el formato del Acta 002 (logos, títulos, tablas) y los datos reales de la base
 DEV (information_schema). Salidas:
-  13. Diseño técnico/Documento_Tecnico_Hitos_7_y_8_Multipagos_CyG.docx
+  13. Diseño técnico/Documento_Tecnico_Hitos_3_y_4_Multipagos_CyG.docx
   13. Diseño técnico/Modelo_ER_Multipagos_CyG.png
-  10. Actas/Acta_003_Aprobacion_Hitos_7_y_8_Multipagos_CyG_27112026.docx
-  python tests/informes/generar_hitos_7_8.py
+  10. Actas/Acta_003_Aprobacion_Hitos_3_y_4_Multipagos_CyG_27112026.docx
+  python tests/informes/generar_hitos_3_4.py
 """
 import copy
 import os
@@ -29,12 +29,12 @@ from docx_util import reemplazar_parrafo
 RAIZ = r'C:\xampp\htdocs\harol_soft'
 PLANTILLA = os.path.join(RAIZ, '10. Actas', 'Acta_Aprobacion_Documento_Funcional_Multipagos_CyG_20112026.docx')
 CARPETA = os.path.join(RAIZ, '13. Diseño técnico')
-DOC = os.path.join(CARPETA, 'Documento_Tecnico_Hitos_7_y_8_Multipagos_CyG.docx')
+DOC = os.path.join(CARPETA, 'Documento_Tecnico_Hitos_3_y_4_Multipagos_CyG.docx')
 ER = os.path.join(CARPETA, 'Modelo_ER_Multipagos_CyG.png')
 BD_DOCS = os.path.join(RAIZ, '9. Base de datos')
 ER_PDF = os.path.join(BD_DOCS, 'Modelo_ER_Multipagos_CyG.pdf')
-H7 = os.path.join(BD_DOCS, 'Diseno_Tecnico_Hito7_Modelo_de_Datos_Multipagos_CyG.docx')
-ACTA = os.path.join(RAIZ, '10. Actas', 'Acta_003_Aprobacion_Hitos_7_y_8_Multipagos_CyG_27112026.docx')
+H7 = os.path.join(BD_DOCS, 'Diseno_Tecnico_Hito3_Modelo_de_Datos_Multipagos_CyG.docx')
+ACTA = os.path.join(RAIZ, '10. Actas', 'Acta_003_Aprobacion_Hitos_3_y_4_Multipagos_CyG_27112026.docx')
 FECHA, FECHA_TXT = '27/11/2026', '27 de noviembre de 2026'
 MYSQL = r'C:\xampp\mysql\bin\mysql.exe'
 BD = 'multipagos_cyg'
@@ -327,10 +327,10 @@ os.makedirs(CARPETA, exist_ok=True)
 os.makedirs(BD_DOCS, exist_ok=True)
 subprocess.run([sys.executable, '-X', 'utf8', os.path.join(AQUI, 'diagrama_er_pdf.py'), ER_PDF, ER], check=True)
 d = Plantilla()
-d.titulo('DOCUMENTO TÉCNICO – HITOS 7 Y 8', 'Sistema de Gestión Operativa – Multipagos C&G')
+d.titulo('DOCUMENTO TÉCNICO – HITOS 3 Y 4', 'Sistema de Gestión Operativa – Multipagos C&G')
 d.datos([
     ('Documento', 'Diseño técnico, ambientes y repositorio del sistema'),
-    ('Hitos del cronograma', 'Hito 7. Diseño técnico: modelo E-R, diccionario de datos, matriz de roles · Hito 8. Ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en hosting'),
+    ('Hitos del cronograma (Anexo 2)', 'Hito 3. Diseño técnico: modelo E-R, diccionario de datos, matriz de roles · Hito 4. Ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en hosting'),
     ('Versión y fecha', 'Versión 1.0 – ' + FECHA_TXT),
     ('Base funcional', 'Documento Funcional de Requerimientos v1.2 (aprobado en el Acta 002 del 20/11/2026)'),
     ('Partes', 'Contratante: Multipagos CyG  |  Contratista: Creativa Publicidad & Tecnología'),
@@ -338,11 +338,11 @@ d.datos([
 
 d.h('1. Objeto y alcance')
 d.p('Este documento describe el diseño técnico del Sistema de Gestión Operativa Multipagos C&G y la forma en que están organizados sus '
-    'ambientes de trabajo. La Parte A corresponde al Hito 7 (modelo entidad-relación, diccionario de datos y matriz de roles) y la '
-    'Parte B al Hito 8 (ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en el hosting). Los datos del modelo se tomaron '
+    'ambientes de trabajo. La Parte A corresponde al Hito 3 (modelo entidad-relación, diccionario de datos y matriz de roles) y la '
+    'Parte B al Hito 4 (ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en el hosting). Los datos del modelo se tomaron '
     'directamente de la base de datos del sistema, por lo que corresponden a lo construido.')
 
-d.h('PARTE A – HITO 7. DISEÑO TÉCNICO')
+d.h('PARTE A – HITO 3. DISEÑO TÉCNICO')
 d.h('2. Arquitectura general')
 d.vinetas([
     'Aplicación web en PHP 7.4 con controlador frontal, sin dependencias externas, servida por Apache; base de datos MariaDB 10.4 (motor InnoDB, juego de caracteres utf8mb4).',
@@ -355,7 +355,7 @@ d.vinetas([
 
 modelo(d, 3)
 
-d.h('PARTE B – HITO 8. AMBIENTES, REPOSITORIO Y HOSTING')
+d.h('PARTE B – HITO 4. AMBIENTES, REPOSITORIO Y HOSTING')
 d.h('6. Ambiente de desarrollo')
 d.tabla([3000, 6355], ['Elemento', 'Detalle'], [
     ['Equipo y servidor local', 'XAMPP en Windows 10: Apache 2.4.54, PHP 7.4.33 y MariaDB 10.4.27'],
@@ -420,18 +420,18 @@ d.vinetas([
 ])
 d.guardar(DOC)
 
-# ------------------------------------------------------------------ documento del Hito 7 (9. Base de datos)
+# ------------------------------------------------------------------ documento del Hito 3 (9. Base de datos)
 h = Plantilla()
-h.titulo('DISEÑO TÉCNICO – HITO 7', 'Modelo entidad-relación, diccionario de datos y matriz de roles · Multipagos C&G')
+h.titulo('DISEÑO TÉCNICO – HITO 3', 'Modelo entidad-relación, diccionario de datos y matriz de roles · Multipagos C&G')
 h.datos([
-    ('Documento', 'Modelo de datos y matriz de roles del sistema (Hito 7 del cronograma)'),
+    ('Documento', 'Modelo de datos y matriz de roles del sistema (Hito 3 del cronograma)'),
     ('Contenido', '1. Objeto · 2. Modelo entidad-relación · 3. Diccionario de datos · 4. Matriz de roles y permisos'),
     ('Versión y fecha', 'Versión 1.0 – ' + FECHA_TXT),
     ('Base funcional', 'Documento Funcional de Requerimientos v1.2 (aprobado en el Acta 002 del 20/11/2026)'),
     ('Archivos de apoyo', 'Modelo_ER_Multipagos_CyG.pdf (diagrama ampliable) y Diccionario_de_Datos_Multipagos_CyG.xlsx (consulta con filtros)'),
 ])
 h.h('1. Objeto')
-h.p('Este documento reúne en un solo lugar los tres entregables del Hito 7: el modelo entidad-relación (cómo se relacionan las tablas), '
+h.p('Este documento reúne en un solo lugar los tres entregables del Hito 3: el modelo entidad-relación (cómo se relacionan las tablas), '
     'el diccionario de datos (qué guarda cada campo) y la matriz de roles (qué puede hacer cada usuario). Los datos se tomaron directamente '
     'de la base de datos del sistema, por lo que corresponden exactamente a lo construido. Los cuatro ambientes (DEV, QA, UAT y producción) '
     'usan esta misma estructura, cada uno con sus propias tablas.')
@@ -440,24 +440,24 @@ h.guardar(H7)
 
 # ------------------------------------------------------------------ acta 003
 a = Plantilla()
-a.titulo('ACTA # 003 - APROBACIÓN HITOS 7 Y 8', 'Sistema de Gestión Operativa – Multipagos C&G')
+a.titulo('ACTA # 003 - APROBACIÓN HITOS 3 Y 4', 'Sistema de Gestión Operativa – Multipagos C&G')
 a.datos([
-    ('Documento objeto de aprobación', 'Documento_Tecnico_Hitos_7_y_8_Multipagos_CyG (versión 1.0 – ' + FECHA_TXT + ')'),
-    ('Hitos del cronograma', 'Hito 7. Diseño técnico: modelo E-R, diccionario de datos, matriz de roles · Hito 8. Ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en hosting'),
+    ('Documento objeto de aprobación', 'Documento_Tecnico_Hitos_3_y_4_Multipagos_CyG (versión 1.0 – ' + FECHA_TXT + ')'),
+    ('Hitos del cronograma (Anexo 2)', 'Hito 3. Diseño técnico: modelo E-R, diccionario de datos, matriz de roles · Hito 4. Ambiente de desarrollo, repositorio Git y ambientes UAT/PROD en hosting'),
     ('Fecha del acta', FECHA_TXT),
     ('Partes', 'Contratante: Multipagos CyG  |  Contratista: Creativa Publicidad & Tecnología'),
 ])
 a.h('1. Objeto del acta')
-a.p('Por medio de la presente acta, las partes dejan constancia de la revisión y aprobación de los entregables de los Hitos 7 y 8 del '
+a.p('Por medio de la presente acta, las partes dejan constancia de la revisión y aprobación de los entregables de los Hitos 3 y 4 del '
     'cronograma del proyecto (Anexo 2 del contrato), descritos en el Documento Técnico versión 1.0, que hace parte integral de esta acta.')
 a.h('2. Entregables revisados')
 a.tabla([1600, 3600, 4155], ['Hito', 'Entregable', 'Evidencia'], [
-    ['Hito 7', 'Modelo entidad-relación', 'Diseño Técnico Hito 7 (sección 2) y Modelo_ER_Multipagos_CyG.pdf en «9. Base de datos» (%d tablas, %d relaciones)' % (len(TABLAS), len(FK))],
-    ['Hito 7', 'Diccionario de datos', 'Diseño Técnico Hito 7 (sección 3) y Diccionario_de_Datos_Multipagos_CyG.xlsx en «9. Base de datos»'],
-    ['Hito 7', 'Matriz de roles y permisos', 'Diseño Técnico Hito 7 (sección 4): Administrador, Cajero y Auditoría por módulo; consola del propietario'],
-    ['Hito 8', 'Ambiente de desarrollo', 'Documento Técnico, sección 6; pruebas automáticas ejecutadas'],
-    ['Hito 8', 'Repositorio Git', 'Documento Técnico, sección 7; ' + REPO],
-    ['Hito 8', 'Ambientes UAT y PROD en hosting', 'Documento Técnico, secciones 8 a 10; ambientes DEV, QA, UAT y PROD administrados desde la consola'],
+    ['Hito 3', 'Modelo entidad-relación', 'Diseño Técnico Hito 3 (sección 2) y Modelo_ER_Multipagos_CyG.pdf en «9. Base de datos» (%d tablas, %d relaciones)' % (len(TABLAS), len(FK))],
+    ['Hito 3', 'Diccionario de datos', 'Diseño Técnico Hito 3 (sección 3) y Diccionario_de_Datos_Multipagos_CyG.xlsx en «9. Base de datos»'],
+    ['Hito 3', 'Matriz de roles y permisos', 'Diseño Técnico Hito 3 (sección 4): Administrador, Cajero y Auditoría por módulo; consola del propietario'],
+    ['Hito 4', 'Ambiente de desarrollo', 'Documento Técnico, sección 6; pruebas automáticas ejecutadas'],
+    ['Hito 4', 'Repositorio Git', 'Documento Técnico, sección 7; ' + REPO],
+    ['Hito 4', 'Ambientes UAT y PROD en hosting', 'Documento Técnico, secciones 8 a 10; ambientes DEV, QA, UAT y PROD administrados desde la consola'],
 ])
 a.h('3. Condiciones y control de cambios')
 a.vinetas([
@@ -468,7 +468,7 @@ a.vinetas([
 ])
 a.h('4. Declaración de aprobación')
 a.p('Con la firma de la presente acta, EL CONTRATANTE y EL CONTRATISTA manifiestan que han revisado el Documento Técnico versión 1.0 y '
-    'aprueban los entregables de los Hitos 7 y 8 descritos en él, como base para continuar con las actividades del proyecto.')
+    'aprueban los entregables de los Hitos 3 y 4 descritos en él, como base para continuar con las actividades del proyecto.')
 a.p('En constancia, se firma en la fecha indicada, dejando un espacio para la suscripción de cada una de las partes.')
 a.h('5. Firmas')
 a.firmas(FECHA)
@@ -545,7 +545,7 @@ def diccionario_excel(ruta):
     ini.column_dimensions['A'].width = 4
     ini.column_dimensions['B'].width = 110
     textos = [('Diccionario de datos · Multipagos C&G', Font(bold=True, size=16, color=azul)),
-              ('Versión 1.0 – ' + FECHA_TXT + ' · Hito 7 del cronograma', Font(italic=True, color='5B6475')), ('', None),
+              ('Versión 1.0 – ' + FECHA_TXT + ' · Hito 3 del cronograma', Font(italic=True, color='5B6475')), ('', None),
               ('Cómo usar este archivo:', Font(bold=True, color=azul)),
               ('• Tablas: qué guarda cada tabla, cuántos campos tiene y con qué otras tablas se relaciona.', None),
               ('• Campos: cada campo de cada tabla con su tipo, si es obligatorio y qué significa. Use los filtros (flechas de la fila 4) para ver una sola tabla.', None),
