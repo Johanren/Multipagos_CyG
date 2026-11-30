@@ -514,40 +514,55 @@ body.simple { background: var(--papel); }
               linear-gradient(170deg, #ffe14d 0%, #ffcc00 60%, #f5b900 100%);
   border-right: 6px solid var(--azul);
 }
-.login-marca-img { padding: 20px 24px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.login-marca-img .login-logo { width: 118px; height: 118px; margin-bottom: 14px; }
-.login-marca.login-marca-img p { font: 700 14px/1.4 var(--sans, inherit); color: var(--azul-osc); margin: 8px 0 14px; }
-/* Mapa de módulos del login (HTML: texto nítido en cualquier pantalla) */
-.mapa { width: min(640px, 100%); padding: 18px 16px 14px; border-radius: 16px; background: #f4b829; color: #10264f;
-  box-shadow: 0 14px 32px -12px rgba(12,31,92,.45); text-align: left; }
-.mapa-tit { margin: 0; text-align: center; font: 900 21px/1.15 var(--serif); color: #10264f; font-style: normal; letter-spacing: -.01em; }
-.mapa-tit mark { background: #10264f; color: #ffd84a; padding: 1px 8px 2px; border-radius: 7px; white-space: nowrap; }
-.mapa-sub { margin: 4px 0 14px; text-align: center; font: 700 12px/1.3 var(--sans, inherit); color: #10264f; font-style: normal; }
-.mapa-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 118px minmax(0, 1fr); gap: 10px; align-items: center; }
-.mapa-col { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.mapa-mod { position: relative; display: flex; gap: 8px; align-items: flex-start; padding: 9px 9px 9px 8px; border-radius: 10px;
-  background: #f3f5fb; border-top: 3px solid #10264f; box-shadow: 0 4px 10px -6px rgba(12,31,92,.5); }
-.mapa-mod strong { display: block; font: 800 13.5px/1.15 var(--serif); color: #10264f; margin-bottom: 2px; }
-.mapa-mod span { display: block; font: 600 11px/1.32 var(--sans, inherit); color: #3a4766; }
-.mapa-ico { flex: 0 0 auto; width: 28px; height: 28px; padding: 6px; border-radius: 8px; background: #10264f; color: #ffd84a; box-sizing: border-box; }
+/* Panel de marca del login. Todo (logo, título y mapa) se mide con una sola unidad --u que depende del alto
+   y del ancho de la pantalla: en pantallas grandes se ve grande y en las bajas o angostas se reduce hasta caber
+   completo, sin cortarse. */
+.login-marca-img { --u: clamp(7.5px, min(1.42vh, .78vw), 16px); height: 100vh; box-sizing: border-box;
+  padding: calc(var(--u) * 2) 24px calc(var(--u) * 2.4); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.login-marca-img .login-logo { width: calc(var(--u) * 13); height: calc(var(--u) * 13); margin-bottom: calc(var(--u) * 1.3);
+  box-shadow: 0 0 0 calc(var(--u) * .5) #fff, 0 0 0 calc(var(--u) * .85) var(--azul), 0 calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * -1.4) rgba(12,31,92,.65); }
+.login-marca.login-marca-img h1 { font-size: calc(var(--u) * 4.4); }
+.login-marca.login-marca-img p:empty { display: none; }
+/* Mapa de módulos (HTML: texto nítido); sus medidas van en em = --u */
+.mapa { font-size: var(--u); width: min(64em, 100%); margin-top: 1.6em; padding: 1.8em 1.6em 1.4em; border-radius: 1.6em; background: #f4b829;
+  color: #10264f; box-shadow: 0 1.4em 3.2em -1.2em rgba(12,31,92,.45); text-align: left; box-sizing: border-box; }
+.mapa-tit { margin: 0; text-align: center; font: 900 2.1em/1.15 var(--serif); color: #10264f; font-style: normal; letter-spacing: -.01em; }
+.mapa-tit mark { background: #10264f; color: #ffd84a; padding: .05em .38em .1em; border-radius: .33em; white-space: nowrap; }
+.mapa-sub { margin: .35em 0 1.2em; text-align: center; font: 700 1.2em/1.3 var(--sans, inherit); color: #10264f; font-style: normal; }
+.mapa-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 11.8em minmax(0, 1fr); gap: 1em; align-items: center; }
+.mapa-col { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8em; }
+.mapa-mod { position: relative; display: flex; gap: .8em; align-items: flex-start; padding: .9em .9em .9em .8em; border-radius: 1em;
+  background: #f3f5fb; border-top: .3em solid #10264f; box-shadow: 0 .4em 1em -.6em rgba(12,31,92,.5); }
+.mapa-mod strong { display: block; font: 800 1.35em/1.15 var(--serif); color: #10264f; margin-bottom: .15em; }
+.mapa-mod span { display: block; font: 600 1.1em/1.32 var(--sans, inherit); color: #3a4766; }
+.mapa-ico { flex: 0 0 auto; width: 2.8em; height: 2.8em; padding: .6em; border-radius: .8em; background: #10264f; color: #ffd84a; box-sizing: border-box; }
 /* Conectores punteados hacia el centro */
-.mapa-izq::after, .mapa-der::after { content: ""; position: absolute; top: 50%; width: 10px; border-top: 2px dotted #10264f; }
-.mapa-izq::after { right: -11px; } .mapa-der::after { left: -11px; }
-.mapa-hub { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; aspect-ratio: 1;
-  border-radius: 50%; background: #10264f; color: #fff; padding: 10px; box-shadow: 0 0 0 7px rgba(255,255,255,.45), 0 0 0 13px rgba(255,255,255,.18); }
-.mapa-hub-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #ffd84a; color: #10264f; }
-.mapa-hub-ico .ico { width: 18px; height: 18px; }
-.mapa-hub strong { font: 800 12px/1.15 var(--serif); }
-.mapa-hub small { font: 600 9.5px/1.2 var(--sans, inherit); opacity: .9; }
-.mapa-pie { list-style: none; margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: #10264f; display: flex; flex-wrap: wrap;
-  justify-content: space-around; gap: 4px 12px; }
-.mapa-pie li { font: 800 11px/1.3 var(--sans, inherit); color: #fff; }
-.mapa-pie li::before { content: "●"; color: #ffd84a; margin-right: 5px; font-size: 9px; }
-@media (max-width: 1100px) and (min-width: 761px) { .mapa-cuerpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mapa-hub { display: none; }
+.mapa-izq::after, .mapa-der::after { content: ""; position: absolute; top: 50%; width: 1em; border-top: .2em dotted #10264f; }
+.mapa-izq::after { right: -1.1em; } .mapa-der::after { left: -1.1em; }
+.mapa-hub { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .4em; aspect-ratio: 1;
+  border-radius: 50%; background: #10264f; color: #fff; padding: 1em; box-sizing: border-box;
+  box-shadow: 0 0 0 .7em rgba(255,255,255,.45), 0 0 0 1.3em rgba(255,255,255,.18); }
+.mapa-hub-ico { display: grid; place-items: center; width: 3em; height: 3em; border-radius: .8em; background: #ffd84a; color: #10264f; }
+.mapa-hub-ico .ico { width: 1.8em; height: 1.8em; }
+.mapa-hub strong { font: 800 1.2em/1.15 var(--serif); }
+.mapa-hub small { font: 600 .95em/1.2 var(--sans, inherit); opacity: .9; }
+.mapa-pie { list-style: none; margin: 1.2em 0 0; padding: .8em 1.2em; border-radius: 1em; background: #10264f; display: flex; flex-wrap: wrap;
+  justify-content: space-around; gap: .4em 1.2em; }
+.mapa-pie li { font: 800 1.1em/1.3 var(--sans, inherit); color: #fff; }
+.mapa-pie li::before { content: "●"; color: #ffd84a; margin-right: .45em; font-size: .85em; }
+/* Pantallas medianas (tabletas y portátiles angostos): sin el círculo central, dos columnas */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .login-marca-img { --u: clamp(7.5px, min(1.42vh, 1vw), 14px); }
+  .login-marca.login-marca-img h1 { font-size: calc(var(--u) * 3.4); }
+  .mapa-tit { font-size: 1.8em; }
+  .mapa-cuerpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mapa-hub { display: none; }
   .mapa-izq::after, .mapa-der::after { display: none; } }
-@media (max-width: 520px) { .mapa-cuerpo { grid-template-columns: 1fr; } .mapa-hub { display: none; } .mapa-izq::after, .mapa-der::after { display: none; }
-  .mapa-tit { font-size: 18px; } }
-@media (max-width: 760px) { .login-marca-img .login-logo { width: 96px; height: 96px; } .login-marca-img p br { display: none; } }
+/* Celulares: arriba solo el logo y el título, para que el formulario de ingreso se vea sin desplazarse */
+@media (max-width: 760px) {
+  .login-marca-img { --u: clamp(8px, 2.4vw, 12px); height: auto; padding: 24px 16px 28px; }
+  .login-marca-img .mapa { display: none; }
+  .login-marca-img p br { display: none; } }
+@media (max-width: 520px) { .mapa-cuerpo { grid-template-columns: 1fr; } .mapa-hub { display: none; } .mapa-izq::after, .mapa-der::after { display: none; } }
 .login-marca::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--franja); }
 .login-marca-in { max-width: 480px; display: flex; flex-direction: column; align-items: center; }
 .login-logo { width: 176px; height: 176px; border-radius: 50%; margin-bottom: 22px;
