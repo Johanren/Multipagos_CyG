@@ -1,0 +1,19 @@
+BASE DE DATOS · Sistema de Gestión Operativa Multipagos C&G
+=============================================================
+
+Documentos de esta carpeta (Hito 7 del cronograma):
+
+1. Diseno_Tecnico_Hito7_Modelo_de_Datos_Multipagos_CyG.pdf
+   Documento único con los tres entregables del Hito 7:
+   modelo entidad-relación, diccionario de datos y matriz de roles.
+
+2. Modelo_ER_Multipagos_CyG.pdf
+   Diagrama entidad-relación completo en tamaño A3. Se puede ampliar
+   sin perder nitidez.
+
+3. Diccionario_de_Datos_Multipagos_CyG.xlsx
+   El mismo diccionario en Excel, para consultar con filtros:
+   tablas, campos, relaciones y roles y permisos.
+
+Los scripts SQL que crean la base (01 a 09) viajan con el código de la
+aplicación, en la carpeta 8. Codigo/multipagos/bd/.
