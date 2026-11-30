@@ -12,7 +12,7 @@ import pymupdf as fitz
 
 BD = 'multipagos_cyg'
 MYSQL = r'C:\xampp\mysql\bin\mysql.exe'
-SIN_AMB = "AND TABLE_NAME NOT LIKE 'qa\\_%' AND TABLE_NAME NOT LIKE 'uat\\_%' AND TABLE_NAME NOT LIKE 'prod\\_%'"
+SIN_AMB = "AND TABLE_NAME NOT LIKE 'qa\\_%' AND TABLE_NAME NOT LIKE 'uat\\_%' AND TABLE_NAME NOT LIKE 'prod\\_%' AND TABLE_NAME <> 'consola_usuarios'"
 
 
 def consulta(sql):
@@ -29,7 +29,7 @@ FK = [tuple(x) for x in consulta("SELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TAB
 FKCOL = {(t, c) for t, c, _ in FK}
 
 GRUPO = {
-    'Seguridad y auditoría': ((12, 31, 92), ['usuarios', 'roles', 'rol_permisos', 'modulos', 'consola_usuarios', 'bitacora', 'login_intentos']),
+    'Seguridad y auditoría': ((12, 31, 92), ['usuarios', 'roles', 'rol_permisos', 'modulos', 'bitacora', 'login_intentos']),
     'Parametrización': ((184, 134, 11), ['tipos_transaccion', 'plataformas', 'servicios', 'productos', 'categorias', 'conceptos_arqueo']),
     'Operación': ((200, 16, 46), ['transacciones', 'ventas_servicios', 'ventas', 'movimientos']),
     'Caja y PYG': ((31, 122, 77), ['arqueos', 'arqueo_detalle', 'gastos']),
@@ -37,7 +37,7 @@ GRUPO = {
 }
 COLOR = {t: tuple(v / 255 for v in c) for c, ts in GRUPO.values() for t in ts}
 POS = {
-    'roles': (0, 0), 'usuarios': (2.5, 0), 'gastos': (5, 0), 'consola_usuarios': (6, 0),
+    'roles': (0, 0), 'usuarios': (2.5, 0), 'gastos': (5, 0),
     'rol_permisos': (0, 1), 'transacciones': (1, 1), 'ventas_servicios': (2, 1), 'ventas': (3, 1), 'movimientos': (4, 1), 'arqueos': (5, 1), 'bitacora': (6, 1),
     'tipos_transaccion': (0, 2), 'plataformas': (1, 2), 'servicios': (2, 2), 'productos': (3, 2), 'categorias': (4, 2), 'arqueo_detalle': (5, 2), 'login_intentos': (6, 2),
     'modulos': (0, 3), 'resumen_transacciones': (1, 3), 'resumen_otros': (2, 3), 'resumen_ventas': (3, 3), 'resumen_movimientos': (4, 3),

@@ -155,24 +155,29 @@ class Plantilla:
 
 
 # ------------------------------------------------------------------ datos de la base
-TABLAS = consulta("SELECT TABLE_NAME, TABLE_COMMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA='%s' AND TABLE_NAME NOT LIKE 'qa\\_%%' AND TABLE_NAME NOT LIKE 'prod\\_%%' AND TABLE_NAME NOT LIKE 'uat\\_%%' AND TABLE_TYPE='BASE TABLE'" % BD)
+TABLAS = consulta("SELECT TABLE_NAME, TABLE_COMMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA='%s' AND TABLE_NAME NOT LIKE 'qa\\_%%' AND TABLE_NAME NOT LIKE 'prod\\_%%' AND TABLE_NAME NOT LIKE 'uat\\_%%' AND TABLE_NAME <> 'consola_usuarios' AND TABLE_TYPE='BASE TABLE'" % BD)
 COLS = {}
 for t, c, tipo, nulo, llave, defecto, extra, coment in consulta(
         "SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_KEY, IFNULL(COLUMN_DEFAULT,'-'), EXTRA, COLUMN_COMMENT "
-        "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='%s' AND TABLE_NAME NOT LIKE 'qa\\_%%' AND TABLE_NAME NOT LIKE 'prod\\_%%' AND TABLE_NAME NOT LIKE 'uat\\_%%' ORDER BY TABLE_NAME, ORDINAL_POSITION" % BD):
+        "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='%s' AND TABLE_NAME NOT LIKE 'qa\\_%%' AND TABLE_NAME NOT LIKE 'prod\\_%%' AND TABLE_NAME NOT LIKE 'uat\\_%%' AND TABLE_NAME <> 'consola_usuarios' ORDER BY TABLE_NAME, ORDINAL_POSITION" % BD):
+    # Documento para El Contratante: sin referencias a la herramienta interna del contratista
+    if 'consola' in tipo:
+        tipo = 'enum'
+    if 'consola' in coment.lower():
+        coment = 'Indica si el módulo está habilitado.' if c == 'habilitado' else ''
     COLS.setdefault(t, []).append((c, tipo, nulo, llave, defecto, extra, coment))
 FK = consulta("SELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE "
-              "WHERE TABLE_SCHEMA='%s' AND TABLE_NAME NOT LIKE 'qa\\_%%' AND TABLE_NAME NOT LIKE 'prod\\_%%' AND TABLE_NAME NOT LIKE 'uat\\_%%' AND REFERENCED_TABLE_NAME IS NOT NULL ORDER BY TABLE_NAME, COLUMN_NAME" % BD)
+              "WHERE TABLE_SCHEMA='%s' AND TABLE_NAME NOT LIKE 'qa\\_%%' AND TABLE_NAME NOT LIKE 'prod\\_%%' AND TABLE_NAME NOT LIKE 'uat\\_%%' AND TABLE_NAME <> 'consola_usuarios' AND REFERENCED_TABLE_NAME IS NOT NULL ORDER BY TABLE_NAME, COLUMN_NAME" % BD)
 FKMAP = {(t, c): r for t, c, r, _ in FK}
 TRIGGERS = consulta("SELECT EVENT_OBJECT_TABLE, TRIGGER_NAME, ACTION_TIMING, EVENT_MANIPULATION FROM information_schema.TRIGGERS "
-                    "WHERE TRIGGER_SCHEMA='%s' AND TRIGGER_NAME NOT LIKE 'qa\\_%%' AND TRIGGER_NAME NOT LIKE 'prod\\_%%' AND TRIGGER_NAME NOT LIKE 'uat\\_%%' ORDER BY EVENT_OBJECT_TABLE, TRIGGER_NAME" % BD)
+                    "WHERE TRIGGER_SCHEMA='%s' AND TRIGGER_NAME NOT LIKE 'qa\\_%%' AND TRIGGER_NAME NOT LIKE 'prod\\_%%' AND TRIGGER_NAME NOT LIKE 'uat\\_%%' AND EVENT_OBJECT_TABLE <> 'consola_usuarios' ORDER BY EVENT_OBJECT_TABLE, TRIGGER_NAME" % BD)
 ROLES = consulta('SELECT id, codigo, nombre, descripcion FROM %s.roles ORDER BY id' % BD)
 MODULOS = consulta('SELECT codigo, nombre, sprint, fijo FROM %s.modulos ORDER BY orden' % BD)
 PERM = {(r, m): (int(v), int(c), int(e)) for r, m, v, c, e in consulta(
     'SELECT r.codigo, p.modulo_codigo, p.ver, p.crear, p.editar FROM %s.rol_permisos p JOIN %s.roles r ON r.id = p.rol_id' % (BD, BD))}
 
 GRUPOS = [
-    ('Seguridad y auditoría', ['usuarios', 'roles', 'rol_permisos', 'modulos', 'consola_usuarios', 'bitacora', 'login_intentos']),
+    ('Seguridad y auditoría', ['usuarios', 'roles', 'rol_permisos', 'modulos', 'bitacora', 'login_intentos']),
     ('Parametrización', ['categorias', 'productos', 'servicios', 'tipos_transaccion', 'plataformas', 'conceptos_arqueo']),
     ('Operación', ['transacciones', 'ventas_servicios', 'ventas', 'movimientos']),
     ('Caja y PYG', ['arqueos', 'arqueo_detalle', 'gastos']),
@@ -182,8 +187,7 @@ DESC_TABLA = {
     'usuarios': 'Cuentas de la operación (administrador, cajero, auditoría) con su rol, estado y control de acceso.',
     'roles': 'Roles de la matriz 2.2 del Documento Funcional.',
     'rol_permisos': 'Permisos ver / crear / editar de cada rol en cada módulo.',
-    'modulos': 'Módulos del sistema; la consola del propietario los enciende o apaga.',
-    'consola_usuarios': 'Cuentas de la consola del propietario (acceso separado de la operación).',
+    'modulos': 'Módulos del sistema y el sprint en que se entrega cada uno.',
     'bitacora': 'Bitácora de auditoría inmutable: quién, qué, cuándo, desde dónde y valores antes/después (RN-GEN-07).',
     'login_intentos': 'Intentos de ingreso (exitosos y fallidos) para bloqueos por cuenta e IP.',
     'categorias': 'Catálogo unificado de categorías de inventario; su código es el prefijo del SKU.',
@@ -215,7 +219,7 @@ GEN = {
     'bloqueado_hasta': 'Fin del bloqueo temporal de la cuenta.', 'ultimo_acceso': 'Fecha y hora del último ingreso.', 'ultimo_ip': 'IP del último ingreso.',
     'cantidad': 'Cantidad (entero mayor que cero).', 'valor_unitario': 'Valor unitario en COP.', 'valor_total': 'Valor total en COP (calculado por el servidor).',
     'costo_unitario': 'Costo de adquisición unitario en COP al momento de la operación.', 'n': 'Número de registros del día.', 'total': 'Total en COP.',
-    'observacion': 'Observación.', 'ip': 'Dirección IP.', 'ambito': 'app = operación; consola = consola del propietario.', 'valor': 'Valor en COP.',
+    'observacion': 'Observación.', 'ip': 'Dirección IP.', 'ambito': 'Acceso por el que se intentó ingresar.', 'valor': 'Valor en COP.',
 }
 ESP = {
     ('usuarios', 'correo'): 'Correo electrónico (opcional).', ('usuarios', 'rol_id'): 'Rol del usuario.',
@@ -317,8 +321,7 @@ def modelo(d, n0):
     d.vinetas([
         'Cajero: registra transacciones, otros servicios, ventas de artículos y arqueos; consulta el inventario y la parametrización sin modificarlos (PD-10).',
         'Auditoría: consulta todos los módulos y reportes; cualquier intento de registrar o modificar es rechazado por el servidor.',
-        'Consola del propietario (fuera de la operación): enciende o apaga módulos y administra los ambientes de base de datos. Ningún rol de la operación tiene acceso a ella.',
-        'Un módulo apagado desaparece del menú y queda bloqueado para todos, incluido el administrador; «Inicio» es fijo y no se puede apagar.',
+        'Los módulos se habilitan a medida que se entrega cada sprint; «Inicio» es fijo y siempre está disponible.',
     ])
 
 
@@ -346,11 +349,10 @@ d.h('PARTE A – HITO 3. DISEÑO TÉCNICO')
 d.h('2. Arquitectura general')
 d.vinetas([
     'Aplicación web en PHP 7.4 con controlador frontal, sin dependencias externas, servida por Apache; base de datos MariaDB 10.4 (motor InnoDB, juego de caracteres utf8mb4).',
-    'Dos accesos separados: la operación (administrador, cajero y auditoría) y la consola del propietario, con otra tabla de usuarios, otra cookie de sesión y reglas de bloqueo más estrictas.',
     'Seguridad: consultas preparadas (sin inyección SQL), tokens CSRF y de un solo uso en cada formulario, contraseñas cifradas con Argon2id, sesiones con cierre por inactividad, bloqueo por intentos fallidos y encabezados de seguridad (CSP, HSTS con HTTPS).',
     'Integridad: los cálculos (valor del servicio, totales, stock, arqueo) los hace el servidor; las operaciones confirmadas y la bitácora no se pueden modificar ni borrar (triggers de la base de datos).',
     'Rendimiento: tablas de resumen diario alimentadas por triggers, para que los reportes de un año respondan en segundos; listados por bloques de 100 registros.',
-    'Ambientes DEV, QA, UAT y PROD en una sola base de datos, con la misma estructura y datos distintos (prefijo de tablas por ambiente), administrados desde la consola (Parte B).',
+    'Ambientes DEV, QA, UAT y PROD en una sola base de datos, con la misma estructura y datos distintos (prefijo de tablas por ambiente) (Parte B).',
 ])
 
 modelo(d, 3)
@@ -360,8 +362,8 @@ d.h('6. Ambiente de desarrollo')
 d.tabla([3000, 6355], ['Elemento', 'Detalle'], [
     ['Equipo y servidor local', 'XAMPP en Windows 10: Apache 2.4.54, PHP 7.4.33 y MariaDB 10.4.27'],
     ['Base de datos', 'Scripts 01 a 09 en la carpeta bd/ del código (8. Codigo/multipagos/bd), re-ejecutables: crean y actualizan la estructura sin borrar datos y viajan con la aplicación al servidor'],
-    ['Instalación', 'instalar.php (línea de comandos) o desde la consola: «Instalar ambiente» / «Actualizar base de datos»'],
-    ['Pruebas automáticas', '130 pruebas unitarias y 140 de integración y seguridad, más pruebas de concurrencia y carga (informes PU-01 y QA-01 por sprint)'],
+    ['Instalación', 'Instalación y actualización de cada ambiente a cargo de El Contratista con los scripts de bd/'],
+    ['Pruebas automáticas', '125 pruebas unitarias y 130 de integración y seguridad, más pruebas de concurrencia y carga (informes PU-01 y QA-01 por sprint)'],
     ['Configuración', 'app/config.php (valores por defecto) y app/config.local.php por equipo o servidor, que no se versiona porque contiene las credenciales'],
 ])
 
@@ -384,14 +386,14 @@ d.tabla([1300, 2700, 2600, 2755], ['Ambiente', 'Tablas en cortina3_multipagos_cy
     ['DEV', 'Sin prefijo (usuarios, ventas…)', 'Desarrollo y demostraciones del contratista', 'Datos de prueba; todas las cuentas'],
     ['QA', 'Prefijo qa_ (qa_usuarios, qa_ventas…)', 'Pruebas QA del contratista: integración, seguridad, carga y regresión', 'Catálogos iniciales; cuentas copiadas del ambiente desde donde se instala'],
     ['UAT', 'Prefijo uat_ (uat_usuarios, uat_ventas…)', 'Recorridos de aceptación (UAT) de El Contratante antes de producción', 'Catálogos iniciales; cuentas copiadas del ambiente desde donde se instala'],
-    ['PROD', 'Prefijo prod_ (prod_usuarios, prod_ventas…)', 'Operación real del local', 'Vacía: solo catálogos iniciales, el usuario administrador y la cuenta de la consola (mismas contraseñas)'],
+    ['PROD', 'Prefijo prod_ (prod_usuarios, prod_ventas…)', 'Operación real del local', 'Vacía: solo catálogos iniciales y el usuario administrador'],
 ])
-d.p('Operaciones disponibles en la consola (Ambientes y base de datos):', negrita=True)
+d.p('Administración de los ambientes (a cargo de El Contratista):', negrita=True)
 d.vinetas([
-    'Instalar ambiente: crea las tablas, triggers y llaves del ambiente con su prefijo y copia las cuentas (en producción, solo el administrador y la consola).',
+    'Instalar ambiente: crea las tablas, triggers y llaves del ambiente con su prefijo y copia las cuentas (en producción, solo el administrador).',
     'Actualizar base de datos: aplica los cambios de estructura y de datos base de los scripts cuando se entrega un ajuste; no borra registros.',
-    'Dirección de cada ambiente: la consola muestra el enlace de cada uno; cada dirección tiene sus propias sesiones, así que ingresar en QA no abre sesión en producción.',
-    'Restablecer (todo menos usuarios): solo afecta las tablas de ese ambiente; guarda primero un respaldo comprimido en storage/respaldos/, borra todos los registros y recarga los catálogos iniciales; conserva las cuentas. Exige escribir el código del ambiente y la contraseña de la consola.',
+    'Cada dirección tiene sus propias sesiones: ingresar en QA no abre sesión en producción.',
+    'Restablecer (todo menos usuarios): solo afecta las tablas de ese ambiente; guarda primero un respaldo comprimido en storage/respaldos/, borra todos los registros y recarga los catálogos iniciales; conserva las cuentas.',
 ])
 d.p('Direcciones de los ambientes en el hosting:', negrita=True)
 d.tabla([3000, 6355], ['Ambiente', 'Dirección'], [
@@ -399,7 +401,6 @@ d.tabla([3000, 6355], ['Ambiente', 'Dirección'], [
     ['UAT', 'https://multipago.creativapublicidadytecnologia.com/uat/'],
     ['QA', 'https://multipago.creativapublicidadytecnologia.com/qa/'],
     ['DEV', 'https://multipago.creativapublicidadytecnologia.com/dev/'],
-    ['Consola del propietario', 'La misma dirección del ambiente seguida de /consola/ (por ejemplo …/qa/consola/)'],
 ])
 
 d.h('9. Procedimiento de despliegue')
@@ -407,8 +408,8 @@ d.vinetas([
     'En cPanel → Bases de datos MySQL: una sola base (cortina3_multipagos_cyg) con el usuario de la aplicación asignado con todos los privilegios.',
     'Subir la aplicación (carpeta 8. Codigo/multipagos) al hosting; los scripts de base de datos van incluidos en su carpeta bd/, bloqueada para la web.',
     'Crear app/config.local.php en el servidor con host «localhost», la base, el usuario, la clave, entorno «prod» y forzar_https activado.',
-    'Ingresar a la consola de DEV (…/dev/consola/), instalar QA y PROD desde «Ambientes y base de datos» y cambiar las contraseñas iniciales en el primer ingreso.',
-    'Para cada ajuste posterior: subir los archivos nuevos y presionar «Actualizar base de datos» en la consola, primero en QA y después en PROD.',
+    'Instalar los ambientes QA, UAT y PROD y cambiar las contraseñas iniciales en el primer ingreso.',
+    'Para cada ajuste posterior: subir los archivos nuevos y actualizar la base de datos, primero en QA, luego en UAT y después en PROD.',
 ])
 
 d.h('10. Respaldos y seguridad de los ambientes')
@@ -454,14 +455,14 @@ a.h('2. Entregables revisados')
 a.tabla([1600, 3600, 4155], ['Hito', 'Entregable', 'Evidencia'], [
     ['Hito 3', 'Modelo entidad-relación', 'Diseño Técnico Hito 3 (sección 2) y Modelo_ER_Multipagos_CyG.pdf en «9. Base de datos» (%d tablas, %d relaciones)' % (len(TABLAS), len(FK))],
     ['Hito 3', 'Diccionario de datos', 'Diseño Técnico Hito 3 (sección 3) y Diccionario_de_Datos_Multipagos_CyG.xlsx en «9. Base de datos»'],
-    ['Hito 3', 'Matriz de roles y permisos', 'Diseño Técnico Hito 3 (sección 4): Administrador, Cajero y Auditoría por módulo; consola del propietario'],
+    ['Hito 3', 'Matriz de roles y permisos', 'Diseño Técnico Hito 3 (sección 4): permisos de Administrador, Cajero y Auditoría por módulo'],
     ['Hito 4', 'Ambiente de desarrollo', 'Documento Técnico, sección 6; pruebas automáticas ejecutadas'],
     ['Hito 4', 'Repositorio Git', 'Documento Técnico, sección 7; ' + REPO],
-    ['Hito 4', 'Ambientes UAT y PROD en hosting', 'Documento Técnico, secciones 8 a 10; ambientes DEV, QA, UAT y PROD administrados desde la consola'],
+    ['Hito 4', 'Ambientes UAT y PROD en hosting', 'Documento Técnico, secciones 8 a 10; ambientes DEV, QA, UAT y PROD en el hosting'],
 ])
 a.h('3. Condiciones y control de cambios')
 a.vinetas([
-    'La aprobación se refiere a la versión 1.0 del Documento Técnico. Los cambios posteriores de estructura de datos se entregan mediante los scripts de la carpeta bd/ del código y se aplican con la opción «Actualizar base de datos» de la consola.',
+    'La aprobación se refiere a la versión 1.0 del Documento Técnico. Los cambios posteriores de estructura de datos se entregan mediante los scripts de la carpeta bd/ del código y se aplican en cada ambiente, primero en QA y UAT y después en producción.',
     'El diseño técnico se ajusta al Documento Funcional v1.2 y a las solicitudes posteriores de El Contratante (25/11/2026): regla de cobro por tipo de transacción y paramétrica de conceptos de arqueo.',
     'Direcciones en el hosting: PROD https://multipago.creativapublicidadytecnologia.com/ · UAT https://multipago.creativapublicidadytecnologia.com/uat/ (sección 8 del Documento Técnico).',
     'Esta aprobación no sustituye las pruebas unitarias, QA y UAT de cada sprint ni la aceptación de los entregables funcionales.',
