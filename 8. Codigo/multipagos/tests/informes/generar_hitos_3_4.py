@@ -35,6 +35,8 @@ BD_DOCS = os.path.join(RAIZ, '9. Base de datos')
 ER_PDF = os.path.join(BD_DOCS, 'Modelo_ER_Multipagos_CyG.pdf')
 H7 = os.path.join(BD_DOCS, 'Diseno_Tecnico_Hito3_Modelo_de_Datos_Multipagos_CyG.docx')
 ACTA = os.path.join(RAIZ, '10. Actas', 'Acta_003_Aprobacion_Hitos_3_y_4_Multipagos_CyG_27112026.docx')
+# Acta 003 ya firmada por El Contratante (30/11/2026): no se vuelve a generar para no perder su firma
+ACTA_FIRMADA = os.path.join(RAIZ, '10. Actas', 'Acta_003_Aprobacion_Hitos_3_y_4_Multipagos_CyG_30112026.docx')
 FECHA, FECHA_TXT = '27/11/2026', '27 de noviembre de 2026'
 MYSQL = r'C:\xampp\mysql\bin\mysql.exe'
 BD = 'multipagos_cyg'
@@ -473,7 +475,8 @@ a.p('Con la firma de la presente acta, EL CONTRATANTE y EL CONTRATISTA manifiest
 a.p('En constancia, se firma en la fecha indicada, dejando un espacio para la suscripción de cada una de las partes.')
 a.h('5. Firmas')
 a.firmas(FECHA)
-a.guardar(ACTA)
+if not os.path.exists(ACTA_FIRMADA):
+    a.guardar(ACTA)
 print('listo')
 
 
