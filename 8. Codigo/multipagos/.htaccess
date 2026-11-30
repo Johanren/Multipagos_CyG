@@ -1,0 +1,47 @@
+# Multipagos C&G — reglas de servidor (Apache 2.4)
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ServerSignature Off
+
+# Solo se exponen los controladores frontales y los recursos estáticos.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Ambientes por dirección: …/qa/…, …/uat/… y …/dev/… sirven esta misma aplicación con sus propias
+    # tablas (prefijo qa_ / uat_ / sin prefijo); la dirección normal es producción (prod_).
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^(qa|uat|dev)$ %{REQUEST_URI}/ [R=301,L,NC]
+    RewriteRule ^(qa|uat|dev)/$ index.php [L,NC,E=MP_AMBIENTE:$1]
+    RewriteRule ^(qa|uat|dev)/consola/?$ consola/index.php [L,NC,E=MP_AMBIENTE:$1]
+    RewriteRule ^(qa|uat|dev)/(.+)$ $2 [L,NC,E=MP_AMBIENTE:$1]
+    # Carpetas internas: nunca accesibles por web
+    RewriteRule ^(app|storage|tests|database|bd)(/|$) - [F,L,NC]
+    # Instalador y archivos sensibles
+    RewriteRule ^instalar\.php$ - [F,L,NC]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|md|log|ini|lock|json|dist|bak|sh|txt)$ - [F,L,NC]
+</IfModule>
+
+<FilesMatch "\.(sql|md|log|ini|lock|bak|sh|txt)$">
+    Require all denied
+</FilesMatch>
+<Files "instalar.php">
+    Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "same-origin"
+    Header always unset X-Powered-By
+</IfModule>
+
+# Caché de recursos estáticos (las URL llevan ?v= con la fecha del archivo)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>

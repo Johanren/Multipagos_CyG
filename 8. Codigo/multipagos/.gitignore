@@ -1,0 +1,13 @@
+app/config.local.php
+storage/logs/*
+storage/*.txt
+!storage/.htaccess
+storage/*.json
+storage/tmp/
+storage/respaldos/
+storage/evidencias_originales/
+*.zip
+__pycache__/
+# Datos personales del contratista (no son parte de la aplicación)
+tests/informes/firma_contratista.png
+tests/informes/generar_cv.py

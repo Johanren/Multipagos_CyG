@@ -1,0 +1,50 @@
+<?php
+$accion = isset($accionForm) ? $accionForm : url('clave');
+$ambitoClave = isset($ambitoClave) ? $ambitoClave : 'app';
+?>
+<div class="<?= $forzado ? 'clave-solo' : 'clave-pag' ?>">
+  <form method="post" action="<?= e($accion) ?>" class="tarjeta tarjeta-clave" novalidate data-envio-unico data-normal>
+    <?php if ($forzado): ?>
+      <img class="clave-logo" src="<?= e(asset('img/logo.png')) ?>" alt="" width="72" height="72">
+      <span class="sobre">Primer ingreso</span>
+      <h2>Defina su contraseña</h2>
+      <p class="suave">Por seguridad, la contraseña temporal debe reemplazarse antes de continuar.</p>
+    <?php else: ?>
+      <h2 class="tarjeta-titulo">Nueva contraseña</h2>
+    <?php endif; ?>
+
+    <?php foreach ($avisos as $f): ?>
+      <div class="aviso aviso-<?= e($f['tipo']) ?>"><?= icon('alert') ?><span><?= e($f['mensaje']) ?></span></div>
+    <?php endforeach; ?>
+
+    <?= Csrf::field() ?>
+    <label class="campo<?= isset($errores['actual']) ? ' con-error' : '' ?>">
+      <span>Contraseña actual <?= $forzado ? '(temporal)' : '' ?> *</span>
+      <input type="password" name="actual" maxlength="128" autocomplete="current-password" required>
+      <?php if (isset($errores['actual'])): ?><small class="error-campo"><?= e($errores['actual']) ?></small><?php endif; ?>
+    </label>
+    <label class="campo<?= isset($errores['nueva']) ? ' con-error' : '' ?>">
+      <span>Nueva contraseña *</span>
+      <input type="password" name="nueva" maxlength="128" autocomplete="new-password" required data-medidor>
+      <span class="medidor" data-medidor-barra><i></i></span>
+      <?php if (isset($errores['nueva'])): ?><small class="error-campo"><?= e($errores['nueva']) ?></small><?php endif; ?>
+    </label>
+    <label class="campo<?= isset($errores['confirma']) ? ' con-error' : '' ?>">
+      <span>Confirmar nueva contraseña *</span>
+      <input type="password" name="confirma" maxlength="128" autocomplete="new-password" required>
+      <?php if (isset($errores['confirma'])): ?><small class="error-campo"><?= e($errores['confirma']) ?></small><?php endif; ?>
+    </label>
+    <ul class="reglas">
+      <li>Mínimo <?= e($minimo) ?> caracteres</li>
+      <li>Mayúsculas, minúsculas y números<?= $ambitoClave === 'consola' ? ' y un símbolo' : '' ?></li>
+      <li>Sin su nombre de usuario ni palabras comunes</li>
+    </ul>
+    <button class="btn btn-primario btn-bloque" type="submit"><?= icon('check') ?>Guardar contraseña</button>
+  </form>
+  <?php if ($forzado): ?>
+    <form method="post" action="<?= e(isset($accionSalir) ? $accionSalir : url('salir')) ?>" class="salir-alt" data-normal>
+      <?= Csrf::field() ?>
+      <button type="submit" class="enlace">Salir sin cambiar</button>
+    </form>
+  <?php endif; ?>
+</div>

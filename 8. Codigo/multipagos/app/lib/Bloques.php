@@ -1,0 +1,74 @@
+<?php
+/**
+ * Paginación por bloques para listados grandes.
+ *
+ * El servidor entrega como máximo TAM registros por solicitud (un "bloque").
+ * El navegador muestra POR_PAGINA registros por página: las páginas 1 a 10
+ * salen del bloque 0 (registros 1–100); al pasar a la página 11 se solicita
+ * el bloque 1 (registros 101–200), y así sucesivamente.
+ * Nunca se consultan ni se transfieren más de TAM registros a la vez.
+ */
+class Bloques
+{
+    const TAM = 100;
+    const POR_PAGINA = 10;
+    /** Cantidades que el usuario puede escoger en el paginador (solo cambia cuántas filas se pintan). */
+    const OPCIONES = [5, 10, 15, 20, 30, 50];
+    const MAX_BLOQUE = 100000;
+
+    /** Número de bloque solicitado (validado). */
+    public static function numero()
+    {
+        return min(self::MAX_BLOQUE, max(0, get_int('bloque', 0)));
+    }
+
+    /**
+     * Ejecuta la consulta de un bloque. $base debe empezar en "FROM …".
+     * Devuelve ['total' => int, 'bloque' => int, 'filas' => array].
+     */
+    public static function consultar($select, $base, array $params, $orden, $bloque)
+    {
+        $total = (int) Db::val('SELECT COUNT(*) ' . $base, $params);
+        $offset = (int) $bloque * self::TAM;
+        $filas = $offset < $total
+            ? Db::all('SELECT ' . $select . ' ' . $base . ' ORDER BY ' . $orden . ' LIMIT ' . self::TAM . ' OFFSET ' . $offset, $params)
+            : [];
+        return ['total' => $total, 'bloque' => (int) $bloque, 'filas' => $filas];
+    }
+
+    /** Responde un bloque en JSON y termina la solicitud. */
+    public static function responder(array $datos)
+    {
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+
+    /**
+     * Marcado del listado. El primer bloque viaja incrustado como datos JSON
+     * (no ejecutable, compatible con la CSP) para no hacer una solicitud extra.
+     *
+     * @param string $urlDatos  URL que devuelve los bloques siguientes (se le agrega &bloque=N)
+     * @param array  $columnas  [['etq' => 'Código', 'clase' => 'num'], …]
+     * @param array  $inicial   Resultado de consultar() con filas ya formateadas en celdas
+     */
+    public static function tabla($urlDatos, array $columnas, array $inicial, $vacio)
+    {
+        $th = '';
+        foreach ($columnas as $c) {
+            $th .= '<th' . (!empty($c['clase']) ? ' class="' . e($c['clase']) . '"' : '') . '>' . e($c['etq']) . '</th>';
+        }
+        $json = json_encode($inicial, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        return '<div class="bloques" data-bloques data-url="' . e($urlDatos) . '" data-total="' . (int) $inicial['total']
+            . '" data-tam="' . self::TAM . '" data-por="' . self::POR_PAGINA . '" data-opciones="' . implode(',', self::OPCIONES) . '" data-columnas="' . count($columnas)
+            . '" data-vacio="' . e($vacio) . '">'
+            . '<script type="application/json" data-bloque-inicial>' . $json . '</script>'
+            . '<template data-iconos><span data-i="eye">' . icon('eye') . '</span><span data-i="edit">' . icon('edit') . '</span></template>'
+            . '<div class="tabla-scroll"><table class="tabla"><thead><tr>' . $th . '</tr></thead>'
+            . '<tbody data-bloques-cuerpo><tr><td colspan="' . count($columnas) . '" class="vacio">Cargando…</td></tr></tbody></table></div>'
+            . '<nav class="paginador" aria-label="Paginación"><span class="pag-izq">' . selector_por_pagina(self::OPCIONES, self::POR_PAGINA, 'data-bloques-por')
+            . '<span data-bloques-info aria-live="polite"></span></span><div data-bloques-nav></div></nav>'
+            . '<noscript><p class="vacio">Active JavaScript para ver el listado.</p></noscript>'
+            . '</div>';
+    }
+}
