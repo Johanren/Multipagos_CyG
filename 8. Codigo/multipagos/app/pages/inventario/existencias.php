@@ -6,7 +6,7 @@
 const RUTA_EXI = 'inventario/existencias';
 $accion = get('a', 'lista');
 $f = [
-    'categoria' => get_int('categoria') ?: '',
+    'categoria' => implode(',', ids_csv(get('categoria'))),
     'estado'    => in_array(get('estado', '1'), ['0', '1', 'todos'], true) ? get('estado', '1') : '1',
     'reponer'   => get('reponer') === '1' ? '1' : '',
 ];
@@ -17,7 +17,7 @@ if ($q !== '') {
     $where[] = '(p.nombre LIKE ? OR p.sku LIKE ?)';
     array_push($params, Db::like($q), Db::like($q));
 }
-if ($f['categoria'] !== '') { $where[] = 'p.categoria_id = ?'; $params[] = (int) $f['categoria']; }
+if ($f['categoria'] !== '') { $where[] = sql_en('p.categoria_id', ids_csv($f['categoria']), $params); }
 if ($f['estado'] !== 'todos') { $where[] = 'p.estado = ?'; $params[] = (int) $f['estado']; }
 if ($f['reponer'] === '1') { $where[] = 'p.stock_actual <= p.stock_minimo'; }
 $base = 'FROM productos p JOIN categorias c ON c.id = p.categoria_id WHERE ' . implode(' AND ', $where);

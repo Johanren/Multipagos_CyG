@@ -79,35 +79,41 @@ if ($accion === 'nuevo' || $accion === 'editar') {
     view('parametrizacion/tipo_form', [
         'tituloPagina' => $editando ? 'Editar tipo de transacción' : 'Nuevo tipo de transacción', 'subtitulo' => 'Parametrización · Tipos de transacción',
         'form' => $form, 'errores' => $errores, 'editando' => $editando, 'actual' => $actual,
+        'historial' => $editando ? historial_registro('tipo_transaccion', $id) : [],
     ]);
     return;
 }
 
-if (($accion === 'estado' || $accion === 'eliminar') && is_post()) {
+// Solo se activa o desactiva: los tipos de transacción no se eliminan (solicitud del 30/11/2026)
+if ($accion === 'estado' && is_post()) {
     Acl::exigir('parametrizacion', 'editar');
     Csrf::exigir(url(RUTA_TIP));
     $t = tipo_o_404((int) post('id'));
-    if ($accion === 'eliminar') {
-        $usos = (int) Db::val('SELECT COUNT(*) FROM transacciones WHERE tipo_id = ?', [$t['id']]);
-        if ($usos > 0) {
-            flash('error', 'No se puede eliminar «' . $t['nombre'] . '»: tiene ' . numero($usos) . ' transacciones registradas. Puede desactivarlo para que no aparezca en el registro.');
-        } else {
-            Db::exec('DELETE FROM tipos_transaccion WHERE id = ?', [$t['id']]);
-            Audit::log('eliminar', 'parametrizacion', 'tipo_transaccion', $t['id'], 'Tipo de transacción ' . $t['nombre'], $t);
-            flash('exito', 'Tipo de transacción «' . $t['nombre'] . '» eliminado.');
-        }
-    } else {
-        $nuevo = (int) $t['estado'] === 1 ? 0 : 1;
-        Db::exec('UPDATE tipos_transaccion SET estado = ? WHERE id = ?', [$nuevo, $t['id']]);
-        Audit::log($nuevo ? 'activar' : 'desactivar', 'parametrizacion', 'tipo_transaccion', $t['id'], 'Tipo de transacción ' . $t['nombre'],
-            ['estado' => ['antes' => $t['estado'], 'despues' => $nuevo]]);
-        flash('exito', 'Tipo «' . $t['nombre'] . '» ' . ($nuevo ? 'activado: ya aparece en el registro de transacciones.' : 'desactivado: ya no aparece en el registro de transacciones.'));
-    }
+    $nuevo = (int) $t['estado'] === 1 ? 0 : 1;
+    Db::exec('UPDATE tipos_transaccion SET estado = ? WHERE id = ?', [$nuevo, $t['id']]);
+    Audit::log($nuevo ? 'activar' : 'desactivar', 'parametrizacion', 'tipo_transaccion', $t['id'], 'Tipo de transacción ' . $t['nombre'],
+        ['estado' => ['antes' => $t['estado'], 'despues' => $nuevo]]);
+    flash('exito', 'Tipo «' . $t['nombre'] . '» ' . ($nuevo ? 'activado: ya aparece en el registro de transacciones.' : 'desactivado: ya no aparece en el registro de transacciones.'));
     terminar_formulario(url(RUTA_TIP));
 }
 
-$tipos = Db::all('SELECT t.*, (SELECT COUNT(*) FROM transacciones x WHERE x.tipo_id = t.id) usos FROM tipos_transaccion t ORDER BY t.estado DESC, t.orden, t.nombre');
+// --------------------------------------------------------------------- listado con filtros y paginación
+$f = [
+    'q'      => mb_substr(get('q'), 0, 60),
+    'regla'  => implode(',', valores_csv(get('regla'), array_keys(Tarifa::REGLAS))),
+    'estado' => in_array(get('estado'), ['0', '1'], true) ? get('estado') : '',
+];
+$where = ['1 = 1'];
+$params = [];
+if ($f['q'] !== '') { $where[] = 't.nombre LIKE ?'; $params[] = Db::like($f['q']); }
+if ($f['regla'] !== '') { $where[] = sql_en_texto('t.regla', explode(',', $f['regla']), $params); }
+if ($f['estado'] !== '') { $where[] = 't.estado = ?'; $params[] = (int) $f['estado']; }
+$pag = Db::paginar('t.*, (SELECT COUNT(*) FROM transacciones x WHERE x.tipo_id = t.id) usos',
+    'FROM tipos_transaccion t WHERE ' . implode(' AND ', $where), $params, 't.estado DESC, t.orden, t.nombre',
+    get_int('p', 1), por_pagina(config('paginacion')));
+$resumen = Db::one("SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos, COALESCE(SUM(regla <> 'rangos'), 0) propia FROM tipos_transaccion");
 view('parametrizacion/tipos_lista', [
     'tituloPagina' => 'Tipos de transacción', 'subtitulo' => 'Parametrización · Conceptos de venta de servicios financieros y su regla de cobro',
-    'tipos' => $tipos, 'puedeCrear' => Acl::puede('parametrizacion', 'crear'), 'puedeEditar' => Acl::puede('parametrizacion', 'editar'),
+    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen'), 'resumen' => $resumen,
+    'puedeCrear' => Acl::puede('parametrizacion', 'crear'), 'puedeEditar' => Acl::puede('parametrizacion', 'editar'),
 ]);

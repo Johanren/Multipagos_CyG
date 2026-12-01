@@ -17,14 +17,6 @@
     </dl>
     <div class="form-botones">
       <a class="btn btn-suave" data-cancelar href="<?= e(url('parametrizacion/servicios')) ?>"><?= icon('back') ?>Volver al listado</a>
-      <?php if (Acl::puede('parametrizacion', 'editar')): ?>
-        <a data-modal="Editar servicio" class="btn btn-tinta" href="<?= e(url('parametrizacion/servicios', ['a' => 'editar', 'id' => $s['id']])) ?>"><?= icon('edit') ?>Editar</a>
-        <form method="post" action="<?= e(url('parametrizacion/servicios', ['a' => 'estado'])) ?>" data-envio-unico
-              data-confirmar="<?= (int) $s['estado'] ? '¿Desactivar este servicio? No estará disponible para nuevos registros.' : '¿Activar este servicio?' ?>">
-          <?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
-          <button class="btn <?= (int) $s['estado'] ? 'btn-peligro' : 'btn-exito' ?>" type="submit"><?= icon('power') ?><?= (int) $s['estado'] ? 'Desactivar' : 'Activar' ?></button>
-        </form>
-      <?php endif; ?>
     </div>
   </section>
   <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>

@@ -1,4 +1,3 @@
-<?php $editar = Acl::puede('parametrizacion', 'editar'); ?>
 <section class="tarjeta banda">
   <div class="banda-id">
     <div class="ficha-ico ficha-oro"><?= icon('tag') ?></div>
@@ -18,14 +17,6 @@
   </dl>
   <div class="banda-botones">
     <a class="btn btn-suave btn-sm" href="<?= e(url('parametrizacion/categorias')) ?>"><?= icon('back') ?>Volver</a>
-    <?php if ($editar): ?>
-      <a data-modal="Editar categoría" class="btn btn-tinta btn-sm" href="<?= e(url('parametrizacion/categorias', ['a' => 'editar', 'id' => $c['id']])) ?>"><?= icon('edit') ?>Editar</a>
-      <form method="post" action="<?= e(url('parametrizacion/categorias', ['a' => 'estado'])) ?>" data-envio-unico
-            data-confirmar="<?= (int) $c['estado'] ? '¿Desactivar esta categoría? Sus productos se conservan.' : '¿Activar esta categoría?' ?>">
-        <?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
-        <button class="btn btn-sm <?= (int) $c['estado'] ? 'btn-peligro' : 'btn-exito' ?>" type="submit"><?= icon('power') ?><?= (int) $c['estado'] ? 'Desactivar' : 'Activar' ?></button>
-      </form>
-    <?php endif; ?>
   </div>
 </section>
 

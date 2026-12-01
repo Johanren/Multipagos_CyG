@@ -5,6 +5,7 @@ $etiquetasCampo = [
     'descripcion' => 'Descripción', 'categoria_id' => 'Categoría', 'costo' => 'Costo', 'precio' => 'Precio',
     'stock_minimo' => 'Stock mínimo', 'stock_inicial' => 'Stock inicial', 'codigo' => 'Código',
     'rol_id' => 'Rol', 'correo' => 'Correo', 'usuario' => 'Usuario',
+    'regla' => 'Regla de cobro', 'porcentaje' => 'Porcentaje', 'orden' => 'Orden', 'grupo' => 'Grupo',
 ];
 $monetarios = ['precio_unitario', 'costo', 'precio'];
 ?>
@@ -22,6 +23,9 @@ $monetarios = ['precio_unitario', 'costo', 'precio'];
               <?php foreach ($det as $campo => $c): if (!is_array($c) || !array_key_exists('antes', $c)) { continue; }
                   $fmt = function ($v) use ($campo, $monetarios) {
                       if ($campo === 'estado') { return (int) $v ? 'Activo' : 'Inactivo'; }
+                      if ($campo === 'regla' && isset(Tarifa::REGLAS[$v])) { return Tarifa::REGLAS[$v]; }
+                      if ($campo === 'porcentaje') { return rtrim(rtrim(number_format((float) $v, 2, ',', ''), '0'), ',') . ' %'; }
+                      if ($campo === 'categoria_id' && ctype_digit((string) $v)) { return nombre_categoria($v); }
                       if (in_array($campo, $monetarios, true)) { return money($v); }
                       return $v === null || $v === '' ? '—' : (string) $v;
                   }; ?>

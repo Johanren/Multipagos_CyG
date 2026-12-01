@@ -62,6 +62,9 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
     </div>
   </form>
 
+  <?php if ($editando): ?>
+  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
+  <?php else: ?>
   <aside class="tarjeta nota-lateral">
     <h3>Sobre los servicios</h3>
     <p>Los servicios de <b class="t-azul">Billetera</b> alimentan el registro de transacciones financieras; su valor se calcula con la tarifa por rangos:</p>
@@ -75,4 +78,5 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
     <p>Los de <b class="t-rojo">Papelería</b> usan el precio unitario definido aquí en cada venta.</p>
     <p class="suave">El código se asigna automáticamente y no se puede modificar.</p>
   </aside>
+  <?php endif; ?>
 </div>

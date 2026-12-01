@@ -65,6 +65,9 @@ $fmt = function ($v) { return is_numeric($v) ? numero($v) : $v; };
     </div>
   </form>
 
+  <?php if ($editando): ?>
+  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
+  <?php else: ?>
   <aside class="tarjeta nota-lateral">
     <h3>Reglas del catálogo</h3>
     <ul class="lista-reglas">
@@ -74,4 +77,5 @@ $fmt = function ($v) { return is_numeric($v) ? numero($v) : $v; };
       <li>El valor del inventario se calcula con el costo de adquisición.</li>
     </ul>
   </aside>
+  <?php endif; ?>
 </div>
