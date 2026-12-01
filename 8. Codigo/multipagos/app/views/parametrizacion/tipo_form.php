@@ -45,6 +45,9 @@ $destino = $editando ? url('parametrizacion/tipos', ['a' => 'editar', 'id' => $a
       <a class="btn btn-suave" data-cancelar href="<?= e(url('parametrizacion/tipos')) ?>">Cancelar</a>
     </div>
   </form>
+  <?php if ($editando): ?>
+  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
+  <?php else: ?>
   <aside class="tarjeta nota-lateral">
     <h3>Reglas de cobro</h3>
     <p><b>Tabla por rangos:</b> $1.000 a $3.000 según el valor (RN-SER-01 a 05).</p>
@@ -53,4 +56,5 @@ $destino = $editando ? url('parametrizacion/tipos', ['a' => 'editar', 'id' => $a
     <p><b>Valor digitado:</b> el cajero escribe el valor del servicio (SOAT, mientras se define la tarifa del nuevo proveedor).</p>
     <p class="suave">Un tipo inactivo no aparece en el registro de transacciones. Cambiar la regla no modifica las transacciones ya registradas.</p>
   </aside>
+  <?php endif; ?>
 </div>

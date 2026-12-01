@@ -490,3 +490,87 @@ function codigo_servicio($id)
 {
     return str_pad((string) (int) $id, 4, '0', STR_PAD_LEFT);
 }
+
+/** Últimos cambios de un registro según la bitácora (panel «Historial de cambios» de ver y editar). */
+function historial_registro($entidad, $id, $limite = 10)
+{
+    return Db::all('SELECT accion, usuario_nombre, descripcion, detalle, creado_en FROM bitacora
+        WHERE entidad = ? AND entidad_id = ? ORDER BY id DESC LIMIT ' . (int) $limite, [(string) $entidad, (string) $id]);
+}
+
+/** Códigos separados por coma («3,5,8») → lista de enteros positivos sin repetir (máximo 50). */
+function ids_csv($texto)
+{
+    $ids = [];
+    foreach (explode(',', (string) $texto) as $x) {
+        $x = trim($x);
+        if ($x !== '' && ctype_digit($x) && strlen($x) <= 10 && (int) $x > 0) {
+            $ids[(int) $x] = (int) $x;
+        }
+    }
+    return array_slice(array_values($ids), 0, 50);
+}
+
+/** Nombre de una categoría por su código (para el historial); se consulta una sola vez por solicitud. */
+function nombre_categoria($id)
+{
+    static $nombres = null;
+    if ($nombres === null) {
+        $nombres = array_column(Db::all('SELECT id, nombre FROM categorias'), 'nombre', 'id');
+    }
+    return isset($nombres[(int) $id]) ? $nombres[(int) $id] : (string) $id;
+}
+
+/** Condición SQL «columna IN (?, ?, …)» para una lista de códigos; agrega los parámetros. */
+function sql_en($columna, array $ids, array &$params)
+{
+    foreach ($ids as $i) {
+        $params[] = (int) $i;
+    }
+    return $columna . ' IN (' . implode(', ', array_fill(0, count($ids), '?')) . ')';
+}
+
+/**
+ * Filtro de categorías que acepta una o varias separadas por coma («Llaveros, Gorras»).
+ * Sin JavaScript se comporta como una lista normal de una sola categoría.
+ */
+function filtro_categorias(array $categorias, $seleccion)
+{
+    return filtro_varios('categoria', 'Categorías', 'Todas las categorías', array_column($categorias, 'nombre', 'id'), ids_csv($seleccion));
+}
+
+/**
+ * Campo de filtro donde se escogen una o varias opciones separadas por coma («Billetes, Monedas»).
+ * $opciones = [valor => texto]; los valores viajan juntos separados por coma en el parámetro $nombre.
+ */
+function filtro_varios($nombre, $etiqueta, $todos, array $opciones, array $seleccion)
+{
+    $h = '<label class="campo"><span>' . e($etiqueta) . '</span><select name="' . e($nombre) . '" data-autocompletar="' . e($todos)
+        . '" data-varios="' . e(implode(',', $seleccion)) . '"><option value="">' . e($todos) . '</option>';
+    foreach ($opciones as $valor => $texto) {
+        $h .= '<option value="' . e($valor) . '"' . ($seleccion && (string) $valor === (string) $seleccion[0] ? ' selected' : '') . '>' . e($texto) . '</option>';
+    }
+    return $h . '</select><small class="ayuda">Puede escribir varias separadas por coma.</small></label>';
+}
+
+/** Valores separados por coma, solo los permitidos y sin repetir («Billetes,Monedas» → ['Billetes', 'Monedas']). */
+function valores_csv($texto, array $permitidos)
+{
+    $r = [];
+    foreach (explode(',', (string) $texto) as $x) {
+        $x = trim($x);
+        if (in_array($x, $permitidos, true) && !in_array($x, $r, true)) {
+            $r[] = $x;
+        }
+    }
+    return $r;
+}
+
+/** Condición SQL «columna IN (?, ?, …)» para valores de texto; agrega los parámetros. */
+function sql_en_texto($columna, array $valores, array &$params)
+{
+    foreach ($valores as $v) {
+        $params[] = (string) $v;
+    }
+    return $columna . ' IN (' . implode(', ', array_fill(0, count($valores), '?')) . ')';
+}

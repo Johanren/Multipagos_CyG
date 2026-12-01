@@ -10,8 +10,8 @@ $barraAcciones = isset($barraAcciones) ? $barraAcciones : '';
 $submenus = [
     'parametrizacion' => [
         ['parametrizacion/servicios', 'Servicios', 'wallet'],
-        ['parametrizacion/productos', 'Productos', 'bag'],
         ['parametrizacion/categorias', 'Categorías', 'tag'],
+        ['parametrizacion/productos', 'Productos', 'bag'],
         ['parametrizacion/tipos', 'Tipos de transacción', 'sliders'],
         ['parametrizacion/conceptos', 'Conceptos de arqueo', 'cash'],
     ],

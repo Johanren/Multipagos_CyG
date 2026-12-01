@@ -65,6 +65,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
     view('parametrizacion/categoria_form', [
         'tituloPagina' => $editando ? 'Editar categoría' : 'Nueva categoría', 'subtitulo' => 'Parametrización · Categorías',
         'form' => $form, 'errores' => $errores, 'editando' => $editando, 'actual' => $actual,
+        'historial' => $editando ? historial_registro('categoria', $id) : [],
     ]);
     return;
 }
@@ -110,8 +111,7 @@ if ($accion === 'ver' || $accion === 'productos') {
     if ($accion === 'productos') {
         Bloques::responder($productos);
     }
-    $historial = Db::all("SELECT accion, usuario_nombre, descripcion, detalle, creado_en FROM bitacora
-        WHERE entidad = 'categoria' AND entidad_id = ? ORDER BY id DESC LIMIT 10", [(string) $c['id']]);
+    $historial = historial_registro('categoria', $c['id']);
     $resumen = Db::one('SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos,
             COALESCE(SUM(estado = 1 AND stock_actual <= stock_minimo), 0) por_reponer,
             COALESCE(SUM(CASE WHEN estado = 1 THEN stock_actual * costo END), 0) valor

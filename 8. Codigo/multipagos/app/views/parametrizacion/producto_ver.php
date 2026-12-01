@@ -48,14 +48,6 @@ unset($h);
       <?php if (Acl::puede('inventario', 'ver')): ?>
         <a class="btn btn-suave" href="<?= e(url('inventario/movimientos', ['producto' => $p['id']])) ?>"><?= icon('list') ?>Kárdex</a>
       <?php endif; ?>
-      <?php if (Acl::puede('parametrizacion', 'editar')): ?>
-        <a data-modal="Editar producto" class="btn btn-tinta" href="<?= e(url('parametrizacion/productos', ['a' => 'editar', 'id' => $p['id']])) ?>"><?= icon('edit') ?>Editar</a>
-        <form method="post" action="<?= e(url('parametrizacion/productos', ['a' => 'estado'])) ?>" data-envio-unico
-              data-confirmar="<?= (int) $p['estado'] ? '¿Desactivar este producto? No estará disponible para nuevas ventas ni entradas.' : '¿Activar este producto?' ?>">
-          <?= Csrf::field() ?><input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
-          <button class="btn <?= (int) $p['estado'] ? 'btn-peligro' : 'btn-exito' ?>" type="submit"><?= icon('power') ?><?= (int) $p['estado'] ? 'Desactivar' : 'Activar' ?></button>
-        </form>
-      <?php endif; ?>
     </div>
   </section>
   <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>

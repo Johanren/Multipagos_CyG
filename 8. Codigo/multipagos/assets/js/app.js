@@ -422,6 +422,130 @@
     });
   }
 
+  /* =================================================================== varias opciones separadas por coma
+     <select data-autocompletar data-varios="3,5">: se escriben uno o varios nombres separados
+     por coma («Llaveros, Gorras»). Los códigos viajan en un campo oculto con el mismo nombre
+     del select («3,5»); el servidor los vuelve a validar. */
+  function autocompletarVarios(sel) {
+    autoId++;
+    var oculto = document.createElement('input');
+    oculto.type = 'hidden';
+    oculto.name = sel.getAttribute('name');
+    oculto.value = sel.getAttribute('data-varios') || '';
+    sel.removeAttribute('name');
+    var opciones = Array.prototype.slice.call(sel.options).filter(function (o) { return o.value !== ''; }).map(function (o) {
+      return { valor: o.value, texto: o.textContent.trim(), clave: normalizar(o.textContent.trim()) };
+    });
+    var caja = document.createElement('div');
+    caja.className = 'autocompletar';
+    var entrada = document.createElement('input');
+    entrada.type = 'text';
+    entrada.className = 'autocompletar-entrada';
+    entrada.setAttribute('role', 'combobox');
+    entrada.setAttribute('aria-autocomplete', 'list');
+    entrada.setAttribute('aria-expanded', 'false');
+    entrada.setAttribute('aria-controls', 'auto-lista-' + autoId);
+    entrada.setAttribute('autocomplete', 'off');
+    entrada.setAttribute('spellcheck', 'false');
+    entrada.placeholder = (sel.getAttribute('data-autocompletar') || 'Todas') + ' · separe con coma';
+    var etiqueta = sel.closest('label');
+    if (etiqueta && etiqueta.querySelector('span')) { entrada.setAttribute('aria-label', etiqueta.querySelector('span').textContent.trim() + ' (separe varias con coma)'); }
+    var abrirBtn = document.createElement('button');
+    abrirBtn.type = 'button';
+    abrirBtn.className = 'autocompletar-abrir';
+    abrirBtn.tabIndex = -1;
+    abrirBtn.setAttribute('aria-label', 'Ver todas las opciones');
+    abrirBtn.textContent = '▾';
+    var lista = document.createElement('ul');
+    lista.className = 'autocompletar-lista';
+    lista.id = 'auto-lista-' + autoId;
+    lista.setAttribute('role', 'listbox');
+    lista.setAttribute('aria-multiselectable', 'true');
+    lista.hidden = true;
+    caja.appendChild(entrada); caja.appendChild(abrirBtn); caja.appendChild(lista);
+    sel.insertAdjacentElement('afterend', caja);
+    caja.insertAdjacentElement('afterend', oculto);
+    sel.hidden = true;
+    sel.tabIndex = -1;
+    if (etiqueta) { etiqueta.addEventListener('click', function (e) { if (caja.contains(e.target)) { e.preventDefault(); } }); }
+
+    var porValor = function (v) { return opciones.filter(function (o) { return o.valor === v; })[0]; };
+    // Lo escrito → opciones: nombre exacto o, si no, la única opción que contiene el texto
+    var leer = function (texto) {
+      var r = [];
+      (texto === undefined ? entrada.value : texto).split(',').forEach(function (t) {
+        var n = normalizar(t.trim());
+        if (!n) { return; }
+        var o = opciones.filter(function (x) { return x.clave === n; })[0];
+        if (!o) { var c = opciones.filter(function (x) { return x.clave.indexOf(n) !== -1; }); if (c.length === 1) { o = c[0]; } }
+        if (o && r.indexOf(o) === -1) { r.push(o); }
+      });
+      return r;
+    };
+    var mostrar = function (elegidas, abierta) {
+      oculto.value = elegidas.map(function (o) { return o.valor; }).join(',');
+      entrada.value = elegidas.map(function (o) { return o.texto; }).join(', ') + (abierta && elegidas.length ? ', ' : '');
+      caja.classList.toggle('con-valor', elegidas.length > 0);
+    };
+    var confirmar = function () { mostrar(leer(), false); };
+    var visibles = [], activo = -1;
+    var cerrar = function () { lista.hidden = true; entrada.setAttribute('aria-expanded', 'false'); entrada.removeAttribute('aria-activedescendant'); };
+    var marcar = function (i) {
+      activo = i;
+      $$('li', lista).forEach(function (li, j) {
+        li.classList.toggle('activo', j === i);
+        if (j === i) { entrada.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+      });
+    };
+    var pintarLista = function () {
+      var partes = entrada.value.split(',');
+      var ultimo = normalizar(partes[partes.length - 1].trim());
+      var ya = leer(partes.slice(0, -1).join(',')); // solo las ya completas (antes de la última coma)
+      visibles = opciones.filter(function (o) { return !ultimo || o.clave.indexOf(ultimo) !== -1; });
+      while (lista.firstChild) { lista.removeChild(lista.firstChild); }
+      visibles.forEach(function (o, i) {
+        var li = document.createElement('li');
+        li.id = lista.id + '-' + i;
+        li.setAttribute('role', 'option');
+        var si = ya.indexOf(o) !== -1;
+        li.setAttribute('aria-selected', si ? 'true' : 'false');
+        if (si) { li.classList.add('elegido'); }
+        li.textContent = o.texto;
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); alternar(o); });
+        lista.appendChild(li);
+      });
+      if (!visibles.length) {
+        var nada = document.createElement('li');
+        nada.className = 'autocompletar-nada';
+        nada.textContent = 'Sin coincidencias';
+        lista.appendChild(nada);
+      }
+      lista.hidden = false;
+      entrada.setAttribute('aria-expanded', 'true');
+      marcar(visibles.length && ultimo ? 0 : -1);
+    };
+    // Agrega la opción (o la quita si ya estaba) y deja la lista abierta para escoger otra
+    var alternar = function (o) {
+      var r = leer(entrada.value.split(',').slice(0, -1).join(',')), k = r.indexOf(o); // sin lo que se estaba escribiendo
+      if (k === -1) { r.push(o); } else { r.splice(k, 1); }
+      mostrar(r, true);
+      pintarLista();
+    };
+    mostrar(oculto.value ? oculto.value.split(',').map(porValor).filter(Boolean) : [], false);
+    if (sel.form) { sel.form.addEventListener('submit', confirmar, true); }
+
+    entrada.addEventListener('focus', function () { if (entrada.value && !/,\s*$/.test(entrada.value)) { entrada.value += ', '; } pintarLista(); });
+    entrada.addEventListener('input', pintarLista);
+    entrada.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (lista.hidden) { pintarLista(); } else { marcar(Math.min(activo + 1, visibles.length - 1)); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(Math.max(activo - 1, 0)); }
+      else if (e.key === 'Enter') { if (!lista.hidden && activo >= 0 && visibles[activo]) { e.preventDefault(); alternar(visibles[activo]); } }
+      else if (e.key === 'Escape') { if (!lista.hidden) { e.preventDefault(); e.stopPropagation(); cerrar(); } }
+    });
+    entrada.addEventListener('blur', function () { confirmar(); cerrar(); });
+    abrirBtn.addEventListener('mousedown', function (e) { e.preventDefault(); if (lista.hidden) { entrada.focus(); } else { cerrar(); } });
+  }
+
   /* =================================================================== operaciones (Sprint 2)
      Solo muestran el cálculo mientras se digita. El servidor recalcula todo al
      guardar (tarifa, totales, stock) e ignora lo que envíe el navegador (RN-GEN-01). */
@@ -678,7 +802,9 @@
         });
       });
     });
-    $$('select[data-autocompletar]', ctx).forEach(function (sel) { if (una(sel, 'Aut')) { autocompletar(sel); } });
+    $$('select[data-autocompletar]', ctx).forEach(function (sel) {
+      if (una(sel, 'Aut')) { if (sel.hasAttribute('data-varios')) { autocompletarVarios(sel); } else { autocompletar(sel); } }
+    });
     $$('form[data-operacion]', ctx).forEach(function (f) { if (una(f, 'Ope')) { iniciarOperacion(f); } });
     $$('form[data-arqueo]', ctx).forEach(function (f) { if (una(f, 'Arq')) { iniciarArqueo(f); } });
     $$('[data-cerrar-aviso]', ctx).forEach(function (b) {

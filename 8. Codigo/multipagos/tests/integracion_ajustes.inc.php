@@ -56,7 +56,7 @@ Prueba::caso('PI-RC-04', 'El formulario muestra la regla de cada tipo; Tu Llave 
     contiene('Seleccione el tipo de transacción', $admin->cuerpo);
     igual($antes, $contar('transacciones'));
 });
-Prueba::caso('PI-RC-05', 'Paramétrica de tipos: crear con porcentaje, editar la regla, desactivar y eliminar (solo si no tiene transacciones)', function () use ($admin, $sufAj) {
+Prueba::caso('PI-RC-05', 'Paramétrica de tipos: crear con porcentaje, editar la regla y desactivar; no existe la opción de eliminar', function () use ($admin, $sufAj) {
     $nombre = 'QA tipo ' . $sufAj;
     $admin->get('index.php?r=parametrizacion/tipos&a=nuevo');
     $admin->post('index.php?r=parametrizacion/tipos&a=nuevo', $admin->tokens('a=nuevo') + ['nombre' => $nombre, 'regla' => 'porcentaje', 'porcentaje' => '0', 'orden' => '900', 'estado' => '1']);
@@ -75,16 +75,15 @@ Prueba::caso('PI-RC-05', 'Paramétrica de tipos: crear con porcentaje, editar la
     igual('0.00', $t['porcentaje'], 'el porcentaje solo se guarda con la regla de porcentaje');
     igual(0, (int) $t['estado']);
     afirmar((int) Db::val("SELECT COUNT(*) FROM bitacora WHERE entidad = 'tipo_transaccion' AND entidad_id = ? AND accion IN ('crear', 'editar')", [(string) $t['id']]) >= 2, 'sin bitácora');
-    // Un tipo con transacciones no se elimina (Giro Venezuela tiene las de PI-RC-01 de esta misma corrida)
-    $bancos = (int) Db::val("SELECT id FROM tipos_transaccion WHERE nombre = 'Giro Venezuela'");
-    afirmar((int) Db::val('SELECT COUNT(*) FROM transacciones WHERE tipo_id = ?', [$bancos]) > 0, 'Giro Venezuela debe tener transacciones para esta prueba');
+    // Solo se activa o desactiva (30/11/2026): no hay botón de eliminar y la petición directa no borra nada
     $admin->get('index.php?r=parametrizacion/tipos');
-    $admin->post('index.php?r=parametrizacion/tipos&a=eliminar', $admin->tokens('a=eliminar') + ['id' => (string) $bancos]);
-    contiene('No se puede eliminar', $admin->cuerpo);
-    igual(1, (int) Db::val('SELECT COUNT(*) FROM tipos_transaccion WHERE id = ?', [$bancos]));
+    no_contiene('a=eliminar', $admin->cuerpo);
+    $admin->post('index.php?r=parametrizacion/tipos&a=eliminar', $admin->tokens('id="acciones-tipos"') + ['id' => (string) $t['id']]);
+    igual(1, (int) Db::val('SELECT COUNT(*) FROM tipos_transaccion WHERE id = ?', [$t['id']]));
     $admin->get('index.php?r=parametrizacion/tipos');
-    $admin->post('index.php?r=parametrizacion/tipos&a=eliminar', $admin->tokens('a=eliminar') + ['id' => (string) $t['id']]);
-    igual(0, (int) Db::val('SELECT COUNT(*) FROM tipos_transaccion WHERE id = ?', [$t['id']]));
+    $admin->post('index.php?r=parametrizacion/tipos&a=estado', $admin->tokens('id="acciones-tipos"') + ['id' => (string) $t['id']]);
+    igual(1, (int) Db::val('SELECT estado FROM tipos_transaccion WHERE id = ?', [$t['id']]), 'activar');
+    Db::exec('DELETE FROM tipos_transaccion WHERE id = ?', [$t['id']]); // limpieza del dato de prueba
 });
 Prueba::caso('PI-RC-06', 'El cajero y el auditor consultan las paramétricas nuevas, pero no las modifican', function () use ($cajero, $auditor) {
     foreach ([$cajero, $auditor] as $c) {
@@ -100,7 +99,7 @@ Prueba::caso('PI-RC-06', 'El cajero y el auditor consultan las paramétricas nue
 
 Prueba::grupo('Ajustes 25/11 · Paramétrica de conceptos de arqueo');
 
-Prueba::caso('PI-CQ-01', 'Crear un concepto lo agrega al arqueo; editarlo o eliminarlo no cambia los arqueos guardados', function () use ($admin, $arqueo, $ultimoArqueo, $sufAj) {
+Prueba::caso('PI-CQ-01', 'Crear un concepto lo agrega al arqueo; editarlo o desactivarlo no cambia los arqueos guardados', function () use ($admin, $arqueo, $ultimoArqueo, $sufAj) {
     $nombre = 'QA concepto ' . $sufAj;
     $admin->get('index.php?r=parametrizacion/conceptos&a=nuevo');
     $admin->post('index.php?r=parametrizacion/conceptos&a=nuevo', $admin->tokens('a=nuevo') + ['nombre' => $nombre, 'grupo' => 'Plataformas', 'orden' => '55', 'estado' => '1']);
@@ -119,15 +118,20 @@ Prueba::caso('PI-CQ-01', 'Crear un concepto lo agrega al arqueo; editarlo o elim
     $admin->post('index.php?r=parametrizacion/conceptos&a=editar&id=' . $c['id'], $admin->tokens('a=editar') + ['nombre' => $nombre . ' editado', 'grupo' => 'Otros', 'orden' => '5', 'estado' => '1']);
     igual($nombre . ' editado', Db::val('SELECT nombre FROM conceptos_arqueo WHERE id = ?', [$c['id']]));
     igual($nombre, Db::val('SELECT concepto FROM arqueo_detalle WHERE arqueo_id = ? AND codigo = ?', [$a['id'], $c['codigo']]));
-    // Eliminar: desaparece del arqueo, el histórico lo conserva
+    // Desactivar (no hay opción de eliminar): desaparece del arqueo, el histórico lo conserva
     $admin->get('index.php?r=parametrizacion/conceptos');
-    $admin->post('index.php?r=parametrizacion/conceptos&a=eliminar', $admin->tokens('a=eliminar') + ['id' => (string) $c['id']]);
-    igual(0, (int) Db::val('SELECT COUNT(*) FROM conceptos_arqueo WHERE id = ?', [$c['id']]));
+    no_contiene('a=eliminar', $admin->cuerpo);
+    $admin->post('index.php?r=parametrizacion/conceptos&a=eliminar', $admin->tokens('id="acciones-conceptos"') + ['id' => (string) $c['id']]);
+    igual(1, (int) Db::val('SELECT COUNT(*) FROM conceptos_arqueo WHERE id = ?', [$c['id']]), 'la petición de eliminar no debe borrar');
+    $admin->get('index.php?r=parametrizacion/conceptos');
+    $admin->post('index.php?r=parametrizacion/conceptos&a=estado', $admin->tokens('id="acciones-conceptos"') + ['id' => (string) $c['id']]);
+    igual(0, (int) Db::val('SELECT estado FROM conceptos_arqueo WHERE id = ?', [$c['id']]));
     $admin->get('index.php?r=arqueo/diario');
     no_contiene('name="valor[' . $c['codigo'] . ']"', $admin->cuerpo);
     $admin->get('index.php?r=arqueo/historico&a=ver&id=' . $a['id']);
     contiene(e($nombre), $admin->cuerpo);
-    igual(1, (int) Db::val("SELECT COUNT(*) FROM bitacora WHERE entidad = 'concepto_arqueo' AND entidad_id = ? AND accion = 'eliminar'", [(string) $c['id']]));
+    igual(1, (int) Db::val("SELECT COUNT(*) FROM bitacora WHERE entidad = 'concepto_arqueo' AND entidad_id = ? AND accion = 'desactivar'", [(string) $c['id']]));
+    Db::exec('DELETE FROM conceptos_arqueo WHERE id = ?', [$c['id']]); // limpieza del dato de prueba
 });
 Prueba::caso('PI-CQ-02', 'Validaciones: nombre obligatorio y único (incluye «Valor total Ventas del día»), grupo válido', function () use ($admin) {
     $antes = (int) Db::val('SELECT COUNT(*) FROM conceptos_arqueo');

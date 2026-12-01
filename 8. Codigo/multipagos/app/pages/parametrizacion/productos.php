@@ -122,6 +122,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
         'tituloPagina' => $editando ? 'Editar producto' : 'Nuevo producto', 'subtitulo' => 'Parametrización · Productos',
         'form' => $form, 'errores' => $errores, 'editando' => $editando, 'actual' => $actual,
         'categorias' => $categorias, 'stockEditable' => $stockEditable,
+        'historial' => $editando ? historial_registro('producto', $id) : [],
     ]);
     return;
 }
@@ -140,8 +141,7 @@ if ($accion === 'estado' && is_post()) {
 
 if ($accion === 'ver') {
     $p = producto_o_404(get_int('id'));
-    $historial = Db::all("SELECT accion, usuario_nombre, descripcion, detalle, creado_en FROM bitacora
-        WHERE entidad = 'producto' AND entidad_id = ? ORDER BY id DESC LIMIT 10", [(string) $p['id']]);
+    $historial = historial_registro('producto', $p['id']);
     // Para mostrar nombres de categoría en el historial
     $nombresCat = [];
     foreach (Db::all('SELECT id, nombre FROM categorias') as $c) {
@@ -157,7 +157,7 @@ if ($accion === 'ver') {
 // --------------------------------------------------------------------- listado (por bloques)
 $puedeEditar = Acl::puede('parametrizacion', 'editar');
 $f = [
-    'categoria' => get_int('categoria') ?: '',
+    'categoria' => implode(',', ids_csv(get('categoria'))),
     'estado'    => in_array(get('estado'), ['0', '1'], true) ? get('estado') : '',
     'reponer'   => get('reponer') === '1' ? '1' : '',
 ];
@@ -172,8 +172,7 @@ if ($q !== '') {
     }
 }
 if ($f['categoria'] !== '') {
-    $where[] = 'p.categoria_id = ?';
-    $params[] = (int) $f['categoria'];
+    $where[] = sql_en('p.categoria_id', ids_csv($f['categoria']), $params);
 }
 if ($f['estado'] !== '') {
     $where[] = 'p.estado = ?';

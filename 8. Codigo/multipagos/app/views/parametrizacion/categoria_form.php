@@ -36,10 +36,14 @@ $destino = $editando ? url('parametrizacion/categorias', ['a' => 'editar', 'id' 
       <a class="btn btn-suave" data-cancelar href="<?= e($editando ? url('parametrizacion/categorias', ['a' => 'ver', 'id' => $actual['id']]) : url('parametrizacion/categorias')) ?>">Cancelar</a>
     </div>
   </form>
+  <?php if ($editando): ?>
+  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
+  <?php else: ?>
   <aside class="tarjeta nota-lateral">
     <h3>Catálogo unificado</h3>
     <p>Las categorías se usan tanto en la paramétrica de productos como en el inventario.</p>
     <p>Una categoría inactiva conserva sus productos, pero no se puede asignar a productos nuevos.</p>
     <p class="suave">El código no se puede modificar después de creado, porque identifica a los productos de la categoría.</p>
   </aside>
+  <?php endif; ?>
 </div>

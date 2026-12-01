@@ -23,7 +23,7 @@ if ($producto && get('desde') === '') {
 $f = [
     'desde' => $desde, 'hasta' => $hasta,
     'tipo' => array_key_exists(get('tipo'), $tipos) ? get('tipo') : (in_array(get('tipo'), ['entradas', 'salidas'], true) ? get('tipo') : ''),
-    'categoria' => get_int('categoria') ?: '', 'q' => mb_substr(get('q'), 0, 100), 'producto' => $producto ? (string) $productoId : '',
+    'categoria' => implode(',', ids_csv(get('categoria'))), 'q' => mb_substr(get('q'), 0, 100), 'producto' => $producto ? (string) $productoId : '',
 ];
 $where = ['m.fecha BETWEEN ? AND ?'];
 $params = [$desde, $hasta];
@@ -31,7 +31,7 @@ if ($f['tipo'] === 'entradas') { $where[] = 'm.sentido > 0'; }
 elseif ($f['tipo'] === 'salidas') { $where[] = 'm.sentido < 0'; }
 elseif ($f['tipo'] !== '') { $where[] = 'm.tipo = ?'; $params[] = $f['tipo']; }
 if ($producto) { $where[] = 'm.producto_id = ?'; $params[] = $productoId; }
-if ($f['categoria'] !== '') { $where[] = 'm.producto_id IN (SELECT id FROM productos WHERE categoria_id = ?)'; $params[] = (int) $f['categoria']; }
+if ($f['categoria'] !== '') { $where[] = 'm.producto_id IN (SELECT id FROM productos WHERE ' . sql_en('categoria_id', ids_csv($f['categoria']), $params) . ')'; }
 if ($f['q'] !== '') { $where[] = 'm.producto_id IN (SELECT id FROM productos WHERE nombre LIKE ? OR sku LIKE ?)'; array_push($params, Db::like($f['q']), Db::like($f['q'])); }
 $base = 'FROM movimientos m WHERE ' . implode(' AND ', $where);
 

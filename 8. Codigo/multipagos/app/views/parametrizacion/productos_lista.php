@@ -2,10 +2,7 @@
   <input type="hidden" name="r" value="parametrizacion/productos">
   <label class="campo campo-ancho"><span>Buscar por nombre o código</span>
     <input type="search" name="q" value="<?= e($q) ?>" maxlength="100" placeholder="Llavero, mug, LLA-001…" autocomplete="off" data-bloques-buscar></label>
-  <label class="campo"><span>Categoría</span>
-    <select name="categoria" data-autocompletar="Todas las categorías"><option value="">Todas las categorías</option>
-      <?php foreach ($categorias as $c): ?><option value="<?= (int) $c['id'] ?>"<?= (string) $filtros['categoria'] === (string) $c['id'] ? ' selected' : '' ?>><?= e($c['nombre']) ?></option><?php endforeach; ?>
-    </select></label>
+  <?= filtro_categorias($categorias, $filtros['categoria']) ?>
   <label class="campo"><span>Estado</span>
     <select name="estado"><option value="">Todos</option>
       <option value="1"<?= $filtros['estado'] === '1' ? ' selected' : '' ?>>Activo</option>

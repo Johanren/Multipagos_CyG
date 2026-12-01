@@ -87,6 +87,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
         'tituloPagina' => $editando ? 'Editar servicio' : 'Nuevo servicio',
         'subtitulo' => 'Parametrización · Servicios',
         'form' => $form, 'errores' => $errores, 'editando' => $editando, 'actual' => $actual, 'tipos' => $tipos,
+        'historial' => $editando ? historial_registro('servicio', $id) : [],
     ]);
     return;
 }
@@ -107,8 +108,7 @@ if ($accion === 'estado' && is_post()) {
 // --------------------------------------------------------------------- detalle
 if ($accion === 'ver') {
     $s = servicio_o_404(get_int('id'));
-    $historial = Db::all("SELECT accion, usuario_nombre, descripcion, detalle, creado_en FROM bitacora
-        WHERE entidad = 'servicio' AND entidad_id = ? ORDER BY id DESC LIMIT 10", [(string) $s['id']]);
+    $historial = historial_registro('servicio', $s['id']);
     view('parametrizacion/servicio_ver', [
         'tituloPagina' => $s['nombre'], 'subtitulo' => 'Parametrización · Servicio ' . codigo_servicio($s['id']),
         's' => $s, 'historial' => $historial,

@@ -37,10 +37,14 @@ $destino = $editando ? url('parametrizacion/conceptos', ['a' => 'editar', 'id' =
       <a class="btn btn-suave" data-cancelar href="<?= e(url('parametrizacion/conceptos')) ?>">Cancelar</a>
     </div>
   </form>
+  <?php if ($editando): ?>
+  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
+  <?php else: ?>
   <aside class="tarjeta nota-lateral">
     <h3>Arqueo de caja</h3>
     <p>Los conceptos activos aparecen en el arqueo diario, agrupados y en el orden indicado. El total del arqueo suma todos los conceptos.</p>
     <p>«Valor total Ventas del día» es fijo: lo calcula el sistema y siempre va primero.</p>
-    <p class="suave">Editar, desactivar o eliminar un concepto no cambia los arqueos ya guardados.</p>
+    <p class="suave">Editar o desactivar un concepto no cambia los arqueos ya guardados.</p>
   </aside>
+  <?php endif; ?>
 </div>

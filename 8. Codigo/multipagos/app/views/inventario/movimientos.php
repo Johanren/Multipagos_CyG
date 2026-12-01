@@ -28,10 +28,7 @@
   <?php if (!$producto): ?>
   <label class="campo campo-ancho"><span>Producto (nombre o código)</span>
     <input type="search" name="q" value="<?= e($filtros['q']) ?>" maxlength="100" placeholder="Llavero, LLA-001…" autocomplete="off"></label>
-  <label class="campo"><span>Categoría</span>
-    <select name="categoria" data-autocompletar="Todas las categorías"><option value="">Todas las categorías</option>
-      <?php foreach ($categorias as $c): ?><option value="<?= (int) $c['id'] ?>"<?= (string) $filtros['categoria'] === (string) $c['id'] ? ' selected' : '' ?>><?= e($c['nombre']) ?></option><?php endforeach; ?>
-    </select></label>
+  <?= filtro_categorias($categorias, $filtros['categoria']) ?>
   <?php endif; ?>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>

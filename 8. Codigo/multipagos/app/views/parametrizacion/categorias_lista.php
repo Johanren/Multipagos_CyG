@@ -8,6 +8,7 @@
 
 <section class="estantes">
   <?php foreach ($categorias as $c): ?>
+    <div class="estante-caja">
     <a class="estante<?= (int) $c['estado'] ? '' : ' estante-off' ?>" href="<?= e(url('parametrizacion/categorias', ['a' => 'ver', 'id' => $c['id']])) ?>">
       <span class="estante-cod"><?= e($c['codigo']) ?></span>
       <h3><?= e($c['nombre']) ?></h3>
@@ -18,6 +19,10 @@
         <span class="estado estado-<?= (int) $c['estado'] ? 'on' : 'off' ?>"><?= (int) $c['estado'] ? 'Activa' : 'Inactiva' ?></span>
       </footer>
     </a>
+    <?php if ($puedeEditar): ?>
+      <a class="btn-ico estante-editar" data-modal="Editar categoría" href="<?= e(url('parametrizacion/categorias', ['a' => 'editar', 'id' => $c['id']])) ?>" title="Editar" aria-label="Editar <?= e($c['nombre']) ?>"><?= icon('edit') ?></a>
+    <?php endif; ?>
+    </div>
   <?php endforeach; ?>
   <?php if (!$categorias): ?><p class="vacio">Aún no hay categorías.</p><?php endif; ?>
 </section>
