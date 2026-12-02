@@ -111,14 +111,13 @@ if ($accion === 'ver' || $accion === 'productos') {
     if ($accion === 'productos') {
         Bloques::responder($productos);
     }
-    $historial = historial_registro('categoria', $c['id']);
     $resumen = Db::one('SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos,
             COALESCE(SUM(estado = 1 AND stock_actual <= stock_minimo), 0) por_reponer,
             COALESCE(SUM(CASE WHEN estado = 1 THEN stock_actual * costo END), 0) valor
         FROM productos WHERE categoria_id = ?', [(int) $c['id']]);
     view('parametrizacion/categoria_ver', [
         'tituloPagina' => $c['nombre'], 'subtitulo' => 'Parametrización · Categoría ' . $c['codigo'],
-        'c' => $c, 'productos' => $productos, 'historial' => $historial, 'resumen' => $resumen,
+        'c' => $c, 'productos' => $productos, 'resumen' => $resumen,
     ]);
     return;
 }

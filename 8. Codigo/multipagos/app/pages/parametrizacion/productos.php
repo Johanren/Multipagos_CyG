@@ -141,15 +141,9 @@ if ($accion === 'estado' && is_post()) {
 
 if ($accion === 'ver') {
     $p = producto_o_404(get_int('id'));
-    $historial = historial_registro('producto', $p['id']);
-    // Para mostrar nombres de categoría en el historial
-    $nombresCat = [];
-    foreach (Db::all('SELECT id, nombre FROM categorias') as $c) {
-        $nombresCat[(int) $c['id']] = $c['nombre'];
-    }
     view('parametrizacion/producto_ver', [
         'tituloPagina' => $p['nombre'], 'subtitulo' => 'Parametrización · Producto ' . $p['sku'],
-        'p' => $p, 'historial' => $historial, 'nombresCat' => $nombresCat,
+        'p' => $p,
     ]);
     return;
 }
