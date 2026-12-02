@@ -811,6 +811,10 @@ form.enviando { opacity: .7; }
 .autocompletar-lista mark { background: none; color: var(--rojo); font-weight: 800; padding: 0; }
 .consola .autocompletar { background: #061a36; border-color: var(--c-borde); }
 .filtros .campo:has(.autocompletar) { flex: 1 1 220px; }
+.etq-ayuda { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+/* Detalle (Ver) sin panel lateral: el historial solo se muestra al editar */
+.rejilla-ver { max-width: 900px; }
+.rejilla-ver-ancha { max-width: none; display: grid; gap: 18px; }
 .autocompletar-lista { min-width: 240px; }
 .autocompletar-lista li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .autocompletar-lista li.elegido::after { float: none; margin-left: auto; }

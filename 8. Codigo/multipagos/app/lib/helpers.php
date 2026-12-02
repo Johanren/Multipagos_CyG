@@ -545,12 +545,12 @@ function filtro_categorias(array $categorias, $seleccion)
  */
 function filtro_varios($nombre, $etiqueta, $todos, array $opciones, array $seleccion)
 {
-    $h = '<label class="campo"><span>' . e($etiqueta) . '</span><select name="' . e($nombre) . '" data-autocompletar="' . e($todos)
+    $h = '<label class="campo"><span>' . e($etiqueta) . ' <small class="etq-ayuda">· varias con coma</small></span><select name="' . e($nombre) . '" data-autocompletar="' . e($todos)
         . '" data-varios="' . e(implode(',', $seleccion)) . '"><option value="">' . e($todos) . '</option>';
     foreach ($opciones as $valor => $texto) {
         $h .= '<option value="' . e($valor) . '"' . ($seleccion && (string) $valor === (string) $seleccion[0] ? ' selected' : '') . '>' . e($texto) . '</option>';
     }
-    return $h . '</select><small class="ayuda">Puede escribir varias separadas por coma.</small></label>';
+    return $h . '</select></label>';
 }
 
 /** Valores separados por coma, solo los permitidos y sin repetir («Billetes,Monedas» → ['Billetes', 'Monedas']). */

@@ -2,22 +2,8 @@
 list($tono, $txt) = estado_stock($p['stock_actual'], $p['stock_minimo']);
 $margen = (int) $p['precio'] - (int) $p['costo'];
 $pct = (int) $p['precio'] > 0 ? round($margen * 100 / (int) $p['precio']) : 0;
-// Traduce ids de categoría en el historial
-foreach ($historial as &$h) {
-    if ($h['detalle']) {
-        $d = json_decode($h['detalle'], true);
-        if (isset($d['categoria_id']['antes'])) {
-            foreach (['antes', 'despues'] as $k) {
-                $cid = (int) $d['categoria_id'][$k];
-                $d['categoria_id'][$k] = isset($nombresCat[$cid]) ? $nombresCat[$cid] : $cid;
-            }
-            $h['detalle'] = json_encode($d, JSON_UNESCAPED_UNICODE);
-        }
-    }
-}
-unset($h);
 ?>
-<div class="rejilla-form">
+<div class="rejilla-ver">
   <section class="tarjeta ficha">
     <header class="ficha-cab">
       <div class="ficha-ico ficha-rojo"><?= icon('bag') ?></div>
@@ -50,5 +36,4 @@ unset($h);
       <?php endif; ?>
     </div>
   </section>
-  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
 </div>

@@ -20,7 +20,7 @@
   </div>
 </section>
 
-<div class="rejilla-detalle">
+<div class="rejilla-ver rejilla-ver-ancha">
   <section class="tarjeta tarjeta-tabla">
     <header class="tabla-cab">
       <h2>Productos de la categoría</h2>
@@ -35,5 +35,4 @@
         ['etq' => 'Estado'], ['etq' => '', 'clase' => 'acciones-col'],
     ], $productos, 'Esta categoría no tiene productos que coincidan.') ?>
   </section>
-  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
 </div>

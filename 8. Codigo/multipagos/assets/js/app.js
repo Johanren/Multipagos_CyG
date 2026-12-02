@@ -447,7 +447,8 @@
     entrada.setAttribute('aria-controls', 'auto-lista-' + autoId);
     entrada.setAttribute('autocomplete', 'off');
     entrada.setAttribute('spellcheck', 'false');
-    entrada.placeholder = (sel.getAttribute('data-autocompletar') || 'Todas') + ' · separe con coma';
+    entrada.placeholder = sel.getAttribute('data-autocompletar') || 'Todas';
+    entrada.title = 'Escriba una o varias opciones separadas por coma';
     var etiqueta = sel.closest('label');
     if (etiqueta && etiqueta.querySelector('span')) { entrada.setAttribute('aria-label', etiqueta.querySelector('span').textContent.trim() + ' (separe varias con coma)'); }
     var abrirBtn = document.createElement('button');

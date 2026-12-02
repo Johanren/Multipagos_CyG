@@ -1,4 +1,4 @@
-<div class="rejilla-form">
+<div class="rejilla-ver">
   <section class="tarjeta ficha">
     <header class="ficha-cab">
       <div class="ficha-ico ficha-<?= $s['tipo'] === 'Billetera' ? 'azul' : 'rojo' ?>"><?= icon($s['tipo'] === 'Billetera' ? 'wallet' : 'printer') ?></div>
@@ -19,5 +19,4 @@
       <a class="btn btn-suave" data-cancelar href="<?= e(url('parametrizacion/servicios')) ?>"><?= icon('back') ?>Volver al listado</a>
     </div>
   </section>
-  <?php require APP_ROOT . '/app/views/partials/historial.php'; ?>
 </div>

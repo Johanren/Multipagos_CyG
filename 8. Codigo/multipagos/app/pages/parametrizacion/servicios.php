@@ -108,10 +108,9 @@ if ($accion === 'estado' && is_post()) {
 // --------------------------------------------------------------------- detalle
 if ($accion === 'ver') {
     $s = servicio_o_404(get_int('id'));
-    $historial = historial_registro('servicio', $s['id']);
     view('parametrizacion/servicio_ver', [
         'tituloPagina' => $s['nombre'], 'subtitulo' => 'Parametrización · Servicio ' . codigo_servicio($s['id']),
-        's' => $s, 'historial' => $historial,
+        's' => $s,
     ]);
     return;
 }
