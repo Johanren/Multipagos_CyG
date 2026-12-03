@@ -24,8 +24,8 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'N.º'], ['etq' => 'Fecha y hora'], ['etq' => 'Tipo'], ['etq' => 'Plataforma'],
-      ['etq' => 'Valor', 'clase' => 'num'], ['etq' => 'Servicio', 'clase' => 'num'], ['etq' => 'Registró'],
+      ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha y hora', 'o' => 'fecha'], ['etq' => 'Tipo', 'o' => 'tipo'], ['etq' => 'Plataforma', 'o' => 'plataforma'],
+      ['etq' => 'Valor', 'clase' => 'num', 'o' => 'valor'], ['etq' => 'Servicio', 'clase' => 'num', 'o' => 'servicio'], ['etq' => 'Registró', 'o' => 'registro'],
   ], $bloque, 'No hay transacciones en el período y filtros seleccionados.') ?>
 </section>
 <p class="nota-pie"><?= icon('lock') ?>Las transacciones confirmadas no se modifican ni se eliminan: quedan para auditoría y reportes (RN-GEN-02).</p>

@@ -45,8 +45,8 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'N.º'], ['etq' => 'Fecha'], ['etq' => 'Tipo'], ['etq' => 'Producto'], ['etq' => 'Cant.', 'clase' => 'num'],
-      ['etq' => 'Stock', 'clase' => 'num'], ['etq' => 'Valor', 'clase' => 'num'], ['etq' => 'Observación'], ['etq' => 'Registró'],
+      ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha', 'o' => 'fecha'], ['etq' => 'Tipo', 'o' => 'tipo'], ['etq' => 'Producto', 'o' => 'producto'], ['etq' => 'Cant.', 'clase' => 'num', 'o' => 'cantidad'],
+      ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'], ['etq' => 'Valor', 'clase' => 'num', 'o' => 'valor'], ['etq' => 'Observación', 'o' => 'observacion'], ['etq' => 'Registró', 'o' => 'registro'],
   ], $bloque, 'No hay movimientos en el período y filtros seleccionados.') ?>
 </section>
 <p class="nota-pie"><?= icon('lock') ?>Historial inmutable: los movimientos confirmados no se modifican ni se eliminan; los errores se corrigen con un ajuste (RN-INV-05, RN-INV-06).</p>

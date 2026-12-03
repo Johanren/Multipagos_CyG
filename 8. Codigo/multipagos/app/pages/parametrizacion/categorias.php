@@ -59,7 +59,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
                 Audit::log('crear', 'parametrizacion', 'categoria', $id, 'Categoría ' . $form['codigo'] . ' · ' . $form['nombre'], $form);
                 flash('exito', 'Categoría «' . $form['nombre'] . '» creada.');
             }
-            terminar_formulario(url(RUTA_CAT, ['a' => 'ver', 'id' => $id]));
+            terminar_formulario(url(RUTA_CAT, ['a' => 'ver', 'id' => $id]), true);
         }
     }
     view('parametrizacion/categoria_form', [
@@ -105,7 +105,8 @@ if ($accion === 'ver' || $accion === 'productos') {
         $where .= ' AND (nombre LIKE ? OR sku LIKE ?)';
         array_push($params, Db::like($q), Db::like($q));
     }
-    $productos = Bloques::consultar('id, sku, nombre, precio, stock_actual, stock_minimo, estado', $where, $params, 'sku',
+    $productos = Bloques::consultar('id, sku, nombre, precio, stock_actual, stock_minimo, estado', $where, $params,
+        Orden::sql(['codigo' => 'sku', 'producto' => 'nombre', 'precio' => 'precio', 'stock' => 'stock_actual', 'estado' => 'estado'], 'sku', 'id'),
         $accion === 'productos' ? Bloques::numero() : 0);
     $productos['filas'] = array_map('celdas_producto_cat', $productos['filas']);
     if ($accion === 'productos') {

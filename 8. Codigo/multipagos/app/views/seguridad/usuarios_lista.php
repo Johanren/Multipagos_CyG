@@ -21,7 +21,7 @@
 <section class="tarjeta tarjeta-tabla">
   <div class="tabla-scroll">
     <table class="tabla">
-      <thead><tr><th>Usuario</th><th>Rol</th><th>Último acceso</th><th>Situación</th><th class="acciones-col">Acciones</th></tr></thead>
+      <thead><tr><?= Orden::th('usuario', 'Usuario') . Orden::th('rol', 'Rol') . Orden::th('acceso', 'Último acceso') . Orden::th('situacion', 'Situación') ?><th class="acciones-col">Acciones</th></tr></thead>
       <tbody>
       <?php foreach ($pag['filas'] as $x):
           $bloq = $x['bloqueado_hasta'] && strtotime($x['bloqueado_hasta']) > time(); ?>

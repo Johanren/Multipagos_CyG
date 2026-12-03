@@ -22,8 +22,8 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'N.º'], ['etq' => 'Fecha y hora'], ['etq' => 'Artículo'], ['etq' => 'Categoría'], ['etq' => 'Cant.', 'clase' => 'num'],
-      ['etq' => 'Unitario', 'clase' => 'num'], ['etq' => 'Total', 'clase' => 'num'], ['etq' => 'Registró'],
+      ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha y hora', 'o' => 'fecha'], ['etq' => 'Artículo', 'o' => 'articulo'], ['etq' => 'Categoría', 'o' => 'categoria'], ['etq' => 'Cant.', 'clase' => 'num', 'o' => 'cantidad'],
+      ['etq' => 'Unitario', 'clase' => 'num', 'o' => 'unitario'], ['etq' => 'Total', 'clase' => 'num', 'o' => 'total'], ['etq' => 'Registró', 'o' => 'registro'],
   ], $bloque, 'No hay ventas en el período y filtros seleccionados.') ?>
 </section>
 <p class="nota-pie"><?= icon('lock') ?>Las ventas confirmadas no se eliminan. Cada una tiene su salida de inventario asociada (RN-INV-09).</p>

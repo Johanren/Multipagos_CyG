@@ -23,8 +23,10 @@ $f = ['desde' => $desde, 'hasta' => $hasta, 'estado' => in_array(get('estado'), 
 $where = ['fecha BETWEEN ? AND ?'];
 $params = [$desde, $hasta];
 if ($f['estado'] !== '') { $where[] = 'estado = ?'; $params[] = $f['estado']; }
-$base = 'FROM arqueos WHERE ' . implode(' AND ', $where);
-$bloque = Bloques::consultar('id, creado_en, ventas_dia, total, estado, diferencia, usuario_id', $base, $params, 'fecha DESC, id DESC',
+$base = 'FROM arqueos a WHERE ' . implode(' AND ', $where);
+$bloque = Bloques::consultar('id, creado_en, ventas_dia, total, estado, diferencia, usuario_id', $base, $params,
+    Orden::sql(['numero' => 'a.id', 'fecha' => 'a.creado_en', 'ventas' => 'a.ventas_dia', 'total' => 'a.total', 'estado' => 'a.estado',
+        'diferencia' => 'a.diferencia', 'registro' => '(SELECT u.nombre FROM usuarios u WHERE u.id = a.usuario_id)'], 'a.fecha DESC, a.id DESC', 'a.id'),
     $accion === 'datos' ? Bloques::numero() : 0);
 $usuarios = Operacion::mapa('usuarios', array_column($bloque['filas'], 'usuario_id'));
 $bloque['filas'] = array_map(function ($a) use ($usuarios) {

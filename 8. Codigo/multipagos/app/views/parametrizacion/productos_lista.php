@@ -18,9 +18,9 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'Código'], ['etq' => 'Producto'], ['etq' => 'Categoría'], ['etq' => 'Costo', 'clase' => 'num'],
-      ['etq' => 'Precio', 'clase' => 'num'], ['etq' => 'Stock', 'clase' => 'num'], ['etq' => 'Mínimo', 'clase' => 'num'],
-      ['etq' => 'Estado'], ['etq' => 'Acciones', 'clase' => 'acciones-col'],
+      ['etq' => 'Código', 'o' => 'codigo'], ['etq' => 'Producto', 'o' => 'producto'], ['etq' => 'Categoría', 'o' => 'categoria'], ['etq' => 'Costo', 'clase' => 'num', 'o' => 'costo'],
+      ['etq' => 'Precio', 'clase' => 'num', 'o' => 'precio'], ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'], ['etq' => 'Mínimo', 'clase' => 'num', 'o' => 'minimo'],
+      ['etq' => 'Estado', 'o' => 'estado'], ['etq' => 'Acciones', 'clase' => 'acciones-col'],
   ], $bloque, 'No hay productos que coincidan con la búsqueda.') ?>
 </section>
 <p class="nota-pie"><?= icon('alert') ?>Cuando el stock es igual o inferior al mínimo se muestra la alerta «En mínimo» o «Reponer». Los productos se cargan de a 100 para no sobrecargar el sistema.</p>

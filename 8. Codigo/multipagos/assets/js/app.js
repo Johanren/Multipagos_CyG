@@ -1109,5 +1109,22 @@
     }, 1000);
   }
 
+  // Orden por columna: el clic en el encabezado vuelve a pedir la pantalla con ?o=&d= (lo ordena la
+  // base de datos) y la refresca en el mismo lugar, conservando filtros y posición en pantalla.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-ordenar]') : null;
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+    e.preventDefault();
+    if (ventana && ventana.contains(a)) { abrirEnVentana(a.href); return; }
+    try { history.replaceState(null, '', a.href); } catch (er) { window.location.href = a.href; return; }
+    refrescar();
+  });
+
+  // Al entrar a un módulo la pantalla empieza siempre arriba: el navegador no restaura el
+  // desplazamiento anterior (al volver o recargar). Guardar en la ventana emergente sí
+  // conserva la posición, porque solo se refresca el contenido.
+  try { if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; } } catch (e) {}
+  window.scrollTo(0, 0);
+
   iniciar(document);
 })();

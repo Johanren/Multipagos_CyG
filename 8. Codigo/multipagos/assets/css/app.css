@@ -811,6 +811,11 @@ form.enviando { opacity: .7; }
 .autocompletar-lista mark { background: none; color: var(--rojo); font-weight: 800; padding: 0; }
 .consola .autocompletar { background: #061a36; border-color: var(--c-borde); }
 .filtros .campo:has(.autocompletar) { flex: 1 1 220px; }
+.tabla th.ordenable a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.tabla th.ordenable a:hover { color: var(--azul); }
+.tabla th.num.ordenable a { justify-content: flex-end; }
+.orden-ico { font-size: 9px; opacity: .35; }
+.tabla th.ordenada .orden-ico { opacity: 1; color: var(--azul); font-size: 10px; }
 .etq-ayuda { font-weight: 600; color: var(--muted); font-size: 11.5px; }
 /* Detalle (Ver) sin panel lateral: el historial solo se muestra al editar */
 .rejilla-ver { max-width: 900px; }

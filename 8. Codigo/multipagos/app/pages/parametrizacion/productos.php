@@ -108,7 +108,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
                 if ($precio < $costo) {
                     flash('aviso', 'Atención: el precio de venta es menor que el costo de adquisición.');
                 }
-                terminar_formulario(url(RUTA_PROD, ['a' => 'ver', 'id' => $id]));
+                terminar_formulario(url(RUTA_PROD, ['a' => 'ver', 'id' => $id]), true);
             } catch (PDOException $ex) {
                 if ($ex->getCode() !== '23000') {
                     throw $ex;
@@ -199,7 +199,8 @@ function celdas_producto(array $p, $puedeEditar)
 
 $bloque = Bloques::consultar('p.id, p.sku, p.nombre, p.costo, p.precio, p.stock_actual, p.stock_minimo, p.estado, c.nombre categoria',
     'FROM productos p JOIN categorias c ON c.id = p.categoria_id WHERE ' . implode(' AND ', $where),
-    $params, 'p.sku', $accion === 'datos' ? Bloques::numero() : 0);
+    $params, Orden::sql(['codigo' => 'p.sku', 'producto' => 'p.nombre', 'categoria' => 'c.nombre', 'costo' => 'p.costo', 'precio' => 'p.precio',
+        'stock' => 'p.stock_actual', 'minimo' => 'p.stock_minimo', 'estado' => 'p.estado'], 'p.sku', 'p.id'), $accion === 'datos' ? Bloques::numero() : 0);
 $bloque['filas'] = array_map(function ($p) use ($puedeEditar) { return celdas_producto($p, $puedeEditar); }, $bloque['filas']);
 
 if ($accion === 'datos') {

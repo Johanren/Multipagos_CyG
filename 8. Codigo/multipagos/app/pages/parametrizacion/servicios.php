@@ -78,7 +78,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
                     array_intersect_key($form, array_flip($campos)));
                 flash('exito', 'Servicio creado con el código ' . codigo_servicio($id) . '.');
             }
-            terminar_formulario(url(RUTA_SERV, ['a' => 'ver', 'id' => $id]));
+            terminar_formulario(url(RUTA_SERV, ['a' => 'ver', 'id' => $id]), true);
         }
         $form['precio_unitario'] = $form['precio_texto'];
     }
@@ -159,7 +159,8 @@ function celdas_servicio(array $s, $puedeEditar)
 }
 
 $bloque = Bloques::consultar('id, nombre, tipo, precio_unitario, estado', 'FROM servicios WHERE ' . implode(' AND ', $where),
-    $params, 'tipo, nombre', $accion === 'datos' ? Bloques::numero() : 0);
+    $params, Orden::sql(['codigo' => 'id', 'servicio' => 'nombre', 'tipo' => 'tipo', 'precio' => 'precio_unitario', 'estado' => 'estado'], 'tipo, nombre', 'id'),
+    $accion === 'datos' ? Bloques::numero() : 0);
 $bloque['filas'] = array_map(function ($s) use ($puedeEditar) { return celdas_servicio($s, $puedeEditar); }, $bloque['filas']);
 if ($accion === 'datos') {
     Bloques::responder($bloque);

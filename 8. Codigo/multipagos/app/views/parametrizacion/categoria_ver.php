@@ -31,8 +31,8 @@
       <?php endif; ?>
     </header>
     <?= Bloques::tabla(url('parametrizacion/categorias', ['a' => 'productos', 'id' => $c['id']]), [
-        ['etq' => 'Código'], ['etq' => 'Producto'], ['etq' => 'Precio', 'clase' => 'num'], ['etq' => 'Stock', 'clase' => 'num'],
-        ['etq' => 'Estado'], ['etq' => '', 'clase' => 'acciones-col'],
+        ['etq' => 'Código', 'o' => 'codigo'], ['etq' => 'Producto', 'o' => 'producto'], ['etq' => 'Precio', 'clase' => 'num', 'o' => 'precio'], ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'],
+        ['etq' => 'Estado', 'o' => 'estado'], ['etq' => '', 'clase' => 'acciones-col'],
     ], $productos, 'Esta categoría no tiene productos que coincidan.') ?>
   </section>
 </div>
