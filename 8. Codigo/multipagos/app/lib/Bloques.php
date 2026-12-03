@@ -56,7 +56,13 @@ class Bloques
     {
         $th = '';
         foreach ($columnas as $c) {
-            $th .= '<th' . (!empty($c['clase']) ? ' class="' . e($c['clase']) . '"' : '') . '>' . e($c['etq']) . '</th>';
+            // 'o' => clave: columna ordenable (la clave debe estar en el mapa de Orden::sql de la pantalla)
+            $th .= !empty($c['o']) ? Orden::th($c['o'], $c['etq'], isset($c['clase']) ? $c['clase'] : '')
+                : '<th' . (!empty($c['clase']) ? ' class="' . e($c['clase']) . '"' : '') . '>' . e($c['etq']) . '</th>';
+        }
+        // Los bloques siguientes se piden con el mismo orden
+        if (Orden::params()) {
+            $urlDatos .= (strpos($urlDatos, '?') === false ? '?' : '&') . http_build_query(Orden::params(), '', '&', PHP_QUERY_RFC3986);
         }
         $json = json_encode($inicial, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         return '<div class="bloques" data-bloques data-url="' . e($urlDatos) . '" data-total="' . (int) $inicial['total']

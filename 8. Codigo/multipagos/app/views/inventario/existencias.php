@@ -45,8 +45,8 @@
 <section class="tarjeta tarjeta-tabla">
   <header class="tarjeta-cab"><h2>Existencias por producto</h2></header>
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'Código'], ['etq' => 'Producto'], ['etq' => 'Categoría'], ['etq' => 'Stock', 'clase' => 'num'], ['etq' => 'Mínimo', 'clase' => 'num'],
-      ['etq' => 'Costo', 'clase' => 'num'], ['etq' => 'Valor', 'clase' => 'num'], ['etq' => 'Estado'], ['etq' => 'Kárdex', 'clase' => 'acciones-col'],
+      ['etq' => 'Código', 'o' => 'codigo'], ['etq' => 'Producto', 'o' => 'producto'], ['etq' => 'Categoría', 'o' => 'categoria'], ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'], ['etq' => 'Mínimo', 'clase' => 'num', 'o' => 'minimo'],
+      ['etq' => 'Costo', 'clase' => 'num', 'o' => 'costo'], ['etq' => 'Valor', 'clase' => 'num', 'o' => 'valor'], ['etq' => 'Estado', 'o' => 'estado'], ['etq' => 'Kárdex', 'clase' => 'acciones-col'],
   ], $bloque, 'No hay productos que coincidan con los filtros.') ?>
 </section>
 <p class="nota-pie"><?= icon('alert') ?>El stock se calcula con los movimientos confirmados y no se edita a mano. Valor = existencias × costo de adquisición (RN-INV-08).</p>

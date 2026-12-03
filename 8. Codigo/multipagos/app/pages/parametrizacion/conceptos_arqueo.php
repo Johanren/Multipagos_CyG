@@ -67,7 +67,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
                 Audit::log('crear', 'parametrizacion', 'concepto_arqueo', $id, 'Concepto de arqueo ' . $form['nombre'], $form);
                 flash('exito', 'Concepto «' . $form['nombre'] . '» creado. Ya aparece en el arqueo de caja.');
             }
-            terminar_formulario(url(RUTA_CAQ));
+            terminar_formulario(url(RUTA_CAQ), true);
         }
     }
     view('parametrizacion/concepto_arqueo_form', [
@@ -104,11 +104,12 @@ if ($f['grupo'] !== '') { $where[] = sql_en_texto('c.grupo', explode(',', $f['gr
 if ($f['estado'] !== '') { $where[] = 'c.estado = ?'; $params[] = (int) $f['estado']; }
 $pag = Db::paginar('c.*, (SELECT COUNT(*) FROM arqueo_detalle d WHERE d.codigo = c.codigo) usos',
     'FROM conceptos_arqueo c WHERE ' . implode(' AND ', $where), $params,
-    "c.estado DESC, FIELD(c.grupo, 'Plataformas', 'Billetes', 'Monedas', 'Otros'), c.orden, c.nombre",
+    Orden::sql(['orden' => 'c.orden', 'concepto' => 'c.nombre', 'usos' => 'usos', 'estado' => 'c.estado'],
+        "c.estado DESC, FIELD(c.grupo, 'Plataformas', 'Billetes', 'Monedas', 'Otros'), c.orden, c.nombre", 'c.id'),
     get_int('p', 1), por_pagina(config('paginacion')));
 $resumen = Db::one('SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos FROM conceptos_arqueo');
 view('parametrizacion/conceptos_arqueo_lista', [
     'tituloPagina' => 'Conceptos de arqueo', 'subtitulo' => 'Parametrización · Conceptos del arqueo de caja diario',
-    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen'), 'resumen' => $resumen, 'grupos' => GRUPOS_ARQUEO,
+    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen') + Orden::params(), 'resumen' => $resumen, 'grupos' => GRUPOS_ARQUEO,
     'puedeCrear' => Acl::puede('parametrizacion', 'crear'), 'puedeEditar' => Acl::puede('parametrizacion', 'editar'),
 ]);

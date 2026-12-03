@@ -31,7 +31,8 @@ $tipos = $pag['filas'];
   <header class="tarjeta-cab"><h2>Conceptos de venta de servicios financieros</h2></header>
   <div class="tabla-scroll">
     <table class="tabla">
-      <thead><tr><th>Orden</th><th>Tipo de transacción</th><th>Regla de cobro del valor del servicio</th><th class="num">Transacciones</th><th>Estado</th><th class="acciones-col">Acciones</th></tr></thead>
+      <thead><tr><?= Orden::th('orden', 'Orden') . Orden::th('tipo', 'Tipo de transacción') . Orden::th('regla', 'Regla de cobro del valor del servicio')
+        . Orden::th('usos', 'Transacciones', 'num') . Orden::th('estado', 'Estado') ?><th class="acciones-col">Acciones</th></tr></thead>
       <tbody>
       <?php foreach ($tipos as $t): ?>
         <tr<?= (int) $t['estado'] ? '' : ' class="fila-off"' ?>>

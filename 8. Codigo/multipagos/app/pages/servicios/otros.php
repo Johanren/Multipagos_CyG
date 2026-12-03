@@ -19,7 +19,9 @@ if ($accion === 'historial' || $accion === 'datos') {
     if ($f['servicio'] !== '') { $where[] = 'v.servicio_id = ?'; $params[] = (int) $f['servicio']; }
     $base = 'FROM ventas_servicios v WHERE ' . implode(' AND ', $where);
     $bloque = Bloques::consultar('v.id, v.creado_en, v.servicio_id, v.cantidad, v.valor_unitario, v.valor_total, v.usuario_id',
-        $base, $params, 'v.fecha DESC, v.id DESC', $accion === 'datos' ? Bloques::numero() : 0);
+        $base, $params, Orden::sql(['numero' => 'v.id', 'fecha' => 'v.creado_en', 'servicio' => '(SELECT s.nombre FROM servicios s WHERE s.id = v.servicio_id)',
+            'cantidad' => 'v.cantidad', 'unitario' => 'v.valor_unitario', 'total' => 'v.valor_total', 'registro' => '(SELECT u.nombre FROM usuarios u WHERE u.id = v.usuario_id)'],
+            'v.fecha DESC, v.id DESC', 'v.id'), $accion === 'datos' ? Bloques::numero() : 0);
     $nomServ = array_column(Db::all('SELECT id, nombre FROM servicios'), 'nombre', 'id');
     $usuarios = Operacion::mapa('usuarios', array_column($bloque['filas'], 'usuario_id'));
     $bloque['filas'] = array_map(function ($v) use ($nomServ, $usuarios) {

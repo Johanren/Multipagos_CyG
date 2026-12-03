@@ -29,7 +29,7 @@
 <section class="tarjeta tarjeta-tabla">
   <div class="tabla-scroll">
     <table class="tabla tabla-bitacora">
-      <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th><th>IP</th></tr></thead>
+      <thead><tr><?= Orden::th('fecha', 'Fecha y hora') . Orden::th('usuario', 'Usuario') . Orden::th('accion', 'Acción') ?><th>Detalle</th><?= Orden::th('ip', 'IP') ?></tr></thead>
       <tbody>
       <?php foreach ($pag['filas'] as $b): $det = $b['detalle'] ? json_decode($b['detalle'], true) : null; ?>
         <tr>

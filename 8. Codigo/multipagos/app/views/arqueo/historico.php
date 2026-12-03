@@ -21,8 +21,8 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'N.º'], ['etq' => 'Fecha y hora'], ['etq' => 'Ventas del día', 'clase' => 'num'], ['etq' => 'Total arqueo', 'clase' => 'num'],
-      ['etq' => 'Estado'], ['etq' => 'Diferencia', 'clase' => 'num'], ['etq' => 'Registró'], ['etq' => 'Detalle', 'clase' => 'acciones-col'],
+      ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha y hora', 'o' => 'fecha'], ['etq' => 'Ventas del día', 'clase' => 'num', 'o' => 'ventas'], ['etq' => 'Total arqueo', 'clase' => 'num', 'o' => 'total'],
+      ['etq' => 'Estado', 'o' => 'estado'], ['etq' => 'Diferencia', 'clase' => 'num', 'o' => 'diferencia'], ['etq' => 'Registró', 'o' => 'registro'], ['etq' => 'Detalle', 'clase' => 'acciones-col'],
   ], $bloque, 'No hay arqueos en el período seleccionado.') ?>
 </section>
 <p class="nota-pie"><?= icon('lock') ?>Un arqueo guardado no se modifica. Si se detecta un error, registre un nuevo arqueo: queda el historial completo.</p>

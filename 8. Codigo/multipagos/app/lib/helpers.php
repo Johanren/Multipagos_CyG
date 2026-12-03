@@ -64,11 +64,16 @@ function es_modal()
  * Termina un formulario guardado con éxito: en modal responde JSON con los
  * avisos; en página completa redirige (patrón POST-redirect-GET).
  */
-function terminar_formulario($destino)
+/**
+ * Termina un formulario guardado. En la ventana emergente responde JSON: con $quedarse la ventana
+ * se cierra y la pantalla de fondo se actualiza en el mismo lugar (se ve el cambio sin cambiar de
+ * página); si no, la ventana abre $destino. Sin ventana, redirige a $destino.
+ */
+function terminar_formulario($destino, $quedarse = false)
 {
     if (es_modal()) {
         header('Content-Type: application/json; charset=UTF-8');
-        echo json_encode(['ok' => true, 'avisos' => flashes(), 'destino' => $destino], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        echo json_encode(['ok' => true, 'avisos' => flashes(), 'destino' => $quedarse ? null : $destino], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
     redirect($destino);

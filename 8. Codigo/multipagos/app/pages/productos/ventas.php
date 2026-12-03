@@ -19,7 +19,10 @@ if ($accion === 'historial' || $accion === 'datos') {
     if ($f['q'] !== '') { $where[] = 'v.producto_id IN (SELECT id FROM productos WHERE nombre LIKE ? OR sku LIKE ?)'; array_push($params, Db::like($f['q']), Db::like($f['q'])); }
     $base = 'FROM ventas v WHERE ' . implode(' AND ', $where);
     $bloque = Bloques::consultar('v.id, v.creado_en, v.producto_id, v.cantidad, v.valor_unitario, v.valor_total, v.usuario_id',
-        $base, $params, 'v.fecha DESC, v.id DESC', $accion === 'datos' ? Bloques::numero() : 0);
+        $base, $params, Orden::sql(['numero' => 'v.id', 'fecha' => 'v.creado_en', 'articulo' => '(SELECT p.nombre FROM productos p WHERE p.id = v.producto_id)',
+            'categoria' => '(SELECT c.nombre FROM productos p JOIN categorias c ON c.id = p.categoria_id WHERE p.id = v.producto_id)',
+            'cantidad' => 'v.cantidad', 'unitario' => 'v.valor_unitario', 'total' => 'v.valor_total', 'registro' => '(SELECT u.nombre FROM usuarios u WHERE u.id = v.usuario_id)'],
+            'v.fecha DESC, v.id DESC', 'v.id'), $accion === 'datos' ? Bloques::numero() : 0);
     $prods = Operacion::mapa('productos', array_column($bloque['filas'], 'producto_id'), 'id, sku, nombre, categoria_id');
     $cats = array_column($categorias, 'nombre', 'id');
     $usuarios = Operacion::mapa('usuarios', array_column($bloque['filas'], 'usuario_id'));

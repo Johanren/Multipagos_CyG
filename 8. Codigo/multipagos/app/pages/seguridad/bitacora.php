@@ -35,7 +35,8 @@ if ($f['q'] !== '') {
     $where[] = '(descripcion LIKE ? OR usuario_nombre LIKE ? OR ip LIKE ?)';
     array_push($params, Db::like($f['q']), Db::like($f['q']), Db::like($f['q']));
 }
-$pag = Db::paginar('*', 'FROM bitacora WHERE ' . implode(' AND ', $where), $params, 'id DESC', get_int('p', 1), por_pagina(25));
+$pag = Db::paginar('*', 'FROM bitacora WHERE ' . implode(' AND ', $where), $params,
+    Orden::sql(['fecha' => 'id', 'usuario' => 'usuario_nombre', 'accion' => 'accion', 'ip' => 'ip'], 'id DESC', 'id'), get_int('p', 1), por_pagina(25));
 
 $alertasSeg = (int) Db::val("SELECT COUNT(*) FROM bitacora WHERE ambito = 'app'
     AND accion IN ('login_fallido','cuenta_bloqueada','login_bloqueado_ip','acceso_denegado','csrf_rechazado')
@@ -43,7 +44,7 @@ $alertasSeg = (int) Db::val("SELECT COUNT(*) FROM bitacora WHERE ambito = 'app'
 
 view('seguridad/bitacora', [
     'tituloPagina' => 'Bitácora de auditoría', 'subtitulo' => 'Seguridad · Registro inmutable de operaciones',
-    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen'), 'alertasSeg' => $alertasSeg,
+    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen') + Orden::params(), 'alertasSeg' => $alertasSeg,
     'usuarios' => Db::all('SELECT id, nombre, usuario FROM usuarios ORDER BY nombre'),
     'acciones' => acciones_bitacora(),
     'modulos' => Acl::modulos(),

@@ -36,7 +36,10 @@ if ($f['q'] !== '') { $where[] = 'm.producto_id IN (SELECT id FROM productos WHE
 $base = 'FROM movimientos m WHERE ' . implode(' AND ', $where);
 
 $bloque = Bloques::consultar('m.id, m.creado_en, m.tipo, m.sentido, m.cantidad, m.stock_anterior, m.stock_nuevo, m.total, m.observacion,
-        m.venta_id, m.producto_id, m.usuario_id', $base, $params, $producto ? 'm.id DESC' : 'm.fecha DESC, m.id DESC', $accion === 'datos' ? Bloques::numero() : 0);
+        m.venta_id, m.producto_id, m.usuario_id', $base, $params,
+        Orden::sql(['numero' => 'm.id', 'fecha' => 'm.creado_en', 'tipo' => 'm.tipo', 'producto' => '(SELECT p.nombre FROM productos p WHERE p.id = m.producto_id)',
+            'cantidad' => 'm.cantidad', 'stock' => 'm.stock_nuevo', 'valor' => 'm.total', 'observacion' => 'm.observacion', 'registro' => '(SELECT u.nombre FROM usuarios u WHERE u.id = m.usuario_id)'],
+            $producto ? 'm.id DESC' : 'm.fecha DESC, m.id DESC', 'm.id'), $accion === 'datos' ? Bloques::numero() : 0);
 $prods = Operacion::mapa('productos', array_column($bloque['filas'], 'producto_id'), 'id, sku, nombre');
 $usuarios = Operacion::mapa('usuarios', array_column($bloque['filas'], 'usuario_id'));
 $bloque['filas'] = array_map(function ($m) use ($prods, $usuarios) {

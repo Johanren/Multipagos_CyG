@@ -23,7 +23,9 @@ if ($accion === 'historial' || $accion === 'datos') {
     // Sin uniones: se recorre el índice (fecha, id) del más reciente al más antiguo (rendimiento con volumen)
     $base = 'FROM transacciones t WHERE ' . implode(' AND ', $where);
     $bloque = Bloques::consultar('t.id, t.creado_en, t.tipo_id, t.plataforma_id, t.valor_transaccion, t.valor_servicio, t.usuario_id',
-        $base, $params, 't.fecha DESC, t.id DESC', $accion === 'datos' ? Bloques::numero() : 0);
+        $base, $params, Orden::sql(['numero' => 't.id', 'fecha' => 't.creado_en', 'tipo' => '(SELECT x.nombre FROM tipos_transaccion x WHERE x.id = t.tipo_id)',
+            'plataforma' => '(SELECT x.nombre FROM plataformas x WHERE x.id = t.plataforma_id)', 'valor' => 't.valor_transaccion',
+            'servicio' => 't.valor_servicio', 'registro' => '(SELECT u.nombre FROM usuarios u WHERE u.id = t.usuario_id)'], 't.fecha DESC, t.id DESC', 't.id'), $accion === 'datos' ? Bloques::numero() : 0);
     $nomTipo = array_column(Db::all('SELECT id, nombre FROM tipos_transaccion'), 'nombre', 'id');
     $nomPlat = array_column(Db::all('SELECT id, nombre FROM plataformas'), 'nombre', 'id');
     $usuarios = Operacion::mapa('usuarios', array_column($bloque['filas'], 'usuario_id'));

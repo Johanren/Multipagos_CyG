@@ -169,10 +169,12 @@ if ($f['estado'] !== '') {
     $params[] = (int) $f['estado'];
 }
 $pag = Db::paginar('u.id, u.usuario, u.nombre, u.correo, u.estado, u.ultimo_acceso, u.bloqueado_hasta, u.debe_cambiar_clave, r.nombre rol_nombre, r.codigo rol_codigo',
-    'FROM usuarios u JOIN roles r ON r.id = u.rol_id WHERE ' . implode(' AND ', $where), $params, 'u.estado DESC, u.nombre', get_int('p', 1), por_pagina(config('paginacion')));
+    'FROM usuarios u JOIN roles r ON r.id = u.rol_id WHERE ' . implode(' AND ', $where), $params,
+    Orden::sql(['usuario' => 'u.nombre', 'rol' => 'r.nombre', 'acceso' => 'u.ultimo_acceso', 'situacion' => 'u.estado'], 'u.estado DESC, u.nombre', 'u.id'),
+    get_int('p', 1), por_pagina(config('paginacion')));
 
 view('seguridad/usuarios_lista', [
     'tituloPagina' => 'Usuarios', 'subtitulo' => 'Seguridad · Personas con acceso a la operación',
-    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen'), 'roles' => $roles, 'yo' => $yo,
+    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen') + Orden::params(), 'roles' => $roles, 'yo' => $yo,
     'puedeCrear' => Acl::puede('seguridad', 'crear'),
 ]);

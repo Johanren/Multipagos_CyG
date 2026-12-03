@@ -73,7 +73,7 @@ if ($accion === 'nuevo' || $accion === 'editar') {
                 Audit::log('crear', 'parametrizacion', 'tipo_transaccion', $id, 'Tipo de transacción ' . $datos['nombre'], $datos);
                 flash('exito', 'Tipo de transacción «' . $datos['nombre'] . '» creado.');
             }
-            terminar_formulario(url(RUTA_TIP));
+            terminar_formulario(url(RUTA_TIP), true);
         }
     }
     view('parametrizacion/tipo_form', [
@@ -109,11 +109,12 @@ if ($f['q'] !== '') { $where[] = 't.nombre LIKE ?'; $params[] = Db::like($f['q']
 if ($f['regla'] !== '') { $where[] = sql_en_texto('t.regla', explode(',', $f['regla']), $params); }
 if ($f['estado'] !== '') { $where[] = 't.estado = ?'; $params[] = (int) $f['estado']; }
 $pag = Db::paginar('t.*, (SELECT COUNT(*) FROM transacciones x WHERE x.tipo_id = t.id) usos',
-    'FROM tipos_transaccion t WHERE ' . implode(' AND ', $where), $params, 't.estado DESC, t.orden, t.nombre',
+    'FROM tipos_transaccion t WHERE ' . implode(' AND ', $where), $params,
+    Orden::sql(['orden' => 't.orden', 'tipo' => 't.nombre', 'regla' => 't.regla', 'usos' => 'usos', 'estado' => 't.estado'], 't.estado DESC, t.orden, t.nombre', 't.id'),
     get_int('p', 1), por_pagina(config('paginacion')));
 $resumen = Db::one("SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos, COALESCE(SUM(regla <> 'rangos'), 0) propia FROM tipos_transaccion");
 view('parametrizacion/tipos_lista', [
     'tituloPagina' => 'Tipos de transacción', 'subtitulo' => 'Parametrización · Conceptos de venta de servicios financieros y su regla de cobro',
-    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen'), 'resumen' => $resumen,
+    'pag' => $pag, 'filtros' => $f, 'f' => array_filter($f, 'strlen') + Orden::params(), 'resumen' => $resumen,
     'puedeCrear' => Acl::puede('parametrizacion', 'crear'), 'puedeEditar' => Acl::puede('parametrizacion', 'editar'),
 ]);

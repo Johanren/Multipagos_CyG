@@ -20,7 +20,7 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'N.º'], ['etq' => 'Fecha y hora'], ['etq' => 'Servicio'], ['etq' => 'Cantidad', 'clase' => 'num'],
-      ['etq' => 'Unitario', 'clase' => 'num'], ['etq' => 'Total', 'clase' => 'num'], ['etq' => 'Registró'],
+      ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha y hora', 'o' => 'fecha'], ['etq' => 'Servicio', 'o' => 'servicio'], ['etq' => 'Cantidad', 'clase' => 'num', 'o' => 'cantidad'],
+      ['etq' => 'Unitario', 'clase' => 'num', 'o' => 'unitario'], ['etq' => 'Total', 'clase' => 'num', 'o' => 'total'], ['etq' => 'Registró', 'o' => 'registro'],
   ], $bloque, 'No hay registros en el período y filtros seleccionados.') ?>
 </section>

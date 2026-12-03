@@ -23,7 +23,9 @@ if ($f['reponer'] === '1') { $where[] = 'p.stock_actual <= p.stock_minimo'; }
 $base = 'FROM productos p JOIN categorias c ON c.id = p.categoria_id WHERE ' . implode(' AND ', $where);
 
 $bloque = Bloques::consultar('p.id, p.sku, p.nombre, p.costo, p.stock_actual, p.stock_minimo, p.estado, c.nombre categoria',
-    $base, $params, 'c.nombre, p.nombre', $accion === 'datos' ? Bloques::numero() : 0);
+    $base, $params, Orden::sql(['codigo' => 'p.sku', 'producto' => 'p.nombre', 'categoria' => 'c.nombre', 'stock' => 'p.stock_actual',
+        'minimo' => 'p.stock_minimo', 'costo' => 'p.costo', 'valor' => '(p.stock_actual * p.costo)', 'estado' => 'p.estado'], 'c.nombre, p.nombre', 'p.id'),
+    $accion === 'datos' ? Bloques::numero() : 0);
 $bloque['filas'] = array_map(function ($p) {
     list($tono, $txt) = estado_stock($p['stock_actual'], $p['stock_minimo']);
     return ['c' => (int) $p['estado'] ? '' : 'fila-off', 'd' => [

@@ -29,7 +29,7 @@
 
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
-      ['etq' => 'Código'], ['etq' => 'Servicio'], ['etq' => 'Tipo'], ['etq' => 'Precio unitario', 'clase' => 'num'],
-      ['etq' => 'Estado'], ['etq' => 'Acciones', 'clase' => 'acciones-col'],
+      ['etq' => 'Código', 'o' => 'codigo'], ['etq' => 'Servicio', 'o' => 'servicio'], ['etq' => 'Tipo', 'o' => 'tipo'], ['etq' => 'Precio unitario', 'clase' => 'num', 'o' => 'precio'],
+      ['etq' => 'Estado', 'o' => 'estado'], ['etq' => 'Acciones', 'clase' => 'acciones-col'],
   ], $bloque, 'No hay servicios que coincidan con la búsqueda.') ?>
 </section>

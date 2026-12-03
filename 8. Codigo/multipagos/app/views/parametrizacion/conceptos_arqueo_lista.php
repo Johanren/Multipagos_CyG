@@ -32,7 +32,8 @@ $conFijo = !$f && (int) $pag['pagina'] === 1;
   <header class="tarjeta-cab"><h2>Conceptos del arqueo de caja</h2><a class="enlace" href="<?= e(url('arqueo/diario')) ?>">Ir al arqueo</a></header>
   <div class="tabla-scroll">
     <table class="tabla tabla-arqueo">
-      <thead><tr><th>Orden</th><th>Concepto</th><th class="num">Arqueos que lo usan</th><th>Estado</th><th class="acciones-col">Acciones</th></tr></thead>
+      <thead><tr><?= Orden::th('orden', 'Orden') . Orden::th('concepto', 'Concepto') . Orden::th('usos', 'Arqueos que lo usan', 'num')
+        . Orden::th('estado', 'Estado') ?><th class="acciones-col">Acciones</th></tr></thead>
       <tbody>
         <?php if ($conFijo): ?>
         <tr class="fila-grupo"><td colspan="5">Calculado</td></tr>
@@ -43,14 +44,15 @@ $conFijo = !$f && (int) $pag['pagina'] === 1;
         </tr>
         <?php endif; ?>
       <?php foreach ($conceptos as $c): ?>
-        <?php if ((int) $c['estado'] && $c['grupo'] !== $grupoActual): $grupoActual = $c['grupo']; ?>
+        <?php if (Orden::activo()): ?>
+        <?php elseif ((int) $c['estado'] && $c['grupo'] !== $grupoActual): $grupoActual = $c['grupo']; ?>
           <tr class="fila-grupo"><td colspan="5"><?= e($c['grupo']) ?></td></tr>
         <?php elseif (!(int) $c['estado'] && $grupoActual !== '_off'): $grupoActual = '_off'; ?>
           <tr class="fila-grupo"><td colspan="5">Inactivos (no aparecen en el arqueo)</td></tr>
         <?php endif; ?>
         <tr<?= (int) $c['estado'] ? '' : ' class="fila-off"' ?>>
           <td><span class="codigo"><?= (int) $c['orden'] ?></span></td>
-          <td><strong><?= e($c['nombre']) ?></strong><?= (int) $c['estado'] ? '' : ' <span class="chip chip-gris">' . e($c['grupo']) . '</span>' ?></td>
+          <td><strong><?= e($c['nombre']) ?></strong><?= (int) $c['estado'] && !Orden::activo() ? '' : ' <span class="chip chip-gris">' . e($c['grupo']) . '</span>' ?></td>
           <td class="num"><?= numero($c['usos']) ?></td>
           <td><span class="estado estado-<?= (int) $c['estado'] ? 'on' : 'off' ?>"><?= (int) $c['estado'] ? 'Activo' : 'Inactivo' ?></span></td>
           <td class="acciones-col">
