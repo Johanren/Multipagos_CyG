@@ -51,7 +51,7 @@ $config = [
         // Forzar cookies "Secure" (activar en UAT/PROD con HTTPS)
         'forzar_https' => false,
     ],
-    'paginacion' => 15,
+    'paginacion' => 10,
 ];
 
 $local = __DIR__ . '/config.local.php';

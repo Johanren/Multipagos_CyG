@@ -36,7 +36,7 @@ if ($f['q'] !== '') {
     array_push($params, Db::like($f['q']), Db::like($f['q']), Db::like($f['q']));
 }
 $pag = Db::paginar('*', 'FROM bitacora WHERE ' . implode(' AND ', $where), $params,
-    Orden::sql(['fecha' => 'id', 'usuario' => 'usuario_nombre', 'accion' => 'accion', 'ip' => 'ip'], 'id DESC', 'id'), get_int('p', 1), por_pagina(25));
+    Orden::sql(['fecha' => 'id', 'usuario' => 'usuario_nombre', 'accion' => 'accion', 'ip' => 'ip'], 'id DESC', 'id'), get_int('p', 1), por_pagina());
 
 $alertasSeg = (int) Db::val("SELECT COUNT(*) FROM bitacora WHERE ambito = 'app'
     AND accion IN ('login_fallido','cuenta_bloqueada','login_bloqueado_ip','acceso_denegado','csrf_rechazado')

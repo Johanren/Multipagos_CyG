@@ -58,6 +58,6 @@
       </tbody>
     </table>
   </div>
-  <?= paginador($pag, 'seguridad/bitacora', $f, 25) ?>
+  <?= paginador($pag, 'seguridad/bitacora', $f) ?>
 </section>
 <p class="nota-pie"><?= icon('lock') ?>La bitácora es inmutable: la base de datos rechaza cualquier modificación o borrado de sus registros.</p>

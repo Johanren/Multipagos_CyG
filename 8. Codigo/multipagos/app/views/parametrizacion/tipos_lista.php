@@ -55,6 +55,6 @@ $tipos = $pag['filas'];
     </table>
   </div>
   <form id="acciones-tipos" method="post" action="<?= e(url('parametrizacion/tipos')) ?>" data-envio-unico hidden><?= Csrf::field() ?></form>
-  <?= paginador($pag, 'parametrizacion/tipos', $f, config('paginacion')) ?>
+  <?= paginador($pag, 'parametrizacion/tipos', $f) ?>
   <p class="pie-tabla">Los tipos no se eliminan: se desactivan para que no aparezcan en el registro. Cambiar la regla solo afecta las transacciones nuevas.</p>
 </section>

@@ -171,7 +171,7 @@ if ($f['estado'] !== '') {
 $pag = Db::paginar('u.id, u.usuario, u.nombre, u.correo, u.estado, u.ultimo_acceso, u.bloqueado_hasta, u.debe_cambiar_clave, r.nombre rol_nombre, r.codigo rol_codigo',
     'FROM usuarios u JOIN roles r ON r.id = u.rol_id WHERE ' . implode(' AND ', $where), $params,
     Orden::sql(['usuario' => 'u.nombre', 'rol' => 'r.nombre', 'acceso' => 'u.ultimo_acceso', 'situacion' => 'u.estado'], 'u.estado DESC, u.nombre', 'u.id'),
-    get_int('p', 1), por_pagina(config('paginacion')));
+    get_int('p', 1), por_pagina());
 
 view('seguridad/usuarios_lista', [
     'tituloPagina' => 'Usuarios', 'subtitulo' => 'Seguridad · Personas con acceso a la operación',

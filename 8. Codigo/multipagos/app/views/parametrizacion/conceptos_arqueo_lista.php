@@ -69,6 +69,6 @@ $conFijo = !$f && (int) $pag['pagina'] === 1;
     </table>
   </div>
   <form id="acciones-conceptos" method="post" action="<?= e(url('parametrizacion/conceptos')) ?>" data-envio-unico hidden><?= Csrf::field() ?></form>
-  <?= paginador($pag, 'parametrizacion/conceptos', $f, config('paginacion')) ?>
+  <?= paginador($pag, 'parametrizacion/conceptos', $f) ?>
   <p class="pie-tabla">Los conceptos no se eliminan: se desactivan para que no aparezcan en el arqueo. Editar o desactivar un concepto no cambia los arqueos ya guardados: cada arqueo conserva el nombre y el valor que tenía.</p>
 </section>

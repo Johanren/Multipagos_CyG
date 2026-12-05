@@ -111,7 +111,7 @@ if ($f['estado'] !== '') { $where[] = 't.estado = ?'; $params[] = (int) $f['esta
 $pag = Db::paginar('t.*, (SELECT COUNT(*) FROM transacciones x WHERE x.tipo_id = t.id) usos',
     'FROM tipos_transaccion t WHERE ' . implode(' AND ', $where), $params,
     Orden::sql(['orden' => 't.orden', 'tipo' => 't.nombre', 'regla' => 't.regla', 'usos' => 'usos', 'estado' => 't.estado'], 't.estado DESC, t.orden, t.nombre', 't.id'),
-    get_int('p', 1), por_pagina(config('paginacion')));
+    get_int('p', 1), por_pagina());
 $resumen = Db::one("SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos, COALESCE(SUM(regla <> 'rangos'), 0) propia FROM tipos_transaccion");
 view('parametrizacion/tipos_lista', [
     'tituloPagina' => 'Tipos de transacción', 'subtitulo' => 'Parametrización · Conceptos de venta de servicios financieros y su regla de cobro',

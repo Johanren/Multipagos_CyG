@@ -431,11 +431,78 @@ function opciones_por_pagina($defecto)
     return $o;
 }
 
-/** Registros por página pedidos en la URL (?n=), solo si es una de las opciones; si no, el valor por defecto. */
-function por_pagina($defecto)
+/*
+ * Cantidad de registros por página recordada por módulo y por usuario (solicitud del 05/12/2026).
+ * Cada módulo guarda su propia cantidad (p. ej. Servicios 10, Productos 20, Arqueo 30); se
+ * conserva al cambiar de módulo, al cerrar sesión y al volver a ingresar, hasta que se cambie.
+ * Se guarda en una cookie del navegador por usuario («mp_pag_<id>»), con la forma
+ * «parametrizacion/productos=20&arqueo/historico=30»; solo se aceptan las opciones válidas.
+ */
+function pref_pag_cookie()
 {
+    $u = Auth::user();
+    return $u ? 'mp_pag_' . (int) $u['id'] : '';
+}
+
+function pref_pag_leer()
+{
+    $nombre = pref_pag_cookie();
+    $v = [];
+    if ($nombre !== '' && isset($_COOKIE[$nombre]) && is_string($_COOKIE[$nombre]) && strlen($_COOKIE[$nombre]) <= 2000) {
+        parse_str($_COOKIE[$nombre], $v);
+    }
+    return is_array($v) ? $v : [];
+}
+
+/** Cantidad guardada para el módulo actual, o 0 si no hay. */
+function pref_pag_obtener($ruta = null)
+{
+    $v = pref_pag_leer();
+    $ruta = $ruta === null ? get('r') : $ruta;
+    return isset($v[$ruta]) && is_string($v[$ruta]) && ctype_digit($v[$ruta]) ? (int) $v[$ruta] : 0;
+}
+
+function pref_pag_guardar($n, $ruta = null)
+{
+    $nombre = pref_pag_cookie();
+    $ruta = $ruta === null ? get('r') : $ruta;
+    if ($nombre === '' || $ruta === '' || headers_sent()) {
+        return;
+    }
+    $v = pref_pag_leer();
+    if (isset($v[$ruta]) && (string) $v[$ruta] === (string) (int) $n) {
+        return;
+    }
+    $v[$ruta] = (string) (int) $n;
+    $valor = http_build_query($v, '', '&', PHP_QUERY_RFC3986);
+    $_COOKIE[$nombre] = $valor;
+    $p = session_get_cookie_params();
+    setcookie($nombre, $valor, ['expires' => time() + 365 * 86400, 'path' => pref_pag_ruta_cookie(),
+        'secure' => $p['secure'], 'httponly' => false, 'samesite' => 'Lax']);
+}
+
+/** Ruta de la cookie: la del ambiente (dev, qa o producción), para que no se mezclen. */
+function pref_pag_ruta_cookie()
+{
+    $ruta = parse_url(base_url(), PHP_URL_PATH);
+    return rtrim($ruta ?: '', '/') . '/';
+}
+
+/**
+ * Registros por página del módulo: la cantidad pedida en la URL (?n=), que además se guarda;
+ * si no hay, la última que el usuario dejó en este módulo; si no, el valor por defecto.
+ */
+function por_pagina($defecto = null)
+{
+    $defecto = $defecto === null ? (int) config('paginacion') : (int) $defecto;
+    $opciones = opciones_por_pagina($defecto);
     $n = get_int('n', 0);
-    return in_array($n, opciones_por_pagina($defecto), true) ? $n : (int) $defecto;
+    if (in_array($n, $opciones, true)) {
+        pref_pag_guardar($n);
+        return $n;
+    }
+    $g = pref_pag_obtener();
+    return in_array($g, $opciones, true) ? $g : $defecto;
 }
 
 /** Lista desplegable «Mostrar N por página». */
@@ -453,10 +520,8 @@ function selector_por_pagina(array $opciones, $actual, $atributo, $nombre = '')
 function paginador(array $p, $ruta, array $filtros, $defecto = null)
 {
     $n = (int) $p['por_pagina'];
-    $defecto = $defecto === null ? $n : (int) $defecto;
-    if ($n !== $defecto) {
-        $filtros['n'] = $n;
-    }
+    $defecto = $defecto === null ? (int) config('paginacion') : (int) $defecto;
+    unset($filtros['n']); // la cantidad queda guardada para el módulo: no hace falta en los enlaces
     // Formulario GET con los filtros actuales: al escoger otra cantidad vuelve a la página 1
     $ocultos = '<input type="hidden" name="r" value="' . e($ruta) . '">';
     foreach ($filtros as $k => $v) {
@@ -467,23 +532,35 @@ function paginador(array $p, $ruta, array $filtros, $defecto = null)
     $selector = '<form class="pag-izq" method="get" action="' . e(base_url() . '/index.php') . '">' . $ocultos
         . selector_por_pagina(opciones_por_pagina($defecto), $n, 'data-auto-enviar', 'n')
         . '<noscript><button class="btn btn-sec" type="submit">Aplicar</button></noscript>';
-    if ($p['paginas'] <= 1) {
-        return '<div class="pie-tabla">' . $selector . '<span>' . numero($p['total']) . ' registro(s)</span></form></div>';
+    $total = (int) $p['total'];
+    $pag = (int) $p['pagina'];
+    $paginas = max(1, (int) $p['paginas']);
+    $desde = $total ? ($pag - 1) * $n + 1 : 0;
+    $info = ($total ? numero($desde) . '–' . numero(min($total, $pag * $n)) . ' de ' . numero($total) : '0 registros')
+        . ' · página ' . numero($pag) . ' de ' . numero($paginas);
+    $enlace = function ($txt, $i, $etq = '') use ($ruta, $filtros, $pag, $paginas) {
+        if ($i < 1 || $i > $paginas) {
+            return '<span class="deshab" aria-hidden="true">' . $txt . '</span>';
+        }
+        if ($i === $pag && $etq === '') {
+            return '<span class="actual" aria-current="page">' . $txt . '</span>';
+        }
+        return '<a href="' . e(url($ruta, ['p' => $i] + $filtros)) . '"' . ($etq !== '' ? ' aria-label="' . e($etq) . '"' : '') . '>' . $txt . '</a>';
+    };
+    $h = '<nav class="paginador" aria-label="Paginación">' . $selector . '<span>' . $info . '</span></form><div>';
+    $h .= $enlace('‹', $pag - 1, 'Página anterior');
+    $ini = max(1, $pag - 2);
+    $fin = min($paginas, $pag + 2);
+    if ($ini > 1) {
+        $h .= $enlace('1', 1) . ($ini > 2 ? '<span class="puntos">…</span>' : '');
     }
-    $h = '<nav class="paginador" aria-label="Paginación">' . $selector . '<span>' . numero($p['total']) . ' registros · página '
-        . $p['pagina'] . ' de ' . $p['paginas'] . '</span></form><div>';
-    $desde = max(1, $p['pagina'] - 2);
-    $hasta = min($p['paginas'], $p['pagina'] + 2);
-    if ($p['pagina'] > 1) {
-        $h .= '<a href="' . e(url($ruta, ['p' => $p['pagina'] - 1] + $filtros)) . '" aria-label="Anterior">‹</a>';
+    for ($i = $ini; $i <= $fin; $i++) {
+        $h .= $enlace(numero($i), $i);
     }
-    for ($i = $desde; $i <= $hasta; $i++) {
-        $h .= $i === $p['pagina'] ? '<span class="actual" aria-current="page">' . $i . '</span>'
-            : '<a href="' . e(url($ruta, ['p' => $i] + $filtros)) . '">' . $i . '</a>';
+    if ($fin < $paginas) {
+        $h .= ($fin < $paginas - 1 ? '<span class="puntos">…</span>' : '') . $enlace(numero($paginas), $paginas);
     }
-    if ($p['pagina'] < $p['paginas']) {
-        $h .= '<a href="' . e(url($ruta, ['p' => $p['pagina'] + 1] + $filtros)) . '" aria-label="Siguiente">›</a>';
-    }
+    $h .= $enlace('›', $pag + 1, 'Página siguiente');
     return $h . '</div></nav>';
 }
 

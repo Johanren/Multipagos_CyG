@@ -836,7 +836,18 @@
       // cuántas filas se pintan: los bloques de TAM registros se piden igual que antes.
       var OPCIONES = (raiz.getAttribute('data-opciones') || '').split(',').map(function (x) { return parseInt(x, 10); });
       var selPor = $('[data-bloques-por]', raiz);
-      try { var guardado = parseInt(localStorage.getItem('mp_por_pagina'), 10); if (OPCIONES.indexOf(guardado) !== -1) { POR = guardado; } } catch (e) {}
+      // La cantidad viene del servidor: la última que el usuario dejó en este módulo.
+      var guardarPor = function (n) {
+        var nombre = raiz.getAttribute('data-pref'), ruta = raiz.getAttribute('data-pref-ruta');
+        if (!nombre || !ruta) { return; }
+        var actual = (document.cookie.split('; ').filter(function (c) { return c.indexOf(nombre + '=') === 0; })[0] || '').slice(nombre.length + 1);
+        var v = new URLSearchParams(decodeURIComponent(actual));
+        v.set(ruta, String(n));
+        var partes = [];
+        v.forEach(function (val, k) { partes.push(encodeURIComponent(k) + '=' + encodeURIComponent(val)); });
+        document.cookie = nombre + '=' + encodeURIComponent(partes.join('&')) + '; path=' + (raiz.getAttribute('data-pref-camino') || '/')
+          + '; max-age=' + (365 * 86400) + '; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+      };
       if (selPor) { selPor.value = String(POR); }
       var COLS = parseInt(raiz.getAttribute('data-columnas'), 10);
       var vacio = raiz.getAttribute('data-vacio');
@@ -1028,7 +1039,7 @@
           if (OPCIONES.indexOf(nuevo) === -1 || nuevo === POR) { return; }
           var primero = (pagina - 1) * POR; // se conserva el primer registro que se estaba viendo
           POR = nuevo;
-          try { localStorage.setItem('mp_por_pagina', String(POR)); } catch (e) {}
+          guardarPor(POR);
           ir(Math.floor(primero / POR) + 1);
         });
       }

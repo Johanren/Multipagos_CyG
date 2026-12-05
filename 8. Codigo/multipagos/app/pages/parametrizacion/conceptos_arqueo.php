@@ -106,7 +106,7 @@ $pag = Db::paginar('c.*, (SELECT COUNT(*) FROM arqueo_detalle d WHERE d.codigo =
     'FROM conceptos_arqueo c WHERE ' . implode(' AND ', $where), $params,
     Orden::sql(['orden' => 'c.orden', 'concepto' => 'c.nombre', 'usos' => 'usos', 'estado' => 'c.estado'],
         "c.estado DESC, FIELD(c.grupo, 'Plataformas', 'Billetes', 'Monedas', 'Otros'), c.orden, c.nombre", 'c.id'),
-    get_int('p', 1), por_pagina(config('paginacion')));
+    get_int('p', 1), por_pagina());
 $resumen = Db::one('SELECT COUNT(*) total, COALESCE(SUM(estado = 1), 0) activos FROM conceptos_arqueo');
 view('parametrizacion/conceptos_arqueo_lista', [
     'tituloPagina' => 'Conceptos de arqueo', 'subtitulo' => 'Parametrización · Conceptos del arqueo de caja diario',

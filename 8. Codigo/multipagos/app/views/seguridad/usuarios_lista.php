@@ -47,5 +47,5 @@
       </tbody>
     </table>
   </div>
-  <?= paginador($pag, 'seguridad/usuarios', $f, config('paginacion')) ?>
+  <?= paginador($pag, 'seguridad/usuarios', $f) ?>
 </section>
