@@ -23,4 +23,4 @@
       ['etq' => 'Estado', 'o' => 'estado'], ['etq' => 'Acciones', 'clase' => 'acciones-col'],
   ], $bloque, 'No hay productos que coincidan con la búsqueda.') ?>
 </section>
-<p class="nota-pie"><?= icon('alert') ?>Cuando el stock es igual o inferior al mínimo se muestra la alerta «En mínimo» o «Reponer». Los productos se cargan de a 100 para no sobrecargar el sistema.</p>
+<p class="nota-pie"><?= icon('alert') ?>El estado indica si el producto está activo o inactivo. Cuando el stock es igual o inferior al mínimo, la cifra del stock se resalta en color. Los productos se cargan de a 100 para no sobrecargar el sistema.</p>

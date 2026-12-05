@@ -179,7 +179,7 @@ if ($f['reponer'] === '1') {
 /** Celdas de una fila del listado (el navegador las pinta sin interpretar HTML). */
 function celdas_producto(array $p, $puedeEditar)
 {
-    list($tono, $txt) = estado_stock($p['stock_actual'], $p['stock_minimo']);
+    list($tono) = estado_stock($p['stock_actual'], $p['stock_minimo']);
     $acc = [['u' => url(RUTA_PROD, ['a' => 'ver', 'id' => $p['id']]), 'i' => 'eye', 'l' => 'Ver detalle', 'm' => 'Detalle del producto']];
     if ($puedeEditar) {
         $acc[] = ['u' => url(RUTA_PROD, ['a' => 'editar', 'id' => $p['id']]), 'i' => 'edit', 'l' => 'Editar', 'm' => 'Editar producto'];
@@ -192,7 +192,7 @@ function celdas_producto(array $p, $puedeEditar)
         ['t' => 'num', 'v' => money($p['precio'])],
         ['t' => 'num', 'v' => numero($p['stock_actual']), 'c' => 't-' . $tono, 'b' => 1],
         ['t' => 'num', 'v' => numero($p['stock_minimo'])],
-        (int) $p['estado'] ? ['t' => 'chip', 'v' => $txt, 'c' => $tono] : ['t' => 'estado', 'v' => 'Inactivo'],
+        ['t' => 'estado', 'on' => (int) $p['estado'] === 1, 'v' => (int) $p['estado'] ? 'Activo' : 'Inactivo'], // estado del producto; el stock se alerta con el color de la cifra
         ['t' => 'acciones', 'a' => $acc],
     ]];
 }

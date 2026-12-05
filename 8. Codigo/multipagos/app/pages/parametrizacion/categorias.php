@@ -85,13 +85,13 @@ if ($accion === 'estado' && is_post()) {
 /** Celdas de un producto dentro del detalle de la categoría. */
 function celdas_producto_cat(array $p)
 {
-    list($tono, $txt) = estado_stock($p['stock_actual'], $p['stock_minimo']);
+    list($tono) = estado_stock($p['stock_actual'], $p['stock_minimo']);
     return ['c' => (int) $p['estado'] ? '' : 'fila-off', 'd' => [
         ['t' => 'codigo', 'v' => $p['sku']],
         ['t' => 'fuerte', 'v' => $p['nombre']],
         ['t' => 'num', 'v' => money($p['precio'])],
         ['t' => 'num', 'v' => numero($p['stock_actual']), 'c' => 't-' . $tono, 'b' => 1],
-        (int) $p['estado'] ? ['t' => 'chip', 'v' => $txt, 'c' => $tono] : ['t' => 'estado', 'v' => 'Inactivo'],
+        ['t' => 'estado', 'on' => (int) $p['estado'] === 1, 'v' => (int) $p['estado'] ? 'Activo' : 'Inactivo'], // estado del producto; el stock se alerta con el color de la cifra
         ['t' => 'acciones', 'a' => [['u' => url('parametrizacion/productos', ['a' => 'ver', 'id' => $p['id']]), 'i' => 'eye', 'l' => 'Ver producto', 'm' => 'Detalle del producto']]],
     ]];
 }

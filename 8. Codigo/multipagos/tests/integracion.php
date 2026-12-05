@@ -426,7 +426,12 @@ Prueba::caso('PI-NE-08', 'CA-12: alerta de reposición cuando stock = mínimo', 
     $id = (int) Db::val('SELECT id FROM productos WHERE nombre = ?', ['Gorra QA ' . $sufijo]);
     Db::exec('UPDATE productos SET stock_actual = 2 WHERE id = ?', [$id]);
     $admin->get('index.php?r=parametrizacion/productos&reponer=1&nombre=' . rawurlencode('Gorra QA ' . $sufijo));
-    contiene('En mínimo', $admin->cuerpo);
+    // Desde el 05/12/2026 la columna Estado del catálogo muestra Activo/Inactivo; la alerta de
+    // stock en el mínimo es la cifra resaltada en ámbar y el filtro «Solo por reponer».
+    contiene('Gorra QA ' . $sufijo, $admin->cuerpo);
+    contiene('"c":"t-ambar"', $admin->cuerpo);
+    no_contiene('En mínimo', $admin->cuerpo);
+    contiene('"v":"Activo"', $admin->cuerpo);
 });
 
 // ============================================================ reglas de negocio en la interfaz
