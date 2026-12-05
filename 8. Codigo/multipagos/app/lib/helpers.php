@@ -73,7 +73,14 @@ function terminar_formulario($destino, $quedarse = false)
 {
     if (es_modal()) {
         header('Content-Type: application/json; charset=UTF-8');
-        echo json_encode(['ok' => true, 'avisos' => flashes(), 'destino' => $quedarse ? null : $destino], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        // $quedarse: al editar, la ventana sigue abierta en el mismo formulario, ya con los datos
+        // guardados y el historial actualizado; al crear, la ventana se cierra y la lista se refresca.
+        $r = ['ok' => true, 'avisos' => flashes(), 'destino' => $quedarse ? null : $destino];
+        if ($quedarse && get('a') === 'editar' && get_int('id', 0) > 0) {
+            $r['destino'] = url(get('r'), ['a' => 'editar', 'id' => get_int('id', 0)]);
+            $r['quedarse'] = true;
+        }
+        echo json_encode($r, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         exit;
     }
     redirect($destino);
