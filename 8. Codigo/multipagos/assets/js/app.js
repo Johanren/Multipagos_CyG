@@ -87,7 +87,8 @@
     urlVentana = null;
     if (focoPrevio && document.contains(focoPrevio)) { focoPrevio.focus(); }
   }
-  function mostrarEnVentana(html, titulo) {
+  function mostrarEnVentana(html, titulo, mantenerPosicion) {
+    var posicion = cuerpoVentana ? cuerpoVentana.scrollTop : 0;
     crearVentana();
     if (titulo) { tituloVentana.textContent = titulo; }
     var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
@@ -104,13 +105,14 @@
       ventana.hidden = false;
       document.body.classList.add('con-modal');
     }
-    cuerpoVentana.scrollTop = 0;
+    cuerpoVentana.scrollTop = mantenerPosicion ? posicion : 0;
     iniciar(cuerpoVentana);
+    if (mantenerPosicion) { return; } // tras guardar no se salta al primer campo
     var campo = $('input:not([type=hidden]):not([readonly]):not([disabled]), select, textarea', cuerpoVentana);
     if (campo) { campo.focus({ preventScroll: true }); } else { $('.modal-cerrar', ventana).focus(); }
   }
   function esLogin(r) { return /[?&]r=login\b|[?&]a=login\b/.test(r.url || ''); }
-  function abrirEnVentana(url, titulo) {
+  function abrirEnVentana(url, titulo, mantenerPosicion) {
     crearVentana();
     if (ventana.hidden) {
       tituloVentana.textContent = titulo || '';
@@ -128,7 +130,7 @@
       return r.text().then(function (html) {
         cuerpoVentana.classList.remove('cargando');
         urlVentana = url;
-        mostrarEnVentana(html, titulo);
+        mostrarEnVentana(html, titulo, mantenerPosicion);
       });
     }).catch(function () {
       cuerpoVentana.classList.remove('cargando');
@@ -221,7 +223,8 @@
             }
             refrescar();
             if (enVentana) {
-              if (d.destino && !mismaPagina(d.destino)) { abrirEnVentana(d.destino); } else { cerrarVentana(); }
+              if (d.quedarse && d.destino) { abrirEnVentana(d.destino, tituloVentana.textContent, true); }
+              else if (d.destino && !mismaPagina(d.destino)) { abrirEnVentana(d.destino); } else { cerrarVentana(); }
             }
           });
         }
@@ -858,7 +861,7 @@
       actual.total = inicial.total;
       guardar(actual, 0, inicial.filas);
       var normal = qInicial ? crear('', '') : actual;
-      var local = null, pagina = 1, pidiendo = null;
+      var local = null, pagina = 1, pidiendo = null, pintada = false;
 
       var vaciar = function (el) { while (el.firstChild) { el.removeChild(el.firstChild); } };
       var icono = function (n) {
@@ -966,18 +969,20 @@
         var ini = (p - 1) * POR, b = Math.floor(ini / TAM);
         // Con 15 o 30 por página, una página puede quedar entre dos bloques: se piden los dos.
         var b2 = Math.floor((Math.min(ini + POR, Math.max(cj.total || 0, 1)) - 1) / TAM);
-        var token = pidiendo = {}, paginaPrevia = pagina;
+        var token = pidiendo = {}, paginaPrevia = pagina, inicial = !pintada;
         obtener(cj, b).then(function (filas) {
           return b2 > b ? obtener(cj, b2).then(function (mas) { return filas.concat(mas); }) : filas;
         }).then(function (filas) {
           if (token !== pidiendo) { return; }
           var antes = nav.getBoundingClientRect().top; // el paginador no se mueve
-          pagina = p;
+          pagina = p; pintada = true;
           var off = ini - b * TAM;
           pintar(filas.slice(off, off + POR));
           paginador(cj.total, cj.q ? ' · resultado de la base de datos' : '');
           var despues = nav.getBoundingClientRect().top;
-          if (antes !== despues && !enModal) { window.scrollBy(0, despues - antes); }
+          // Solo al cambiar de página se deja quieto el paginador; al cargar la pantalla (entrar,
+          // reordenar o refrescar) no se mueve el desplazamiento: la pantalla queda donde estaba.
+          if (!inicial && antes !== despues && !enModal) { window.scrollBy(0, despues - antes); }
           var foco = $('button.actual', nav);
           if (foco && raiz.contains(document.activeElement)) { foco.focus({ preventScroll: true }); }
           if (cj === normal && !enModal) { try { history.replaceState(null, '', '#p=' + pagina); } catch (e) {} }
