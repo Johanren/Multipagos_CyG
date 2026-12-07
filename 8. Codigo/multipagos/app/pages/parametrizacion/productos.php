@@ -153,7 +153,9 @@ $puedeEditar = Acl::puede('parametrizacion', 'editar');
 $f = [
     'categoria' => implode(',', ids_csv(get('categoria'))),
     'estado'    => in_array(get('estado'), ['0', '1'], true) ? get('estado') : '',
-    'reponer'   => get('reponer') === '1' ? '1' : '',
+    // Disponibilidad del stock: «disponible» (stock sobre el mínimo) o «reponer» (en el mínimo o por debajo).
+    // ?reponer=1 se mantiene por compatibilidad con enlaces anteriores (p. ej. alertas del inicio).
+    'disp'      => in_array(get('disp'), ['disponible', 'reponer'], true) ? get('disp') : (get('reponer') === '1' ? 'reponer' : ''),
 ];
 $q = mb_substr(get('q', get('nombre')), 0, 100);
 $where = ['1 = 1'];
@@ -172,14 +174,17 @@ if ($f['estado'] !== '') {
     $where[] = 'p.estado = ?';
     $params[] = (int) $f['estado'];
 }
-if ($f['reponer'] === '1') {
-    $where[] = 'p.estado = 1 AND p.stock_actual <= p.stock_minimo';
+if ($f['disp'] === 'reponer') {
+    $where[] = 'p.stock_actual <= p.stock_minimo';
+} elseif ($f['disp'] === 'disponible') {
+    $where[] = 'p.stock_actual > p.stock_minimo';
 }
 
 /** Celdas de una fila del listado (el navegador las pinta sin interpretar HTML). */
 function celdas_producto(array $p, $puedeEditar)
 {
     list($tono) = estado_stock($p['stock_actual'], $p['stock_minimo']);
+    $reponer = (int) $p['stock_actual'] <= (int) $p['stock_minimo'];
     $acc = [['u' => url(RUTA_PROD, ['a' => 'ver', 'id' => $p['id']]), 'i' => 'eye', 'l' => 'Ver detalle', 'm' => 'Detalle del producto']];
     if ($puedeEditar) {
         $acc[] = ['u' => url(RUTA_PROD, ['a' => 'editar', 'id' => $p['id']]), 'i' => 'edit', 'l' => 'Editar', 'm' => 'Editar producto'];
@@ -192,6 +197,7 @@ function celdas_producto(array $p, $puedeEditar)
         ['t' => 'num', 'v' => money($p['precio'])],
         ['t' => 'num', 'v' => numero($p['stock_actual']), 'c' => 't-' . $tono, 'b' => 1],
         ['t' => 'num', 'v' => numero($p['stock_minimo'])],
+        $reponer ? ['t' => 'chip', 'v' => 'Reponer', 'c' => 'rojo'] : ['t' => 'chip', 'v' => 'Disponible', 'c' => 'verde'],
         ['t' => 'estado', 'on' => (int) $p['estado'] === 1, 'v' => (int) $p['estado'] ? 'Activo' : 'Inactivo'], // estado del producto; el stock se alerta con el color de la cifra
         ['t' => 'acciones', 'a' => $acc],
     ]];
@@ -200,7 +206,8 @@ function celdas_producto(array $p, $puedeEditar)
 $bloque = Bloques::consultar('p.id, p.sku, p.nombre, p.costo, p.precio, p.stock_actual, p.stock_minimo, p.estado, c.nombre categoria',
     'FROM productos p JOIN categorias c ON c.id = p.categoria_id WHERE ' . implode(' AND ', $where),
     $params, Orden::sql(['codigo' => 'p.sku', 'producto' => 'p.nombre', 'categoria' => 'c.nombre', 'costo' => 'p.costo', 'precio' => 'p.precio',
-        'stock' => 'p.stock_actual', 'minimo' => 'p.stock_minimo', 'estado' => 'p.estado'], 'p.sku', 'p.id'), $accion === 'datos' ? Bloques::numero() : 0);
+        'stock' => 'p.stock_actual', 'minimo' => 'p.stock_minimo',
+        'disponibilidad' => '(p.stock_actual > p.stock_minimo)', 'estado' => 'p.estado'], 'p.sku', 'p.id'), $accion === 'datos' ? Bloques::numero() : 0);
 $bloque['filas'] = array_map(function ($p) use ($puedeEditar) { return celdas_producto($p, $puedeEditar); }, $bloque['filas']);
 
 if ($accion === 'datos') {

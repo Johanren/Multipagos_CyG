@@ -8,6 +8,7 @@
     </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <a class="btn btn-suave" href="<?= e(url('arqueo/historico')) ?>">Mes en curso</a>
     <?php if (Acl::puede('arqueo', 'crear')): ?><a class="btn btn-primario" href="<?= e(url('arqueo/diario')) ?>"><?= icon('plus') ?>Nuevo arqueo</a><?php endif; ?>
   </div>

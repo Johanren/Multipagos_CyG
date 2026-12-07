@@ -1,7 +1,7 @@
 <form class="tarjeta filtros" method="get" action="<?= e(base_url() . '/index.php') ?>" role="search">
   <input type="hidden" name="r" value="seguridad/usuarios">
   <label class="campo campo-ancho"><span>Buscar</span>
-    <input type="search" name="q" value="<?= e($filtros['q']) ?>" maxlength="60" placeholder="Usuario, nombre o correo…"></label>
+    <input type="search" name="q" data-buscar-vivo value="<?= e($filtros['q']) ?>" maxlength="60" placeholder="Usuario, nombre o correo…"></label>
   <label class="campo"><span>Rol</span>
     <select name="rol"><option value="">Todos</option>
       <?php foreach ($roles as $r): ?><option value="<?= (int) $r['id'] ?>"<?= (string) $filtros['rol'] === (string) $r['id'] ? ' selected' : '' ?>><?= e($r['nombre']) ?></option><?php endforeach; ?>

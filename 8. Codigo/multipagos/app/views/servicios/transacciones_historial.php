@@ -11,6 +11,7 @@
     </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <a class="btn btn-suave" href="<?= e(url('servicios/transacciones', ['a' => 'historial'])) ?>">Mes en curso</a>
     <a class="btn btn-primario" href="<?= e(url('servicios/transacciones')) ?>"><?= icon('plus') ?>Registrar</a>
   </div>

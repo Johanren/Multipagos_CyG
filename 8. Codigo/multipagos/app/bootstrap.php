@@ -9,6 +9,7 @@ $GLOBALS['APP_CONFIG'] = require __DIR__ . '/config.php';
 require __DIR__ . '/lib/helpers.php';
 require __DIR__ . '/lib/Db.php';
 require __DIR__ . '/lib/Orden.php';
+require __DIR__ . '/lib/Exportar.php';
 require __DIR__ . '/lib/Ambientes.php';
 require __DIR__ . '/lib/Session.php';
 require __DIR__ . '/lib/Csrf.php';

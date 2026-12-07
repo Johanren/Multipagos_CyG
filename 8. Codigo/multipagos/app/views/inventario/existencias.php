@@ -12,6 +12,7 @@
   <label class="check"><input type="checkbox" name="reponer" value="1"<?= $filtros['reponer'] ? ' checked' : '' ?>><span>Solo por reponer</span></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <?php if ($hayFiltro): ?><a class="btn btn-suave" href="<?= e(url('inventario/existencias')) ?>">Limpiar</a><?php endif; ?>
     <?php if ($puedeEntrada): ?><a class="btn btn-primario" href="<?= e(url('inventario/entradas')) ?>"><?= icon('plus') ?>Entrada</a><?php endif; ?>
   </div>

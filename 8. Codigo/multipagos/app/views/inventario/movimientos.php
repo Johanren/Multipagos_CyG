@@ -27,11 +27,12 @@
     </select></label>
   <?php if (!$producto): ?>
   <label class="campo campo-ancho"><span>Producto (nombre o código)</span>
-    <input type="search" name="q" value="<?= e($filtros['q']) ?>" maxlength="100" placeholder="Llavero, LLA-001…" autocomplete="off"></label>
+    <input type="search" name="q" data-buscar-vivo value="<?= e($filtros['q']) ?>" maxlength="100" placeholder="Llavero, LLA-001…" autocomplete="off"></label>
   <?= filtro_categorias($categorias, $filtros['categoria']) ?>
   <?php endif; ?>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <a class="btn btn-suave" href="<?= e($producto ? url('inventario/movimientos', ['producto' => $producto['id']]) : url('inventario/movimientos')) ?>">Limpiar</a>
     <?php if ($producto): ?><a class="btn btn-suave" href="<?= e(url('inventario/movimientos')) ?>">Todos los productos</a><?php endif; ?>
   </div>

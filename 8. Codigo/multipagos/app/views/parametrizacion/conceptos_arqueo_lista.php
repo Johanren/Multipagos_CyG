@@ -15,7 +15,7 @@ $conFijo = !$f && (int) $pag['pagina'] === 1;
 <form class="tarjeta filtros" method="get" action="<?= e(base_url() . '/index.php') ?>" role="search">
   <input type="hidden" name="r" value="parametrizacion/conceptos">
   <label class="campo campo-ancho"><span>Buscar por nombre</span>
-    <input type="search" name="q" value="<?= e($filtros['q']) ?>" maxlength="100" placeholder="Billetes, Nequi, monedas…" autocomplete="off"></label>
+    <input type="search" name="q" data-buscar-vivo value="<?= e($filtros['q']) ?>" maxlength="100" placeholder="Billetes, Nequi, monedas…" autocomplete="off"></label>
   <?= filtro_varios('grupo', 'Grupo', 'Todos los grupos', array_combine($grupos, $grupos), $filtros['grupo'] !== '' ? explode(',', $filtros['grupo']) : []) ?>
   <label class="campo"><span>Estado</span>
     <select name="estado"><option value="">Todos</option>
@@ -24,6 +24,7 @@ $conFijo = !$f && (int) $pag['pagina'] === 1;
     </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/conceptos')) ?>">Limpiar</a><?php endif; ?>
   </div>
 </form>

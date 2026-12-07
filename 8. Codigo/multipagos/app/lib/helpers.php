@@ -265,6 +265,10 @@ function view($vista, array $datos = [], $layout = 'layout')
     ob_start();
     require APP_ROOT . '/app/views/' . $vista . '.php';
     $contenido = ob_get_clean();
+    if ($layout !== null) {
+        // ?exportar=xlsx en un listado con botón de Excel: se descarga en lugar de mostrarse
+        Exportar::responder($contenido, isset($tituloPagina) ? $tituloPagina : '', isset($subtitulo) ? $subtitulo : '');
+    }
     if ($layout === null) {
         echo $contenido;
         return;

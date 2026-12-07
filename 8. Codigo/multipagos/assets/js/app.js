@@ -1136,6 +1136,46 @@
     refrescar();
   });
 
+  // Búsqueda al escribir en los listados paginados por el servidor (tipos, conceptos, usuarios,
+  // bitácora…): igual que en las tablas por bloques, la tabla se filtra mientras se escribe, sin
+  // botón. Se piden los mismos filtros del formulario y se refresca el contenido en el mismo lugar.
+  var esperaVivo = null, pedidoVivo = 0;
+  function buscarVivo(inp) {
+    var form = inp.form;
+    if (!form) { return; }
+    var u = new URL(form.getAttribute('action') || location.href, location.href), actual = new URL(location.href);
+    new FormData(form).forEach(function (v, k) { if (typeof v === 'string' && v !== '') { u.searchParams.set(k, v); } });
+    ['o', 'd'].forEach(function (k) { if (actual.searchParams.get(k)) { u.searchParams.set(k, actual.searchParams.get(k)); } });
+    var pedido = inp.value, nombre = inp.name, token = ++pedidoVivo;
+    try { history.replaceState(null, '', u.toString()); } catch (e) { return; }
+    refrescar().then(function () {
+      if (token !== pedidoVivo) { return; }
+      var nuevo = document.querySelector('input[data-buscar-vivo][name="' + nombre + '"]');
+      if (!nuevo) { return; }
+      nuevo.value = inp.value; // lo que se siguió escribiendo mientras llegaba la respuesta
+      nuevo.focus({ preventScroll: true });
+      try { nuevo.setSelectionRange(nuevo.value.length, nuevo.value.length); } catch (e) {}
+      if (inp.value !== pedido) { buscarVivo(nuevo); }
+    });
+  }
+  document.addEventListener('input', function (e) {
+    var inp = e.target.closest ? e.target.closest('input[data-buscar-vivo]') : null;
+    if (!inp) { return; }
+    clearTimeout(esperaVivo);
+    esperaVivo = setTimeout(function () { buscarVivo(inp); }, 350);
+  });
+
+  // Excel: el botón lleva los filtros y el orden; aquí se agrega lo escrito en el buscador de la tabla.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-excel]') : null;
+    if (!a || e.button !== 0) { return; }
+    var buscador = $('[data-bloques-buscar], input[data-buscar-vivo]');
+    if (!buscador || !buscador.name) { return; }
+    var u = new URL(a.href, location.href);
+    if (buscador.value.trim() !== '') { u.searchParams.set(buscador.name, buscador.value.trim()); } else { u.searchParams.delete(buscador.name); }
+    a.href = u.toString();
+  });
+
   // Al entrar a un módulo la pantalla empieza siempre arriba: el navegador no restaura el
   // desplazamiento anterior (al volver o recargar). Guardar en la ventana emergente sí
   // conserva la posición, porque solo se refresca el contenido.

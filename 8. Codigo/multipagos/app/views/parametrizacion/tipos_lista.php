@@ -14,7 +14,7 @@ $tipos = $pag['filas'];
 <form class="tarjeta filtros" method="get" action="<?= e(base_url() . '/index.php') ?>" role="search">
   <input type="hidden" name="r" value="parametrizacion/tipos">
   <label class="campo campo-ancho"><span>Buscar por nombre</span>
-    <input type="search" name="q" value="<?= e($filtros['q']) ?>" maxlength="60" placeholder="Recarga, giro, SOAT…" autocomplete="off"></label>
+    <input type="search" name="q" data-buscar-vivo value="<?= e($filtros['q']) ?>" maxlength="60" placeholder="Recarga, giro, SOAT…" autocomplete="off"></label>
   <?= filtro_varios('regla', 'Regla de cobro', 'Todas las reglas', Tarifa::REGLAS, $filtros['regla'] !== '' ? explode(',', $filtros['regla']) : []) ?>
   <label class="campo"><span>Estado</span>
     <select name="estado"><option value="">Todos</option>
@@ -23,6 +23,7 @@ $tipos = $pag['filas'];
     </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/tipos')) ?>">Limpiar</a><?php endif; ?>
   </div>
 </form>

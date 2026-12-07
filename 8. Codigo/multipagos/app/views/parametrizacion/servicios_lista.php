@@ -23,6 +23,7 @@
     </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/servicios')) ?>">Limpiar</a><?php endif; ?>
   </div>
 </form>

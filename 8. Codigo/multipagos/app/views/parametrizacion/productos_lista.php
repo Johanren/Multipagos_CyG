@@ -8,9 +8,14 @@
       <option value="1"<?= $filtros['estado'] === '1' ? ' selected' : '' ?>>Activo</option>
       <option value="0"<?= $filtros['estado'] === '0' ? ' selected' : '' ?>>Inactivo</option>
     </select></label>
-  <label class="check"><input type="checkbox" name="reponer" value="1"<?= $filtros['reponer'] ? ' checked' : '' ?>><span>Solo por reponer</span></label>
+  <label class="campo"><span>Disponibilidad</span>
+    <select name="disp"><option value="">Todas</option>
+      <option value="disponible"<?= $filtros['disp'] === 'disponible' ? ' selected' : '' ?>>Disponible</option>
+      <option value="reponer"<?= $filtros['disp'] === 'reponer' ? ' selected' : '' ?>>Reponer</option>
+    </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/productos')) ?>">Limpiar</a><?php endif; ?>
     <?php if ($puedeCrear): ?><a data-modal="Nuevo producto" class="btn btn-primario" href="<?= e(url('parametrizacion/productos', ['a' => 'nuevo'])) ?>"><?= icon('plus') ?>Nuevo producto</a><?php endif; ?>
   </div>
@@ -19,8 +24,8 @@
 <section class="tarjeta tarjeta-tabla">
   <?= Bloques::tabla($urlDatos, [
       ['etq' => 'Código', 'o' => 'codigo'], ['etq' => 'Producto', 'o' => 'producto'], ['etq' => 'Categoría', 'o' => 'categoria'], ['etq' => 'Costo', 'clase' => 'num', 'o' => 'costo'],
-      ['etq' => 'Precio', 'clase' => 'num', 'o' => 'precio'], ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'], ['etq' => 'Mínimo', 'clase' => 'num', 'o' => 'minimo'],
+      ['etq' => 'Precio', 'clase' => 'num', 'o' => 'precio'], ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'], ['etq' => 'Mínimo', 'clase' => 'num', 'o' => 'minimo'], ['etq' => 'Disponibilidad', 'o' => 'disponibilidad'],
       ['etq' => 'Estado', 'o' => 'estado'], ['etq' => 'Acciones', 'clase' => 'acciones-col'],
   ], $bloque, 'No hay productos que coincidan con la búsqueda.') ?>
 </section>
-<p class="nota-pie"><?= icon('alert') ?>El estado indica si el producto está activo o inactivo. Cuando el stock es igual o inferior al mínimo, la cifra del stock se resalta en color. Los productos se cargan de a 100 para no sobrecargar el sistema.</p>
+<p class="nota-pie"><?= icon('alert') ?>Disponibilidad: «Reponer» cuando el stock es igual o inferior al mínimo; «Disponible» cuando está por encima. El estado indica si el producto está activo o inactivo. Los productos se cargan de a 100 para no sobrecargar el sistema.</p>

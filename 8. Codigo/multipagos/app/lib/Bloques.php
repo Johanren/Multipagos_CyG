@@ -27,9 +27,10 @@ class Bloques
     public static function consultar($select, $base, array $params, $orden, $bloque)
     {
         $total = (int) Db::val('SELECT COUNT(*) ' . $base, $params);
-        $offset = (int) $bloque * self::TAM;
+        $tam = Exportar::activo() ? Exportar::MAX : self::TAM; // descarga a Excel: todos los registros
+        $offset = Exportar::activo() ? 0 : (int) $bloque * self::TAM;
         $filas = $offset < $total
-            ? Db::all('SELECT ' . $select . ' ' . $base . ' ORDER BY ' . $orden . ' LIMIT ' . self::TAM . ' OFFSET ' . $offset, $params)
+            ? Db::all('SELECT ' . $select . ' ' . $base . ' ORDER BY ' . $orden . ' LIMIT ' . $tam . ' OFFSET ' . $offset, $params)
             : [];
         return ['total' => $total, 'bloque' => (int) $bloque, 'filas' => $filas];
     }
@@ -65,6 +66,17 @@ class Bloques
         // Misma cantidad por página y mismas opciones que los demás listados; cada módulo recuerda la suya
         $por = por_pagina();
         $opciones = opciones_por_pagina((int) config('paginacion'));
+        if (Exportar::activo()) { // filas en HTML para la descarga a Excel (ver Exportar::responder)
+            $tb = '';
+            foreach ($inicial['filas'] as $f) {
+                $tb .= '<tr' . (!empty($f['c']) ? ' class="' . e($f['c']) . '"' : '') . '>';
+                foreach ($f['d'] as $c) {
+                    $tb .= '<td>' . (isset($c['v']) && $c['t'] !== 'acciones' ? e($c['v']) : '') . '</td>';
+                }
+                $tb .= '</tr>';
+            }
+            return '<div data-bloques><table class="tabla"><thead><tr>' . $th . '</tr></thead><tbody>' . $tb . '</tbody></table></div>';
+        }
         $json = json_encode($inicial, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         return '<div class="bloques" data-bloques data-url="' . e($urlDatos) . '" data-total="' . (int) $inicial['total']
             . '" data-tam="' . self::TAM . '" data-por="' . $por . '" data-opciones="' . implode(',', $opciones) . '" data-columnas="' . count($columnas)

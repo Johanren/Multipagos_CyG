@@ -9,6 +9,7 @@ $total = array_sum(array_column($activos, 'valor'));
     <select name="mes"><?php foreach ($meses as $k => $etq): ?><option value="<?= e($k) ?>"<?= $k === $mesSel ? ' selected' : '' ?>><?= e($etq) ?></option><?php endforeach; ?></select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Ver mes</button>
+    <?= Exportar::boton() ?>
     <a class="btn btn-suave" href="<?= e(url('pyg/consolidado', ['mes' => $mesSel])) ?>"><?= icon('scale') ?>Consolidado del mes</a>
   </div>
 </form>

@@ -110,6 +110,10 @@ class Db
      */
     public static function paginar($select, $sqlBase, array $params, $orden, $pagina, $porPagina)
     {
+        if (Exportar::activo()) { // descarga a Excel: todos los registros en una sola página
+            $pagina = 1;
+            $porPagina = Exportar::MAX;
+        }
         $total = (int) self::val('SELECT COUNT(*) ' . $sqlBase, $params);
         $paginas = max(1, (int) ceil($total / $porPagina));
         $pagina = min(max(1, (int) $pagina), $paginas);

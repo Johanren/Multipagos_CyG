@@ -19,9 +19,10 @@
     <select name="accion"><option value="">Todas</option>
       <?php foreach ($acciones as $cod => $etq): if (in_array($cod, ['modulo_encendido', 'modulo_apagado', 'ip_no_permitida'], true)) { continue; } ?><option value="<?= e($cod) ?>"<?= $filtros['accion'] === $cod ? ' selected' : '' ?>><?= e($etq) ?></option><?php endforeach; ?>
     </select></label>
-  <label class="campo campo-ancho"><span>Texto</span><input type="search" name="q" value="<?= e($filtros['q']) ?>" maxlength="80" placeholder="Descripción, usuario o IP…"></label>
+  <label class="campo campo-ancho"><span>Texto</span><input type="search" name="q" data-buscar-vivo value="<?= e($filtros['q']) ?>" maxlength="80" placeholder="Descripción, usuario o IP…"></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
+    <?= Exportar::boton() ?>
     <a class="btn btn-suave" href="<?= e(url('seguridad/bitacora')) ?>">Últimos 7 días</a>
   </div>
 </form>
