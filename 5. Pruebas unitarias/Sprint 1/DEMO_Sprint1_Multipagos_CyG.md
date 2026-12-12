@@ -11,4 +11,3 @@ Documentos relacionados en esta carpeta:
 
 - Informe_PU-01_v2_Sprint1_Multipagos_CyG.pdf
 - Historial_Pruebas_Unitarias_Sprint1_Multipagos_CyG.pdf
-- Acta 005 de la DEMO: carpeta «10. Actas», Acta_005_DEMO_Sprint1_Multipagos_CyG.pdf
