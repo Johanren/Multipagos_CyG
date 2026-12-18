@@ -1,0 +1,2 @@
+Errores registrados por la aplicación durante la ejecución:
+(ninguno)

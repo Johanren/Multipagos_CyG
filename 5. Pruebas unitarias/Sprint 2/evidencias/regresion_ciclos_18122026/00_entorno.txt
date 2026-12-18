@@ -1,0 +1,6 @@
+RE-EJECUCIÓN DE PRUEBAS · SPRINT 2 · CICLOS DE PRUEBAS 1 Y 2 DE EL CONTRATANTE · Multipagos C&G
+Fecha: 18/12/2026 00:48:27 -0500
+Equipo: PHP 7.4.33 Windows NT 10.0
+Base de datos: 10.4.27-MariaDB
+Servidor web: Server version: Apache/2.4.54 (Win64)
+Código: rama main · último commit 5e6ac87 2026-12-11 21:55:12 -0500 · cambios sin confirmar: 66 archivos (ajustes de los ciclos 1 y 2)

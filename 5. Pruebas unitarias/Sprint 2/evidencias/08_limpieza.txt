@@ -1,0 +1,5 @@
+Operaciones retiradas → sintéticas: {"movimientos":50000,"ventas":50000,"transacciones":200000,"ventas_servicios":50000} · de pruebas QA: {"movimientos":277,"ventas":270,"transacciones":291,"ventas_servicios":264}
+Retirados de pruebas: 3 productos, 4 servicios, 2 categorías, 301 usuarios
+Catálogo: se retiraron 5000 productos de volumen
+Bitácora: se retiraron 300000 registros sintéticos (los reales se conservan)
+Estado final → productos: 1.000 · servicios: 16 · categorías: 6 · usuarios: 5 · bitácora: 3.183 · protección de bitácora: activa

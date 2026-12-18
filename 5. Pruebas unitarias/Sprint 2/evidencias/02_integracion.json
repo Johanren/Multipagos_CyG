@@ -1,0 +1,810 @@
+{
+ "titulo": "PRUEBAS DE INTEGRACIÓN Y SEGURIDAD (HTTP) · MULTIPAGOS C&G · SPRINTS 1 Y 2",
+ "fecha": "2026-11-19T09:04:53-05:00",
+ "total": 100,
+ "ok": 100,
+ "fallidas": 0,
+ "segundos": 28.7,
+ "casos": [
+  {
+   "id": "PI-SV-01",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Encabezados de seguridad (CSP, anti-clickjacking, nosniff, no-store)",
+   "ok": true,
+   "ms": 13,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-02",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Cookie de sesión HttpOnly, SameSite=Strict y limitada a la ruta de la app",
+   "ok": true,
+   "ms": 14,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-03",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Archivos internos no son accesibles por web",
+   "ok": true,
+   "ms": 47,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-04",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Sin listado de directorios",
+   "ok": true,
+   "ms": 6,
+   "detalle": ""
+  },
+  {
+   "id": "PI-SV-05",
+   "grupo": "Servidor y superficie expuesta",
+   "caso": "Métodos no permitidos y rutas inexistentes",
+   "ok": true,
+   "ms": 54,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-01",
+   "grupo": "Autenticación y sesión",
+   "caso": "Sin sesión, cualquier página redirige al ingreso",
+   "ok": true,
+   "ms": 32,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-02",
+   "grupo": "Autenticación y sesión",
+   "caso": "Ingreso sin token CSRF es rechazado",
+   "ok": true,
+   "ms": 35,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-03",
+   "grupo": "Autenticación y sesión",
+   "caso": "Clave errada: mensaje genérico, sin sesión",
+   "ok": true,
+   "ms": 1150,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-04",
+   "grupo": "Autenticación y sesión",
+   "caso": "Ingreso correcto lleva al panel principal",
+   "ok": true,
+   "ms": 26,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-05",
+   "grupo": "Autenticación y sesión",
+   "caso": "Fijación de sesión: el identificador cambia al ingresar",
+   "ok": true,
+   "ms": 728,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-06",
+   "grupo": "Autenticación y sesión",
+   "caso": "Identificador de sesión inventado por un atacante es descartado",
+   "ok": true,
+   "ms": 14,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-07",
+   "grupo": "Autenticación y sesión",
+   "caso": "Cerrar sesión solo por POST con token; la cookie vieja deja de servir",
+   "ok": true,
+   "ms": 818,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-08",
+   "grupo": "Autenticación y sesión",
+   "caso": "Bloqueo de cuenta tras 5 intentos (fuerza bruta)",
+   "ok": true,
+   "ms": 6121,
+   "detalle": ""
+  },
+  {
+   "id": "PI-AU-10",
+   "grupo": "Autenticación y sesión",
+   "caso": "Restablecer la contraseña de alguien cierra sus sesiones abiertas",
+   "ok": true,
+   "ms": 1522,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-01",
+   "grupo": "Autorización por rol",
+   "caso": "Cajero: sin acceso a Seguridad (ni en menú ni por URL)",
+   "ok": true,
+   "ms": 73,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-02",
+   "grupo": "Autorización por rol",
+   "caso": "Cajero: consulta productos pero no crea ni edita",
+   "ok": true,
+   "ms": 60,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-03",
+   "grupo": "Autorización por rol",
+   "caso": "Cajero: un POST directo (sin pasar por la pantalla) también se bloquea",
+   "ok": true,
+   "ms": 38,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-04",
+   "grupo": "Autorización por rol",
+   "caso": "Auditoría: ve la bitácora pero no puede registrar",
+   "ok": true,
+   "ms": 785,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RO-05",
+   "grupo": "Autorización por rol",
+   "caso": "Los accesos denegados quedan en la bitácora",
+   "ok": true,
+   "ms": 9,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-01",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "POST sin tokens: rechazado (403) y no se guarda nada",
+   "ok": true,
+   "ms": 18,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-02",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "POST desde otro sitio (Origin ajeno) es rechazado aunque tenga token",
+   "ok": true,
+   "ms": 32,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-03",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "Doble envío del mismo formulario registra una sola vez",
+   "ok": true,
+   "ms": 84,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-04",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "CA-02: servicio sin nombre ni tipo no se guarda e informa los campos",
+   "ok": true,
+   "ms": 31,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-05",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "Papelería exige precio > 0; texto y negativos en precio se rechazan",
+   "ok": true,
+   "ms": 131,
+   "detalle": ""
+  },
+  {
+   "id": "PI-FO-06",
+   "grupo": "CSRF, doble envío y validaciones",
+   "caso": "Longitudes máximas: nombre de 101 caracteres se rechaza",
+   "ok": true,
+   "ms": 40,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-01",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "XSS almacenado: el nombre malicioso se muestra escapado",
+   "ok": true,
+   "ms": 118,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-02",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "XSS reflejado en filtros de búsqueda",
+   "ok": true,
+   "ms": 16,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-03",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "Inyección SQL en filtros: sin error y sin filtrar datos",
+   "ok": true,
+   "ms": 90,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-04",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "Parámetros numéricos manipulados no rompen la app",
+   "ok": true,
+   "ms": 107,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IN-05",
+   "grupo": "Inyección (XSS y SQL)",
+   "caso": "Campos de tipo arreglo inesperado no generan errores",
+   "ok": true,
+   "ms": 31,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-01",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "El listado entrega como máximo 100 registros por bloque",
+   "ok": true,
+   "ms": 20,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-02",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "El bloque 1 empieza en el registro 101 (página 11)",
+   "ok": true,
+   "ms": 22,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-03",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "La página inicial no trae más de 100 productos",
+   "ok": true,
+   "ms": 23,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-04",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Búsqueda en la base de datos por código",
+   "ok": true,
+   "ms": 20,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-05",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Los datos incrustados no permiten cerrar la etiqueta script (XSS)",
+   "ok": true,
+   "ms": 18,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-06",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Servicios y detalle de categoría también van por bloques",
+   "ok": true,
+   "ms": 29,
+   "detalle": ""
+  },
+  {
+   "id": "PI-BL-07",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Un bloque fuera de rango responde vacío sin error",
+   "ok": true,
+   "ms": 13,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-01",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "En modal el formulario llega sin el marco de la página",
+   "ok": true,
+   "ms": 14,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-02",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Guardar desde el modal responde JSON con el aviso (sin recargar)",
+   "ok": true,
+   "ms": 36,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-03",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "En modal los errores de validación vuelven en el mismo formulario",
+   "ok": true,
+   "ms": 30,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-04",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "En modal, el doble envío responde JSON sin duplicar",
+   "ok": true,
+   "ms": 49,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-05",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "El encabezado de modal no salta la seguridad (sin token sigue rechazado)",
+   "ok": true,
+   "ms": 17,
+   "detalle": ""
+  },
+  {
+   "id": "PI-MO-06",
+   "grupo": "Listados por bloques y ventanas modales",
+   "caso": "Permisos siguen aplicando en modal (auditor no puede crear)",
+   "ok": true,
+   "ms": 17,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-01",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "CA-01: crear servicio asigna código único y aparece en el listado",
+   "ok": true,
+   "ms": 91,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-02",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "CA-03: editar servicio conserva el código y deja rastro antes/después",
+   "ok": true,
+   "ms": 53,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-03",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Servicio de Billetera guarda precio $0 (se calcula por tarifa)",
+   "ok": true,
+   "ms": 52,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-04",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Nombre duplicado de servicio se rechaza",
+   "ok": true,
+   "ms": 30,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-05",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Producto: SKU consecutivo y se conserva al cambiar de categoría",
+   "ok": true,
+   "ms": 110,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-06",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Producto con precio menor al costo: se guarda con advertencia",
+   "ok": true,
+   "ms": 55,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-07",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "Categoría inactiva no se puede asignar a productos nuevos",
+   "ok": true,
+   "ms": 35,
+   "detalle": ""
+  },
+  {
+   "id": "PI-NE-08",
+   "grupo": "Parametrización: criterios de aceptación",
+   "caso": "CA-12: alerta de reposición cuando stock = mínimo",
+   "ok": true,
+   "ms": 22,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-01",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-GEN-01: código y campos calculados son de solo lectura",
+   "ok": true,
+   "ms": 17,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-02",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-GEN-01: el servidor ignora intentos de forzar código o stock actual",
+   "ok": true,
+   "ms": 110,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-03",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-GEN-04: crear, editar y activar/desactivar piden confirmación",
+   "ok": true,
+   "ms": 164,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-04",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-INV-08: el panel muestra el valor del inventario a costo de adquisición",
+   "ok": true,
+   "ms": 57,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-05",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-INV-04 / CA-12: el panel alerta productos en o bajo el mínimo",
+   "ok": true,
+   "ms": 26,
+   "detalle": ""
+  },
+  {
+   "id": "PI-RN-06",
+   "grupo": "Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)",
+   "caso": "RN-INV-07: existencias por categoría y por producto",
+   "ok": true,
+   "ms": 37,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-01",
+   "grupo": "Administración de usuarios",
+   "caso": "Crear usuario muestra la clave temporal una sola vez",
+   "ok": true,
+   "ms": 418,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-02",
+   "grupo": "Administración de usuarios",
+   "caso": "Con clave temporal el sistema obliga a cambiarla antes de usarlo",
+   "ok": true,
+   "ms": 1879,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-03",
+   "grupo": "Administración de usuarios",
+   "caso": "El administrador no puede desactivarse a sí mismo",
+   "ok": true,
+   "ms": 56,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-04",
+   "grupo": "Administración de usuarios",
+   "caso": "Desactivar un usuario cierra su sesión activa",
+   "ok": true,
+   "ms": 827,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-05",
+   "grupo": "Administración de usuarios",
+   "caso": "Cambiar permisos de un rol aplica de inmediato",
+   "ok": true,
+   "ms": 142,
+   "detalle": ""
+  },
+  {
+   "id": "PI-US-06",
+   "grupo": "Administración de usuarios",
+   "caso": "El rol Administrador no se puede modificar",
+   "ok": true,
+   "ms": 16,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-01",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "CA-04 a 07 y CA-17: el servidor calcula $1.000 / $1.500 / $2.000 / $3.000 / $0",
+   "ok": true,
+   "ms": 345,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-02",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "CA-18 / RN-SER-06: más de $1.000.000 muestra la alerta y no registra",
+   "ok": true,
+   "ms": 38,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-03",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "RN-GEN-01: el valor del servicio enviado por el navegador se ignora",
+   "ok": true,
+   "ms": 69,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-04",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "Validaciones: tipo y plataforma obligatorios; texto, negativos y decimales rechazados",
+   "ok": true,
+   "ms": 215,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-05",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "CA-16 / PD-03: operación idéntica se detecta y pide confirmación; confirmada se registra",
+   "ok": true,
+   "ms": 159,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-06",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "RF-SER-TRA-06: el total del día es la suma de los valores de servicio de hoy",
+   "ok": true,
+   "ms": 17,
+   "detalle": ""
+  },
+  {
+   "id": "PI-TR-07",
+   "grupo": "Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)",
+   "caso": "Historial por fecha, tipo y plataforma; bloques de máximo 100",
+   "ok": true,
+   "ms": 56,
+   "detalle": ""
+  },
+  {
+   "id": "PI-OT-01",
+   "grupo": "Sprint 2 · Otros servicios (RF-SER-OTR)",
+   "caso": "CA-08: cantidad 3 × unitario $500 = total $1.500; el unitario sale de la parametrización",
+   "ok": true,
+   "ms": 57,
+   "detalle": ""
+  },
+  {
+   "id": "PI-OT-02",
+   "grupo": "Sprint 2 · Otros servicios (RF-SER-OTR)",
+   "caso": "Cantidad 0, texto o negativa se rechaza; servicio inactivo o de billetera no se acepta",
+   "ok": true,
+   "ms": 230,
+   "detalle": ""
+  },
+  {
+   "id": "PI-OT-03",
+   "grupo": "Sprint 2 · Otros servicios (RF-SER-OTR)",
+   "caso": "Un cambio de precio en parametrización aplica a las ventas siguientes, no a las ya registradas",
+   "ok": true,
+   "ms": 61,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-01",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "CA-09: vender 2 con stock 20 deja 18; venta y salida de inventario asociadas",
+   "ok": true,
+   "ms": 85,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-02",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "CA-10: vender más que el stock se bloquea e informa el disponible",
+   "ok": true,
+   "ms": 56,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-03",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "RF-PRO-VTA-03: cantidad 0 no se puede confirmar",
+   "ok": true,
+   "ms": 59,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-04",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "RN-INV-10: un producto inactivo no aparece ni se puede vender",
+   "ok": true,
+   "ms": 98,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-05",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "CA-12 / RN-INV-04: si la venta deja el stock en el mínimo, avisa reposición",
+   "ok": true,
+   "ms": 89,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-06",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "Tras la primera venta, editar el producto ya no cambia su stock (solo por movimientos)",
+   "ok": true,
+   "ms": 54,
+   "detalle": ""
+  },
+  {
+   "id": "PI-VE-07",
+   "grupo": "Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)",
+   "caso": "Historial de ventas por fecha y artículo con total",
+   "ok": true,
+   "ms": 19,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-01",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "CA-11: entrada de 10 a stock 20 deja 30; total = 10 × $3.000",
+   "ok": true,
+   "ms": 77,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-02",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "Entrada con «actualizar costo» cambia el costo del producto y deja rastro",
+   "ok": true,
+   "ms": 75,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-03",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "Pérdida sin motivo se rechaza; con motivo resta; mayor al stock se bloquea",
+   "ok": true,
+   "ms": 450,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-04",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "Devolución y ajuste positivo suman al stock",
+   "ok": true,
+   "ms": 597,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-05",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "«Venta» no se puede registrar como salida manual (evita doble digitación, RN-INV-09)",
+   "ok": true,
+   "ms": 209,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-06",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "RN-INV-10: no se registran entradas de productos inactivos",
+   "ok": true,
+   "ms": 112,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-07",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "RN-INV-06: el kárdex del producto encadena saldos y cuadra con el stock actual",
+   "ok": true,
+   "ms": 83,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-08",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "CA-13 / RN-INV-07 y 08: existencias por categoría y producto valorizadas a costo",
+   "ok": true,
+   "ms": 80,
+   "detalle": ""
+  },
+  {
+   "id": "PI-IV-09",
+   "grupo": "Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)",
+   "caso": "Movimientos: filtro por tipo y bloques de máximo 100",
+   "ok": true,
+   "ms": 55,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-01",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "PD-10 / 2.2: el cajero registra servicios y ventas; el inventario solo lo consulta",
+   "ok": true,
+   "ms": 422,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-02",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "Auditoría: consulta todo el Sprint 2, pero cualquier registro por POST es rechazado",
+   "ok": true,
+   "ms": 367,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-03",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "Sin tokens o desde otro sitio: rechazado y no se registra nada",
+   "ok": true,
+   "ms": 82,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-04",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "Doble clic / reintento: el mismo formulario enviado dos veces vende una sola vez",
+   "ok": true,
+   "ms": 153,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-05",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "XSS: una observación maliciosa se muestra escapada en listados y bloques",
+   "ok": true,
+   "ms": 122,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-06",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "Inyección SQL y parámetros manipulados en historiales: sin error y sin filtrar datos",
+   "ok": true,
+   "ms": 100,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-07",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "RN-GEN-01: valor del servicio, totales y stock son de solo lectura en los formularios",
+   "ok": true,
+   "ms": 73,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-08",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "RN-GEN-04: los 5 formularios operativos piden confirmación antes de guardar",
+   "ok": true,
+   "ms": 120,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-10",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "RN-GEN-07: cada registro queda en la bitácora con usuario y valores",
+   "ok": true,
+   "ms": 10,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-11",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "Panel principal: «Movimiento de hoy» con los totales del día",
+   "ok": true,
+   "ms": 25,
+   "detalle": ""
+  },
+  {
+   "id": "PI-S2-12",
+   "grupo": "Sprint 2 · Permisos y seguridad",
+   "caso": "Errores en modal/AJAX: el formulario con errores vuelve en línea; el éxito responde JSON",
+   "ok": true,
+   "ms": 101,
+   "detalle": ""
+  }
+ ]
+}

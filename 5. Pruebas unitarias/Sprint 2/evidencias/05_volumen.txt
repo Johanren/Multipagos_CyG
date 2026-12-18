@@ -1,0 +1,5 @@
+Productos: +5000
+Usuarios: +300
+Bitácora: +300000
+Operaciones Sprint 2: +200000 transacciones, +50000 otros servicios, +50000 ventas con salida
+Totales → productos: 6.008 · usuarios: 307 · bitácora: 302.323 (215.7 s)

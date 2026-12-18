@@ -1,0 +1,30 @@
+
+PRUEBA DE CARGA · 30 sesiones simultáneas · 2000 solicitudes
+Apertura de 30 sesiones: 27.4 s (912 ms por ingreso, incluye Argon2id)
+Duración: 55.1 s · Rendimiento: 36.3 solicitudes/s
+Latencia total  p50  678 ms · p95 1803 ms · p99 2811 ms · máx 4316 ms
+Errores: 0 (0.00 %)
+
+Pantalla                                              n   p50 ms   p95 ms
+index.php?r=inicio                                  186     1126     2110
+index.php?r=inventario/entradas                      66      602     1097
+index.php?r=inventario/existencias                   64      860     1357
+index.php?r=inventario/existencias&a=datos           41      676     1192
+index.php?r=inventario/movimientos                   46     1092     1642
+index.php?r=parametrizacion/categorias               92      382      710
+index.php?r=parametrizacion/categorias&a=ver         73      747     1265
+index.php?r=parametrizacion/productos               355      602     1066
+index.php?r=parametrizacion/productos&a=datos       198      500      963
+index.php?r=parametrizacion/productos&a=ver          75      524     1066
+index.php?r=parametrizacion/servicios               151      532      990
+index.php?r=productos/ventas                         84      794     1298
+index.php?r=productos/ventas&a=historial             53     1021     1558
+index.php?r=seguridad/bitacora                      173      660     1156
+index.php?r=seguridad/usuarios                       78      491      973
+index.php?r=servicios/otros                          62      765     1571
+index.php?r=servicios/otros&a=historial              54     1123     1981
+index.php?r=servicios/transacciones                  66      666     1297
+index.php?r=servicios/transacciones&a=datos          37     2473     3645
+index.php?r=servicios/transacciones&a=historial      46     1878     3296
+
+CUMPLE el requisito no funcional: p95 < 3 s y 0 errores

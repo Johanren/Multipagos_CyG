@@ -1,0 +1,14 @@
+
+CARGA DE OPERACIONES · 20 sesiones registrando a la vez · 810 registros (810 formularios abiertos)
+Duración: 28.9 s · Rendimiento: 28.1 registros/s
+Operación                      n   p50 ms   p95 ms  máx ms
+abrir formulario (GET)        810      275      646     1067
+registrar transaccion         282      294     1565     3544
+registrar otro                262      262      718     1837
+registrar venta               266      350     1215     2718
+Confirmados → transacciones: 282 · otros servicios: 262 · ventas: 266 (521 unidades)
+En base de datos → transacciones: +282 · otros servicios: +262 · ventas: +266 (521 unidades) · ventas sin salida de inventario: 0
+Stock de los 3 artículos: inicial 300.000 − vendidas 521 = 299479 (en base: 299479)
+Errores: 0
+
+CUMPLE: 0 errores, cada registro confirmado está en la base, el stock cuadra con lo vendido y p95 < 3 s

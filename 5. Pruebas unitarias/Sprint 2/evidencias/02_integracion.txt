@@ -1,0 +1,132 @@
+
+PRUEBAS DE INTEGRACIÓN Y SEGURIDAD (HTTP) · MULTIPAGOS C&G · SPRINTS 1 Y 2
+
+Servidor y superficie expuesta
+  ✔ PI-SV-01  Encabezados de seguridad (CSP, anti-clickjacking, nosniff, no-store) (12 ms)
+  ✔ PI-SV-02  Cookie de sesión HttpOnly, SameSite=Strict y limitada a la ruta de la app (14 ms)
+  ✔ PI-SV-03  Archivos internos no son accesibles por web (47 ms)
+  ✔ PI-SV-04  Sin listado de directorios (5 ms)
+  ✔ PI-SV-05  Métodos no permitidos y rutas inexistentes (54 ms)
+
+Autenticación y sesión
+  ✔ PI-AU-01  Sin sesión, cualquier página redirige al ingreso (32 ms)
+  ✔ PI-AU-02  Ingreso sin token CSRF es rechazado (35 ms)
+  ✔ PI-AU-03  Clave errada: mensaje genérico, sin sesión (1149 ms)
+  ✔ PI-AU-04  Ingreso correcto lleva al panel principal (26 ms)
+  ✔ PI-AU-05  Fijación de sesión: el identificador cambia al ingresar (727 ms)
+  ✔ PI-AU-06  Identificador de sesión inventado por un atacante es descartado (13 ms)
+  ✔ PI-AU-07  Cerrar sesión solo por POST con token; la cookie vieja deja de servir (817 ms)
+  ✔ PI-AU-08  Bloqueo de cuenta tras 5 intentos (fuerza bruta) (6120 ms)
+  ✔ PI-AU-10  Restablecer la contraseña de alguien cierra sus sesiones abiertas (1521 ms)
+
+Autorización por rol
+  ✔ PI-RO-01  Cajero: sin acceso a Seguridad (ni en menú ni por URL) (73 ms)
+  ✔ PI-RO-02  Cajero: consulta productos pero no crea ni edita (59 ms)
+  ✔ PI-RO-03  Cajero: un POST directo (sin pasar por la pantalla) también se bloquea (38 ms)
+  ✔ PI-RO-04  Auditoría: ve la bitácora pero no puede registrar (784 ms)
+  ✔ PI-RO-05  Los accesos denegados quedan en la bitácora (9 ms)
+
+CSRF, doble envío y validaciones
+  ✔ PI-FO-01  POST sin tokens: rechazado (403) y no se guarda nada (17 ms)
+  ✔ PI-FO-02  POST desde otro sitio (Origin ajeno) es rechazado aunque tenga token (32 ms)
+  ✔ PI-FO-03  Doble envío del mismo formulario registra una sola vez (84 ms)
+  ✔ PI-FO-04  CA-02: servicio sin nombre ni tipo no se guarda e informa los campos (31 ms)
+  ✔ PI-FO-05  Papelería exige precio > 0; texto y negativos en precio se rechazan (130 ms)
+  ✔ PI-FO-06  Longitudes máximas: nombre de 101 caracteres se rechaza (40 ms)
+
+Inyección (XSS y SQL)
+  ✔ PI-IN-01  XSS almacenado: el nombre malicioso se muestra escapado (118 ms)
+  ✔ PI-IN-02  XSS reflejado en filtros de búsqueda (16 ms)
+  ✔ PI-IN-03  Inyección SQL en filtros: sin error y sin filtrar datos (90 ms)
+  ✔ PI-IN-04  Parámetros numéricos manipulados no rompen la app (106 ms)
+  ✔ PI-IN-05  Campos de tipo arreglo inesperado no generan errores (31 ms)
+
+Listados por bloques y ventanas modales
+  ✔ PI-BL-01  El listado entrega como máximo 100 registros por bloque (20 ms)
+  ✔ PI-BL-02  El bloque 1 empieza en el registro 101 (página 11) (22 ms)
+  ✔ PI-BL-03  La página inicial no trae más de 100 productos (23 ms)
+  ✔ PI-BL-04  Búsqueda en la base de datos por código (19 ms)
+  ✔ PI-BL-05  Los datos incrustados no permiten cerrar la etiqueta script (XSS) (18 ms)
+  ✔ PI-BL-06  Servicios y detalle de categoría también van por bloques (29 ms)
+  ✔ PI-BL-07  Un bloque fuera de rango responde vacío sin error (12 ms)
+  ✔ PI-MO-01  En modal el formulario llega sin el marco de la página (14 ms)
+  ✔ PI-MO-02  Guardar desde el modal responde JSON con el aviso (sin recargar) (35 ms)
+  ✔ PI-MO-03  En modal los errores de validación vuelven en el mismo formulario (30 ms)
+  ✔ PI-MO-04  En modal, el doble envío responde JSON sin duplicar (48 ms)
+  ✔ PI-MO-05  El encabezado de modal no salta la seguridad (sin token sigue rechazado) (16 ms)
+  ✔ PI-MO-06  Permisos siguen aplicando en modal (auditor no puede crear) (17 ms)
+
+Parametrización: criterios de aceptación
+  ✔ PI-NE-01  CA-01: crear servicio asigna código único y aparece en el listado (91 ms)
+  ✔ PI-NE-02  CA-03: editar servicio conserva el código y deja rastro antes/después (53 ms)
+  ✔ PI-NE-03  Servicio de Billetera guarda precio $0 (se calcula por tarifa) (52 ms)
+  ✔ PI-NE-04  Nombre duplicado de servicio se rechaza (30 ms)
+  ✔ PI-NE-05  Producto: SKU consecutivo y se conserva al cambiar de categoría (109 ms)
+  ✔ PI-NE-06  Producto con precio menor al costo: se guarda con advertencia (55 ms)
+  ✔ PI-NE-07  Categoría inactiva no se puede asignar a productos nuevos (35 ms)
+  ✔ PI-NE-08  CA-12: alerta de reposición cuando stock = mínimo (21 ms)
+
+Reglas de negocio en pantalla (RN-GEN-01, RN-GEN-04, RN-INV-08)
+  ✔ PI-RN-01  RN-GEN-01: código y campos calculados son de solo lectura (16 ms)
+  ✔ PI-RN-02  RN-GEN-01: el servidor ignora intentos de forzar código o stock actual (110 ms)
+  ✔ PI-RN-03  RN-GEN-04: crear, editar y activar/desactivar piden confirmación (163 ms)
+  ✔ PI-RN-04  RN-INV-08: el panel muestra el valor del inventario a costo de adquisición (57 ms)
+  ✔ PI-RN-05  RN-INV-04 / CA-12: el panel alerta productos en o bajo el mínimo (25 ms)
+  ✔ PI-RN-06  RN-INV-07: existencias por categoría y por producto (36 ms)
+
+Administración de usuarios
+  ✔ PI-US-01  Crear usuario muestra la clave temporal una sola vez (417 ms)
+  ✔ PI-US-02  Con clave temporal el sistema obliga a cambiarla antes de usarlo (1879 ms)
+  ✔ PI-US-03  El administrador no puede desactivarse a sí mismo (55 ms)
+  ✔ PI-US-04  Desactivar un usuario cierra su sesión activa (827 ms)
+  ✔ PI-US-05  Cambiar permisos de un rol aplica de inmediato (141 ms)
+  ✔ PI-US-06  El rol Administrador no se puede modificar (15 ms)
+
+Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)
+  ✔ PI-TR-01  CA-04 a 07 y CA-17: el servidor calcula $1.000 / $1.500 / $2.000 / $3.000 / $0 (344 ms)
+  ✔ PI-TR-02  CA-18 / RN-SER-06: más de $1.000.000 muestra la alerta y no registra (37 ms)
+  ✔ PI-TR-03  RN-GEN-01: el valor del servicio enviado por el navegador se ignora (68 ms)
+  ✔ PI-TR-04  Validaciones: tipo y plataforma obligatorios; texto, negativos y decimales rechazados (215 ms)
+  ✔ PI-TR-05  CA-16 / PD-03: operación idéntica se detecta y pide confirmación; confirmada se registra (159 ms)
+  ✔ PI-TR-06  RF-SER-TRA-06: el total del día es la suma de los valores de servicio de hoy (16 ms)
+  ✔ PI-TR-07  Historial por fecha, tipo y plataforma; bloques de máximo 100 (55 ms)
+
+Sprint 2 · Otros servicios (RF-SER-OTR)
+  ✔ PI-OT-01  CA-08: cantidad 3 × unitario $500 = total $1.500; el unitario sale de la parametrización (57 ms)
+  ✔ PI-OT-02  Cantidad 0, texto o negativa se rechaza; servicio inactivo o de billetera no se acepta (230 ms)
+  ✔ PI-OT-03  Un cambio de precio en parametrización aplica a las ventas siguientes, no a las ya registradas (60 ms)
+
+Sprint 2 · Venta de artículos integrada con inventario (RF-PRO-VTA / RN-INV)
+  ✔ PI-VE-01  CA-09: vender 2 con stock 20 deja 18; venta y salida de inventario asociadas (84 ms)
+  ✔ PI-VE-02  CA-10: vender más que el stock se bloquea e informa el disponible (56 ms)
+  ✔ PI-VE-03  RF-PRO-VTA-03: cantidad 0 no se puede confirmar (59 ms)
+  ✔ PI-VE-04  RN-INV-10: un producto inactivo no aparece ni se puede vender (97 ms)
+  ✔ PI-VE-05  CA-12 / RN-INV-04: si la venta deja el stock en el mínimo, avisa reposición (88 ms)
+  ✔ PI-VE-06  Tras la primera venta, editar el producto ya no cambia su stock (solo por movimientos) (54 ms)
+  ✔ PI-VE-07  Historial de ventas por fecha y artículo con total (18 ms)
+
+Sprint 2 · Inventario: entradas, salidas, ajustes y existencias (RF-INV)
+  ✔ PI-IV-01  CA-11: entrada de 10 a stock 20 deja 30; total = 10 × $3.000 (76 ms)
+  ✔ PI-IV-02  Entrada con «actualizar costo» cambia el costo del producto y deja rastro (75 ms)
+  ✔ PI-IV-03  Pérdida sin motivo se rechaza; con motivo resta; mayor al stock se bloquea (450 ms)
+  ✔ PI-IV-04  Devolución y ajuste positivo suman al stock (596 ms)
+  ✔ PI-IV-05  «Venta» no se puede registrar como salida manual (evita doble digitación, RN-INV-09) (208 ms)
+  ✔ PI-IV-06  RN-INV-10: no se registran entradas de productos inactivos (112 ms)
+  ✔ PI-IV-07  RN-INV-06: el kárdex del producto encadena saldos y cuadra con el stock actual (83 ms)
+  ✔ PI-IV-08  CA-13 / RN-INV-07 y 08: existencias por categoría y producto valorizadas a costo (79 ms)
+  ✔ PI-IV-09  Movimientos: filtro por tipo y bloques de máximo 100 (54 ms)
+
+Sprint 2 · Permisos y seguridad
+  ✔ PI-S2-01  PD-10 / 2.2: el cajero registra servicios y ventas; el inventario solo lo consulta (422 ms)
+  ✔ PI-S2-02  Auditoría: consulta todo el Sprint 2, pero cualquier registro por POST es rechazado (367 ms)
+  ✔ PI-S2-03  Sin tokens o desde otro sitio: rechazado y no se registra nada (82 ms)
+  ✔ PI-S2-04  Doble clic / reintento: el mismo formulario enviado dos veces vende una sola vez (153 ms)
+  ✔ PI-S2-05  XSS: una observación maliciosa se muestra escapada en listados y bloques (122 ms)
+  ✔ PI-S2-06  Inyección SQL y parámetros manipulados en historiales: sin error y sin filtrar datos (100 ms)
+  ✔ PI-S2-07  RN-GEN-01: valor del servicio, totales y stock son de solo lectura en los formularios (73 ms)
+  ✔ PI-S2-08  RN-GEN-04: los 5 formularios operativos piden confirmación antes de guardar (120 ms)
+  ✔ PI-S2-10  RN-GEN-07: cada registro queda en la bitácora con usuario y valores (9 ms)
+  ✔ PI-S2-11  Panel principal: «Movimiento de hoy» con los totales del día (25 ms)
+  ✔ PI-S2-12  Errores en modal/AJAX: el formulario con errores vuelve en línea; el éxito responde JSON (101 ms)
+
+Resultado: 100/100 pruebas superadas, 0 fallidas · 28.7 s

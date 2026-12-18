@@ -1,0 +1,185 @@
+
+PRUEBAS UNITARIAS · MULTIPAGOS C&G · SPRINTS 1, 2 Y 3
+
+Utilidades y formato COP (RN-GEN-06)
+  ✔ PU-UT-01  money() usa separador de miles y sin decimales (0 ms)
+  ✔ PU-UT-02  parse_money() acepta formatos válidos (0 ms)
+  ✔ PU-UT-03  parse_money() rechaza texto, negativos y decimales (0 ms)
+  ✔ PU-UT-04  parse_entero() solo enteros no negativos (0 ms)
+  ✔ PU-UT-05  e() escapa HTML (anti-XSS) (0 ms)
+  ✔ PU-UT-06  limpiar_texto() elimina caracteres de control y UTF-8 inválido (0 ms)
+  ✔ PU-UT-07  estado_stock() clasifica reponer / en mínimo / disponible (RN-INV-04) (0 ms)
+
+Validaciones de formulario (10.1)
+  ✔ PU-VA-01  Campo obligatorio y longitud máxima (0 ms)
+  ✔ PU-VA-02  Longitud cuenta caracteres con tilde como uno solo (0 ms)
+  ✔ PU-VA-03  Lista cerrada de opciones (0 ms)
+
+Política de contraseñas
+  ✔ PU-PW-01  Rechaza contraseñas débiles (0 ms)
+  ✔ PU-PW-02  Rechaza contraseña que contiene el usuario (0 ms)
+  ✔ PU-PW-03  Acepta contraseña fuerte (0 ms)
+  ✔ PU-PW-05  Las claves temporales cumplen la política (200 muestras) y no se repiten (6 ms)
+  ✔ PU-PW-06  Hash con Argon2id/bcrypt y sal única (1174 ms)
+
+Autenticación y bloqueos
+  ✔ PU-AU-01  Ingreso correcto crea sesión y registra en bitácora (655 ms)
+  ✔ PU-AU-02  Ingreso con clave errada falla con mensaje genérico (345 ms)
+  ✔ PU-AU-03  Usuario inexistente da el mismo mensaje (no revela cuentas) (376 ms)
+  ✔ PU-AU-04  Usuario inactivo no puede ingresar (318 ms)
+  ✔ PU-AU-05  5 fallos seguidos bloquean la cuenta aunque luego se use la clave correcta (2039 ms)
+  ✔ PU-AU-06  Límite por IP: 20 fallos en 15 min bloquean la IP (31 ms)
+  ✔ PU-AU-07  El ingreso exitoso reinicia el contador de fallos (754 ms)
+  ✔ PU-AU-08  Un usuario desactivado pierde la sesión en la siguiente solicitud (5 ms)
+  ✔ PU-AU-10  Cambio de contraseña: verifica la actual y quita la marca de temporal (1455 ms)
+  ✔ PU-AU-11  Si la contraseña se restablece en otra parte, la sesión abierta se cierra (330 ms)
+
+Sesión: expiración y protección (13.1 Seguridad)
+  ✔ PU-SE-01  La sesión se cierra tras 30 minutos de inactividad (9 ms)
+  ✔ PU-SE-02  Con actividad reciente la sesión se mantiene (8 ms)
+  ✔ PU-SE-03  La sesión se cierra al superar la duración máxima (10 h) (9 ms)
+  ✔ PU-SE-04  Una cookie robada usada desde otro navegador no sirve (11 ms)
+
+Reglas de negocio transversales del Sprint 1
+  ✔ PU-RN-01  RN-INV-08: valor del inventario = existencias × costo (solo activos) (28 ms)
+  ✔ PU-RN-02  RN-GEN-05: el código numérico admite hasta 10 dígitos y no se repite (12 ms)
+  ✔ PU-RN-03  RN-GEN-06: los importes se guardan como enteros (sin decimales) (32 ms)
+  ✔ PU-RN-04  RN-GEN-07: cada operación guarda fecha/hora del servidor (zona Bogotá) (2 ms)
+
+Protección CSRF y doble envío
+  ✔ PU-CS-01  Solicitud sin token se rechaza (0 ms)
+  ✔ PU-CS-02  Token válido + nonce se acepta una sola vez (0 ms)
+  ✔ PU-CS-03  Token alterado se rechaza (0 ms)
+  ✔ PU-CS-04  Origen de otro sitio se rechaza aunque el token sea válido (0 ms)
+  ✔ PU-CS-05  La lista de nonces no crece sin límite (2 ms)
+
+Roles, permisos y módulos (matriz 2.2)
+  ✔ PU-PE-01  Administrador puede todo en módulos disponibles (2 ms)
+  ✔ PU-PE-02  Cajero consulta catálogos pero no los edita ni administra seguridad (3 ms)
+  ✔ PU-PE-03  Auditoría solo consulta (incluida la bitácora) (2 ms)
+  ✔ PU-PE-06  Acción desconocida se niega (2 ms)
+
+Bitácora de auditoría (RN-GEN-07)
+  ✔ PU-BI-01  Registra usuario, IP, acción y diferencias (2 ms)
+  ✔ PU-BI-02  La base de datos impide modificar registros de bitácora (0 ms)
+  ✔ PU-BI-03  La base de datos impide borrar registros de bitácora (0 ms)
+  ✔ PU-BI-04  diff() solo reporta campos cambiados (0 ms)
+
+Parametrización: catálogo (RF-PAR / RN-GEN-05)
+  ✔ PU-PA-01  Carga inicial: 5 categorías unificadas (0 ms)
+  ✔ PU-PA-02  Carga inicial: 5 servicios de papelería con precio y billeteras en $0 (0 ms)
+  ✔ PU-PA-03  SKU consecutivo por categoría (LLA-012 tras 11 llaveros) (3 ms)
+  ✔ PU-PA-04  siguienteSku() exige transacción (0 ms)
+  ✔ PU-PA-05  Códigos y nombres únicos en base de datos (4 ms)
+  ✔ PU-PA-06  El tipo de servicio solo admite Billetera, Papelería u Otro (modo estricto) (11 ms)
+  ✔ PU-PA-07  Valores monetarios negativos son rechazados por la base de datos (0 ms)
+  ✔ PU-PA-08  Transacción atómica: si falla, no queda nada guardado (3 ms)
+
+Sprint 2 · Tarifa del servicio (RN-SER-01 a 06)
+  ✔ PU-TA-01  CA-04 a CA-07: $10.000→$1.000, $400.000→$1.500, $600.000→$2.000, $800.000→$3.000 (0 ms)
+  ✔ PU-TA-02  CA-17 / RN-SER-05: menor a $10.000 → $0 (0 ms)
+  ✔ PU-TA-03  Bordes de cada rango (inclusive) (0 ms)
+  ✔ PU-TA-04  CA-18 / RN-SER-06: mayor a $1.000.000 no tiene tarifa (no se registra) (0 ms)
+  ✔ PU-TA-05  Valores inválidos (negativos, texto, decimales) no producen tarifa (0 ms)
+  ✔ PU-TA-06  Los rangos son continuos y sin traslapes de $0 a $1.000.000 (0 ms)
+
+Sprint 2 · Inventario y venta integrada (RN-INV)
+  ✔ PU-IV-01  CA-09: vender 2 unidades con stock 20 deja 18 y genera venta + salida asociada (12 ms)
+  ✔ PU-IV-02  CA-10 / RN-INV-01: vender más que el stock se bloquea, informa disponible y no guarda nada (5 ms)
+  ✔ PU-IV-03  CA-11: entrada de 10 unidades a stock 20 deja 30; total = 10 × $3.000 = $30.000 (8 ms)
+  ✔ PU-IV-04  RN-INV-03: cantidades cero, negativas o no enteras se rechazan (5 ms)
+  ✔ PU-IV-05  RN-INV-10: producto inactivo no admite ventas ni entradas, pero sí salidas y ajustes (6 ms)
+  ✔ PU-IV-06  Una salida o ajuste negativo nunca deja el stock en negativo (3 ms)
+  ✔ PU-IV-07  RF-INV-SAL-07: pérdidas, ajustes y devoluciones exigen observación (3 ms)
+  ✔ PU-IV-08  Devolución y ajuste positivo suman; pérdida y ajuste negativo restan (RF-INV-SAL-04) (9 ms)
+  ✔ PU-IV-09  Venta atómica: si algo falla después de vender, no queda ni la venta ni la salida ni el descuento (10 ms)
+  ✔ PU-IV-10  RN-INV-06: kárdex consistente (stock inicial + movimientos = stock actual; cada saldo encadena con el anterior) (26 ms)
+  ✔ PU-IV-11  El primer movimiento bloquea la edición del stock inicial del producto (6 ms)
+  ✔ PU-IV-12  La venta congela precio y costo vigentes; un cambio posterior de precio no la altera (6 ms)
+  ✔ PU-IV-13  Mover inventario fuera de una transacción está prohibido por diseño (1 ms)
+  ✔ PU-IV-14  Tipo de movimiento o producto inexistente se rechaza (2 ms)
+  ✔ PU-IV-15  Las ventas solo se hacen desde Venta de artículos: «venta» no es un tipo de salida manual (RN-INV-09) (0 ms)
+
+Sprint 2 · Registros confirmados inmutables (RN-INV-05, RN-GEN-02)
+  ✔ PU-IM-01  Un movimiento confirmado no se puede modificar ni eliminar en la base de datos (6 ms)
+  ✔ PU-IM-02  Ventas, transacciones y otros servicios confirmados tampoco se modifican ni eliminan (13 ms)
+  ✔ PU-IM-03  Cada venta tiene una sola salida de inventario (venta_id único) (6 ms)
+
+Sprint 2 · Duplicados (PD-03 / CA-16) y filtros de fecha
+  ✔ PU-DU-01  Detecta un registro idéntico del mismo usuario en los últimos 2 minutos (3 ms)
+  ✔ PU-DU-02  No es duplicado si cambia el valor, la plataforma o el usuario (365 ms)
+  ✔ PU-DU-03  Pasados 2 minutos ya no se considera duplicado (2 ms)
+  ✔ PU-DU-04  Solo se consultan tablas autorizadas (sin SQL dinámico arbitrario) (0 ms)
+  ✔ PU-FE-01  Rango de fechas: por defecto el mes en curso; fechas inválidas o invertidas se corrigen (0 ms)
+  ✔ PU-FE-02  PD-12: el día de operación usa la hora de Colombia (America/Bogota) (0 ms)
+
+Ajustes del Documento Funcional v1.2 (PD-09, PD-10)
+  ✔ PU-V12-01 PD-09: tarifas de otros servicios (B/N $500, color $700, escáner $800) (0 ms)
+  ✔ PU-V12-02 PD-10 / 2.2: el cajero registra servicios, ventas y arqueo; el inventario solo lo consulta (0 ms)
+  ✔ PU-V12-03 Los ajustes v1.2 se aplican una sola vez: reinstalar no pisa cambios del administrador (912 ms)
+
+Sprint 3 · Arqueo de caja (8.3, CA-14, CA-19, CA-20)
+  ✔ PU-AQ-01  CA-19 / CA-20: $26.000.000 y $26.001.000 cuadran; $25.000.900 y $26.001.001 no (0 ms)
+  ✔ PU-AQ-02  Los 17 conceptos de 8.2 en orden; el primero es «Valor total Ventas del día» (v1.2) (2 ms)
+  ✔ PU-AQ-03  CA-14: el total suma todos los conceptos; las ventas del día las calcula el sistema (109 ms)
+  ✔ PU-AQ-04  Arqueo con diferencia se guarda con su estado y su diferencia (CA-20) (11 ms)
+  ✔ PU-AQ-05  Validaciones: texto, negativos y decimales; concepto adicional sin nombre; observación > 500 (2 ms)
+  ✔ PU-AQ-06  Máximo 10 conceptos adicionales; las filas vacías se ignoran (9 ms)
+  ✔ PU-AQ-07  Un arqueo guardado y su detalle no se modifican ni se eliminan (2 ms)
+
+Sprint 3 · PYG mensual (9.1 a 9.3, CA-15, PD-07, PD-08)
+  ✔ PU-PY-01  Semanas 01–08, 09–16, 17–24 y 25–fin de mes (30, 31, 28 y bisiesto 29) (0 ms)
+  ✔ PU-PY-02  CA-15: ventas semanales automáticas (financieros + otros + artículos) y total = ventas − gastos (9 ms)
+  ✔ PU-PY-03  Semáforo: verde si positivo, rojo si negativo (0 ms)
+  ✔ PU-PY-04  Los gastos no se borran ni se editan: solo se anulan (8 ms)
+  ✔ PU-PY-05  Mes de consulta: formato AAAA-MM válido o mes en curso (0 ms)
+
+Sprint 3 · Reportes RF-REP-01 a 10
+  ✔ PU-RP-01  RF-REP-01: ventas de servicios del período (financieros por tipo/plataforma y otros servicios) (4 ms)
+  ✔ PU-RP-02  RF-REP-02: artículos con cantidad, unitario y total (una fila por precio) (3 ms)
+  ✔ PU-RP-03  RF-REP-03 / PD-08: utilidad neta del mes = ventas del mes − gastos del mes (7 ms)
+  ✔ PU-RP-04  RF-REP-10: utilidad bruta = (precio − costo) × unidades, con los valores de cada venta (1 ms)
+  ✔ PU-RP-05  RF-REP-04 y 08: rankings ordenados por la métrica elegida (4 ms)
+  ✔ PU-RP-06  RF-REP-06: inventario valorizado a una fecha de corte (descuenta movimientos posteriores) (14 ms)
+  ✔ PU-RP-07  RF-REP-05 y 09: inventario actual y productos por reponer (stock ≤ mínimo) (6 ms)
+  ✔ PU-RP-08  RF-REP-07: movimientos agrupados por día, semana y mes con los mismos totales (4 ms)
+  ✔ PU-RP-09  Filtros: valores inválidos o con SQL se descartan y se usan los valores por defecto (0 ms)
+  ✔ PU-RP-10  El catálogo cubre RF-REP-01 a 10 y cada uno pertenece a un submenú del documento (sección 3) (0 ms)
+
+Sprint 3 · Exportación a Excel XLSX (PD-11)
+  ✔ PU-XL-01  Genera un .xlsx válido con varias hojas, números como números y totales (40 ms)
+  ✔ PU-XL-02  Seguridad: un texto que empieza con «=» queda como texto (no fórmula) y se escapa el XML (34 ms)
+
+Sprint 3 · Resúmenes diarios (rendimiento de reportes, 13.1)
+  ✔ PU-RS-01  Los resúmenes diarios cuadran exactamente con el detalle de transacciones, otros servicios, ventas y movimientos (8 ms)
+  ✔ PU-RS-02  Al retirar registros de prueba, los resúmenes se descuentan (triggers de borrado) (21 ms)
+
+Ajustes 25/11 · Regla de cobro por tipo de transacción
+  ✔ PU-RC-01  Giros a Venezuela: 8 % del valor ($100.000 → $8.000; $30.000 → $2.400) (1 ms)
+  ✔ PU-RC-02  Recargas de celular, recargas de apuestas y Transacción familiar: siempre $0 (1 ms)
+  ✔ PU-RC-03  SOAT: el valor del servicio lo digita el usuario; sin él no se calcula (0 ms)
+  ✔ PU-RC-04  Los demás tipos siguen con la tabla por rangos (RN-SER-01 a 05) y el máximo de $1.000.000 (0 ms)
+  ✔ PU-RC-05  Tu Llave y Efecty quedan creados pero inactivos hasta su aprobación (0 ms)
+  ✔ PU-RC-06  Texto de la regla para pantallas y bitácora (0 ms)
+
+Ajustes 25/11 · Conceptos de arqueo desde la paramétrica
+  ✔ PU-CQ-01  El arqueo trae «Ventas del día» y los 16 conceptos iniciales, en el orden del documento (0 ms)
+  ✔ PU-CQ-02  Un concepto nuevo aparece en su grupo; uno inactivo o eliminado ya no; el histórico se conserva (25 ms)
+
+Ajustes 27/11 · Ambientes DEV, QA y PROD
+  ✔ PU-AM-01  Los tres ambientes viven en la misma base y se separan por prefijo de tablas (sin prefijo, qa_, uat_, prod_) (4 ms)
+
+Ciclo de pruebas 1 del Sprint 2
+  ✔ PU-CP-01  La palabra clave de la plataforma filtra los tipos (sin mayúsculas ni tildes; vacía = todos) (0 ms)
+  ✔ PU-CP-02  Transacciones y ventas solo se modifican desde la edición del Administrador (@mp_edicion) (5 ms)
+  ✔ PU-CP-03  Los resúmenes de transacciones y ventas cuadran con el detalle después de corregir (2 ms)
+
+Ciclo de pruebas 2 del Sprint 2
+  ✔ PU-CP-04  Plataforma sin palabra clave («NO APLICA»): solo los tipos que no son de ninguna otra plataforma (0 ms)
+  ✔ PU-CP-05  Las operaciones tienen estado (vigente/anulado) y los resúmenes solo cuentan las vigentes (49 ms)
+
+Instalador y scripts SQL
+  ✔ PU-IN-01  Los scripts SQL se dividen respetando DELIMITER (1 ms)
+  ✔ PU-IN-02  El script de datos iniciales es idempotente (re-ejecutable) (909 ms)
+
+Resultado: 129/129 pruebas superadas, 0 fallidas · 10.8 s
