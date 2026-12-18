@@ -237,7 +237,7 @@ class Reportes
         if ($verT) {
             $detalle[] = ['nombre' => 'Detalle transacciones', 'columnas' => ['N.º' => 'entero', 'Fecha y hora' => 'texto', 'Tipo' => 'texto',
                 'Plataforma' => 'texto', 'Valor transado' => 'dinero', 'Valor del servicio' => 'dinero', 'Registró' => 'texto'],
-                'filas' => self::cursor('SELECT id, creado_en, tipo_id, plataforma_id, valor_transaccion, valor_servicio, usuario_id FROM transacciones WHERE '
+                'filas' => self::cursor('SELECT id, creado_en, tipo_id, plataforma_id, valor_transaccion, valor_servicio, usuario_id FROM transacciones WHERE estado = 1 AND '
                     . implode(' AND ', $wT) . ' ORDER BY fecha, id', $pT, function ($x) use ($tipos, $plats, $usuarios) {
                         return [(int) $x['id'], date('d/m/Y H:i:s', strtotime($x['creado_en'])), $tipos[$x['tipo_id']], $plats[$x['plataforma_id']],
                             (int) $x['valor_transaccion'], (int) $x['valor_servicio'], $usuarios[$x['usuario_id']]];
@@ -246,7 +246,7 @@ class Reportes
         if ($verO) {
             $detalle[] = ['nombre' => 'Detalle otros servicios', 'columnas' => ['N.º' => 'entero', 'Fecha y hora' => 'texto', 'Servicio' => 'texto',
                 'Cantidad' => 'entero', 'Unitario' => 'dinero', 'Total' => 'dinero', 'Registró' => 'texto'],
-                'filas' => self::cursor('SELECT id, creado_en, servicio_id, cantidad, valor_unitario, valor_total, usuario_id FROM ventas_servicios WHERE '
+                'filas' => self::cursor('SELECT id, creado_en, servicio_id, cantidad, valor_unitario, valor_total, usuario_id FROM ventas_servicios WHERE estado = 1 AND '
                     . implode(' AND ', $wO) . ' ORDER BY fecha, id', $pO, function ($x) use ($servs, $usuarios) {
                         return [(int) $x['id'], date('d/m/Y H:i:s', strtotime($x['creado_en'])), $servs[$x['servicio_id']], (int) $x['cantidad'],
                             (int) $x['valor_unitario'], (int) $x['valor_total'], $usuarios[$x['usuario_id']]];
@@ -285,7 +285,7 @@ class Reportes
                 'nota' => 'Si el precio cambió en el período, el artículo aparece una vez por cada valor unitario.']],
             'detalle' => [['nombre' => 'Detalle ventas', 'columnas' => ['N.º' => 'entero', 'Fecha y hora' => 'texto', 'Código' => 'texto', 'Artículo' => 'texto',
                 'Cantidad' => 'entero', 'Unitario' => 'dinero', 'Total' => 'dinero', 'Registró' => 'texto'],
-                'filas' => self::cursor('SELECT id, creado_en, producto_id, cantidad, valor_unitario, valor_total, usuario_id FROM ventas WHERE '
+                'filas' => self::cursor('SELECT id, creado_en, producto_id, cantidad, valor_unitario, valor_total, usuario_id FROM ventas WHERE estado = 1 AND '
                     . implode(' AND ', $w) . ' ORDER BY fecha, id', $p, function ($x) use ($todos, $usuarios) {
                         $pr = $todos[(int) $x['producto_id']];
                         return [(int) $x['id'], date('d/m/Y H:i:s', strtotime($x['creado_en'])), $pr['sku'], $pr['nombre'], (int) $x['cantidad'],
@@ -452,7 +452,7 @@ class Reportes
         if ($f['categoria'] !== '') { $w[] = 'p.categoria_id = ?'; $p[] = $f['categoria']; }
         $hoy = $f['corte'] >= date('Y-m-d');
         // Stock al corte = stock actual − movimientos posteriores a la fecha de corte
-        $posteriores = $hoy ? [] : array_column(Db::all('SELECT producto_id, SUM(sentido * cantidad) n FROM movimientos WHERE fecha > ? GROUP BY producto_id', [$f['corte']]), 'n', 'producto_id');
+        $posteriores = $hoy ? [] : array_column(Db::all('SELECT producto_id, SUM(sentido * cantidad) n FROM movimientos WHERE fecha > ? AND estado = 1 GROUP BY producto_id', [$f['corte']]), 'n', 'producto_id');
         $filas = [];
         $porCat = [];
         $t = [0, 0];

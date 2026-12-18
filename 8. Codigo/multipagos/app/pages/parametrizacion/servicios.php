@@ -3,7 +3,7 @@
  * RF-PAR-SER-01 a 04: crear, editar, consultar detalle y listado de servicios.
  */
 const RUTA_SERV = 'parametrizacion/servicios';
-$tipos = ['Billetera', 'Papelería'];
+$tipos = ['Billetera', 'Papelería', 'Otro'];   // «Otro»: ciclo de pruebas 1 del Sprint 2 (14/12/2026)
 $accion = get('a', 'lista');
 $campos = ['nombre', 'tipo', 'precio_unitario', 'estado', 'descripcion'];
 
@@ -34,6 +34,7 @@ function servicio_desde_post(array $tipos, &$errores)
         $v->error('precio_unitario', 'El precio debe ser un valor entero en pesos, sin decimales ni negativos.');
         $precio = 0;
     }
+    // «Otro»: precio opcional (ciclo de pruebas 2, 17/12/2026): sin tarifa fija, el valor unitario se digita en cada registro
     if ($d['tipo'] === 'Papelería' && $precio <= 0) {
         $v->error('precio_unitario', 'Los servicios de papelería requieren un precio unitario mayor a $0.');
     }
@@ -151,7 +152,7 @@ function celdas_servicio(array $s, $puedeEditar)
     return ['c' => (int) $s['estado'] ? '' : 'fila-off', 'd' => [
         ['t' => 'codigo', 'v' => codigo_servicio($s['id'])],
         ['t' => 'fuerte', 'v' => $s['nombre']],
-        ['t' => 'chip', 'v' => $s['tipo'], 'c' => $billetera ? 'azul' : 'rojo'],
+        ['t' => 'chip', 'v' => $s['tipo'], 'c' => $billetera ? 'azul' : ($s['tipo'] === 'Otro' ? 'oro' : 'rojo')],
         ['t' => 'num', 'v' => $billetera ? 'Por tarifa' : money($s['precio_unitario'])],
         ['t' => 'estado', 'on' => (int) $s['estado'] === 1, 'v' => (int) $s['estado'] ? 'Activo' : 'Inactivo'],
         ['t' => 'acciones', 'a' => $acc],
@@ -167,7 +168,7 @@ if ($accion === 'datos') {
 }
 
 $filtros = array_filter($f, 'strlen');
-$resumen = Db::one("SELECT COUNT(*) total, SUM(estado=1) activos, SUM(tipo='Billetera') billetera, SUM(tipo='Papelería') papeleria FROM servicios");
+$resumen = Db::one("SELECT COUNT(*) total, SUM(estado=1) activos, SUM(tipo='Billetera') billetera, SUM(tipo='Papelería') papeleria, SUM(tipo='Otro') otro FROM servicios");
 view('parametrizacion/servicios_lista', [
     'tituloPagina' => 'Servicios', 'subtitulo' => 'Parametrización · Catálogo de servicios',
     'bloque' => $bloque, 'filtros' => $f, 'q' => $q, 'f' => $filtros + ($q !== '' ? ['q' => $q] : []), 'tipos' => $tipos,

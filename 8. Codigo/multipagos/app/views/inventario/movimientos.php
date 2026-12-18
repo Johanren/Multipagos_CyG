@@ -45,9 +45,10 @@
 </div>
 
 <section class="tarjeta tarjeta-tabla">
-  <?= Bloques::tabla($urlDatos, [
+  <?= Bloques::tabla($urlDatos, array_merge([
       ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha', 'o' => 'fecha'], ['etq' => 'Tipo', 'o' => 'tipo'], ['etq' => 'Producto', 'o' => 'producto'], ['etq' => 'Cant.', 'clase' => 'num', 'o' => 'cantidad'],
       ['etq' => 'Stock', 'clase' => 'num', 'o' => 'stock'], ['etq' => 'Valor', 'clase' => 'num', 'o' => 'valor'], ['etq' => 'Observación', 'o' => 'observacion'], ['etq' => 'Registró', 'o' => 'registro'],
-  ], $bloque, 'No hay movimientos en el período y filtros seleccionados.') ?>
+      ['etq' => 'Estado', 'o' => 'estado'],
+  ], $esAdmin ? [['etq' => 'Acciones', 'clase' => 'acciones-col']] : []), $bloque, 'No hay movimientos en el período y filtros seleccionados.') ?>
 </section>
-<p class="nota-pie"><?= icon('lock') ?>Historial inmutable: los movimientos confirmados no se modifican ni se eliminan; los errores se corrigen con un ajuste (RN-INV-05, RN-INV-06).</p>
+<p class="nota-pie"><?= icon('lock') ?>Los movimientos no se eliminan (RN-INV-05, RN-INV-06). Solo el rol Administrador puede corregir o anular un movimiento mal ingresado: el stock se ajusta y la acción queda en la bitácora. Los de venta se corrigen desde Venta de artículos.</p>

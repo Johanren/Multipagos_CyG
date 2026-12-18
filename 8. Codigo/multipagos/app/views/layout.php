@@ -12,6 +12,7 @@ $submenus = [
         ['parametrizacion/servicios', 'Servicios', 'wallet'],
         ['parametrizacion/categorias', 'Categorías', 'tag'],
         ['parametrizacion/productos', 'Productos', 'bag'],
+        ['parametrizacion/plataformas', 'Plataformas', 'grid'],
         ['parametrizacion/tipos', 'Tipos de transacción', 'sliders'],
         ['parametrizacion/conceptos', 'Conceptos de arqueo', 'cash'],
     ],

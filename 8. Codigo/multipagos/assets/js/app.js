@@ -299,8 +299,10 @@
     autoId++;
     var vacioTxt = sel.options.length && sel.options[0].value === '' ? sel.options[0].textContent : '';
     var opciones = Array.prototype.slice.call(sel.options).map(function (o) {
-      return { valor: o.value, texto: o.textContent.trim(), clave: normalizar(o.textContent) };
+      return { valor: o.value, texto: o.textContent.trim(), clave: normalizar(o.textContent), el: o };
     });
+    // Una opción deshabilitada (p. ej. un tipo que no es de la plataforma elegida) no se ofrece
+    var habilitada = function (o) { return !o.el.disabled; };
     var caja = document.createElement('div');
     caja.className = 'autocompletar';
     var entrada = document.createElement('input');
@@ -354,7 +356,7 @@
     };
     var pintarLista = function (filtro) {
       var n = normalizar(filtro || '');
-      visibles = opciones.filter(function (o) { return !n || o.valor === '' || o.clave.indexOf(n) !== -1; });
+      visibles = opciones.filter(function (o) { return habilitada(o) && (!n || o.valor === '' || o.clave.indexOf(n) !== -1); });
       while (lista.firstChild) { lista.removeChild(lista.firstChild); }
       visibles.forEach(function (o, i) {
         var li = document.createElement('li');
@@ -397,6 +399,8 @@
       });
     }
     if (vacioTxt && !entrada.value) { entrada.placeholder = vacioTxt + ' · escriba para buscar'; }
+    // Cuando otro control cambia el valor del select (o sus opciones), se refresca el texto
+    sel.addEventListener('autocompletar:refrescar', function () { entrada.value = textoActual(); caja.classList.toggle('con-valor', sel.value !== ''); });
 
     entrada.addEventListener('focus', function () { entrada.select(); pintarLista(''); });
     entrada.addEventListener('input', function () { pintarLista(entrada.value); });
@@ -414,7 +418,7 @@
     entrada.addEventListener('blur', function () {
       // Si lo escrito coincide exactamente con una opción, se elige; si no, vuelve al valor anterior.
       var n = normalizar(entrada.value.trim());
-      var exacta = opciones.filter(function (o) { return o.valor !== '' && o.clave === n; })[0];
+      var exacta = opciones.filter(function (o) { return o.valor !== '' && habilitada(o) && o.clave === n; })[0];
       if (exacta) { if (exacta.valor !== sel.value) { elegir(exacta); } else { cerrar(); } }
       else if (!n && vacioTxt) { if (sel.value !== '') { elegir(opciones[0]); } else { cerrar(); } }
       else { entrada.value = textoActual(); cerrar(); }
@@ -604,13 +608,33 @@
       if (selTipo) { selTipo.addEventListener('change', calc); }
     } else if (tipo === 'otro') {
       var radios = $$('input[name=servicio_id]', form);
+      var campoUnit = unit ? unit.closest('.campo') : null, etqUnit = $('[data-etq-unitario]', form);
+      var libre = false;
+      // Servicios de tipo «Otro» (data-libre): el valor unitario lo digita el usuario y es obligatorio;
+      // los de papelería usan el precio parametrizado (solo lectura). El total = cantidad × unitario.
+      var aplicarLibre = function (inicial) {
+        var r = radios.filter(function (x) { return x.checked; })[0];
+        var nuevo = !!(r && r.getAttribute('data-libre') === '1');
+        if (nuevo !== libre || inicial) {
+          libre = nuevo;
+          unit.readOnly = !libre;
+          if (libre) { unit.removeAttribute('tabindex'); } else { unit.setAttribute('tabindex', '-1'); }
+          if (campoUnit) { campoUnit.classList.toggle('campo-ro', !libre); campoUnit.classList.toggle('campo-calc', !libre); }
+          if (etqUnit) { etqUnit.textContent = libre ? 'Valor unitario *' : 'Valor unitario'; }
+        }
+        if (!inicial && r) {
+          unit.value = miles(parseInt(r.getAttribute('data-precio'), 10) || 0);
+        }
+      };
       calc = function () {
         var r = radios.filter(function (x) { return x.checked; })[0];
-        var u = r ? parseInt(r.getAttribute('data-precio'), 10) : 0;
-        unit.value = miles(u);
+        var u = !r ? 0 : (libre ? entero(unit) : parseInt(r.getAttribute('data-precio'), 10));
+        if (!libre) { unit.value = miles(u); }
         total.value = miles(u * entero(cant));
       };
-      radios.forEach(function (r) { r.addEventListener('change', calc); });
+      radios.forEach(function (r) { r.addEventListener('change', function () { aplicarLibre(false); calc(); }); });
+      unit.addEventListener('input', calc);
+      aplicarLibre(true);
     } else if (tipo === 'venta') {
       var val = $('[data-validacion-stock]', form);
       calc = function () {
@@ -805,6 +829,32 @@
           setTimeout(function () { b.lastChild.textContent = t; }, 1800);
         });
       });
+    });
+    // Plataforma → tipos de transacción: solo se ofrecen los tipos que contienen la palabra clave
+    // de la plataforma elegida (data-claves="PUNTORED, …"). El servidor valida igual.
+    $$('select[data-filtrar]', ctx).forEach(function (plat) {
+      if (!una(plat, 'Fil') || !plat.form) { return; }
+      var destino = plat.form.elements[plat.getAttribute('data-filtrar')];
+      if (!destino) { return; }
+      var aplicar = function () {
+        var op = plat.options[plat.selectedIndex];
+        var claves = (op && op.getAttribute('data-claves') || '').split(',').map(function (c) { return normalizar(c.trim()); }).filter(Boolean);
+        // Sin palabra clave (p. ej. «NO APLICA»): solo los tipos que no son de ninguna otra plataforma
+        var todas = (plat.getAttribute('data-todas-claves') || '').split(',').map(function (c) { return normalizar(c.trim()); }).filter(Boolean);
+        var tiene = function (o, lista) { return lista.some(function (c) { return normalizar(o.textContent).indexOf(c) !== -1; }); };
+        Array.prototype.forEach.call(destino.options, function (o) {
+          if (o.value === '' || !op || op.value === '') { o.disabled = false; return; }
+          o.disabled = claves.length > 0 ? !tiene(o, claves) : tiene(o, todas);
+        });
+        if (destino.selectedIndex >= 0 && destino.options[destino.selectedIndex].disabled) {
+          destino.value = '';
+          destino.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        destino.dispatchEvent(new Event('autocompletar:refrescar'));
+      };
+      plat.addEventListener('change', aplicar);
+      plat.form.addEventListener('reset', function () { setTimeout(aplicar, 0); });
+      aplicar();
     });
     $$('select[data-autocompletar]', ctx).forEach(function (sel) {
       if (una(sel, 'Aut')) { if (sel.hasAttribute('data-varios')) { autocompletarVarios(sel); } else { autocompletar(sel); } }

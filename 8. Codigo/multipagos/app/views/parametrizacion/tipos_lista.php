@@ -24,7 +24,7 @@ $tipos = $pag['filas'];
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
     <?= Exportar::boton() ?>
-    <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/tipos')) ?>">Limpiar</a><?php endif; ?>
+    <a class="btn btn-suave" href="<?= e(url('parametrizacion/tipos')) ?>" title="Quita los filtros y la búsqueda">Limpiar</a>
   </div>
 </form>
 

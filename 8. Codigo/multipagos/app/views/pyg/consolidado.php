@@ -12,6 +12,7 @@ foreach ($c['gastos'] as $g) {
   <label class="campo campo-ro"><span>Mes (texto)</span><input type="text" value="<?= e(ucfirst($c['nombreMes']) . ' de ' . $c['anio']) ?>" readonly tabindex="-1"></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Consultar</button>
+    <a class="btn btn-suave" href="<?= e(url('pyg/consolidado')) ?>" title="Quita los filtros y vuelve al mes en curso">Limpiar</a>
     <?php if ($puedeGastos): ?><a class="btn btn-primario" href="<?= e(url('pyg/gastos', ['mes' => $mesSel])) ?>"><?= icon('plus') ?>Registrar gastos</a><?php endif; ?>
     <a class="btn btn-exito-solido" href="<?= e(url('reportes/utilidad', ['rep' => 'utilidad_neta', 'anio' => $c['anio']])) ?>"><?= icon('chart') ?>Utilidad del año</a>
   </div>

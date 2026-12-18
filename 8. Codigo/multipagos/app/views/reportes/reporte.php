@@ -62,6 +62,7 @@ $sel = function ($nombre, $lista, $todos) use ($f) {
   <?php endif; ?>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Generar</button>
+    <a class="btn btn-suave" href="<?= e(url('reportes/' . $grupo, ['rep' => $id])) ?>" title="Quita los filtros y vuelve al período por defecto">Limpiar</a>
     <a class="btn btn-exito-solido" href="<?= e($enlace(['exportar' => 'xlsx'])) ?>" data-descarga><?= icon('copy') ?>Exportar a Excel</a>
   </div>
 </form>

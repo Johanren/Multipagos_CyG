@@ -15,6 +15,7 @@ return [
     'parametrizacion/productos'  => ['archivo' => 'parametrizacion/productos.php',  'modulo' => 'parametrizacion'],
     'parametrizacion/categorias' => ['archivo' => 'parametrizacion/categorias.php', 'modulo' => 'parametrizacion'],
     'parametrizacion/tipos'      => ['archivo' => 'parametrizacion/tipos.php',      'modulo' => 'parametrizacion'],
+    'parametrizacion/plataformas' => ['archivo' => 'parametrizacion/plataformas.php', 'modulo' => 'parametrizacion'],
     'parametrizacion/conceptos'  => ['archivo' => 'parametrizacion/conceptos_arqueo.php', 'modulo' => 'parametrizacion'],
 
     'servicios/transacciones'    => ['archivo' => 'servicios/transacciones.php',    'modulo' => 'servicios'],

@@ -8,9 +8,15 @@
  */
 $sufAj = date('His') . random_int(10, 99);
 /** Registra una transacción confirmando el posible duplicado (estas pruebas repiten valores exactos). */
-$transar = function ($tipo, $valor, array $extra = []) use ($admin, $enviar, $platId) {
-    return $enviar($admin, 'servicios/transacciones', ['tipo_id' => $tipo, 'plataforma_id' => $platId('Practi'), 'valor' => $valor,
-        'confirmar_duplicado' => '1'] + $extra);
+$transar = function ($tipo, $valor, array $extra = []) use ($admin, $enviar) {
+    // La plataforma que corresponde al tipo por su palabra clave (ciclos de pruebas 1 y 2 del Sprint 2)
+    $plats = Db::all('SELECT id, palabra_clave FROM plataformas WHERE estado = 1 ORDER BY orden');
+    $nombre = (string) Db::val('SELECT nombre FROM tipos_transaccion WHERE id = ?', [$tipo]);
+    $plat = '';
+    foreach ($plats as $p) {
+        if (Plataformas::coincide($nombre, $p['palabra_clave'], Plataformas::todasLasClaves($plats))) { $plat = (string) $p['id']; break; }
+    }
+    return $enviar($admin, 'servicios/transacciones', ['tipo_id' => $tipo, 'plataforma_id' => $plat, 'valor' => $valor, 'confirmar_duplicado' => '1'] + $extra);
 };
 
 Prueba::grupo('Ajustes 25/11 · Regla de cobro por tipo de transacción');

@@ -16,7 +16,7 @@
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
     <?= Exportar::boton() ?>
-    <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/productos')) ?>">Limpiar</a><?php endif; ?>
+    <a class="btn btn-suave" href="<?= e(url('parametrizacion/productos')) ?>" title="Quita los filtros y la búsqueda">Limpiar</a>
     <?php if ($puedeCrear): ?><a data-modal="Nuevo producto" class="btn btn-primario" href="<?= e(url('parametrizacion/productos', ['a' => 'nuevo'])) ?>"><?= icon('plus') ?>Nuevo producto</a><?php endif; ?>
   </div>
 </form>

@@ -3,6 +3,7 @@
   <div><span>Activos</span><strong><?= numero($resumen['activos']) ?></strong></div>
   <div><span>Billetera</span><strong class="t-azul"><?= numero($resumen['billetera']) ?></strong></div>
   <div><span>Papelería</span><strong class="t-rojo"><?= numero($resumen['papeleria']) ?></strong></div>
+  <div><span>Otro</span><strong><?= numero($resumen['otro']) ?></strong></div>
   <?php if ($puedeCrear): ?>
     <a data-modal="Nuevo servicio" class="btn btn-primario" href="<?= e(url('parametrizacion/servicios', ['a' => 'nuevo'])) ?>"><?= icon('plus') ?>Nuevo servicio</a>
   <?php endif; ?>
@@ -24,7 +25,7 @@
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
     <?= Exportar::boton() ?>
-    <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/servicios')) ?>">Limpiar</a><?php endif; ?>
+    <a class="btn btn-suave" href="<?= e(url('parametrizacion/servicios')) ?>" title="Quita los filtros y la búsqueda">Limpiar</a>
   </div>
 </form>
 

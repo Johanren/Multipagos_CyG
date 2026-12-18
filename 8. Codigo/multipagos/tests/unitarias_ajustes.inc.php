@@ -113,5 +113,61 @@ Prueba::caso('PU-AM-02', 'Restablecer conserva solo usuarios, cuentas de consola
     foreach (['usuarios', 'transacciones', 'conceptos_arqueo', 'bitacora'] as $x) {
         afirmar(in_array($x, $t, true), $x);
     }
-    igual(9, count(Ambientes::scripts()));
+    igual(11, count(Ambientes::scripts()));
+});
+
+// ---------------------------------------------------------------- ciclo de pruebas 1 del Sprint 2 (14/12/2026)
+Prueba::grupo('Ciclo de pruebas 1 del Sprint 2');
+Prueba::caso('PU-CP-01', 'La palabra clave de la plataforma filtra los tipos (sin mayúsculas ni tildes; vacía = todos)', function () {
+    afirmar(Plataformas::coincide('Deposito Nequi Puntored', 'PUNTORED'), 'Puntored');
+    afirmar(Plataformas::coincide('DEPÓSITO DE NEQUI EN PUNTORED', 'puntored'), 'mayúsculas y tildes');
+    afirmar(!Plataformas::coincide('Bancos Ptm', 'PUNTORED'), 'PTM no es de Puntored');
+    afirmar(Plataformas::coincide('Recargas Y Paquetes Moviired', 'MOVI, MOVIIRED'), 'varias palabras');
+    afirmar(Plataformas::coincide('Giro Venezuela', ''), 'sin palabra clave = todos');
+    igual('PUNTORED, MOVI', Plataformas::normalizarClaves(' puntored ,, Movi , PUNTORED '));
+});
+Prueba::caso('PU-CP-02', 'Transacciones y ventas solo se modifican desde la edición del Administrador (@mp_edicion)', function () {
+    $t = Db::one('SELECT id, valor_servicio FROM transacciones ORDER BY id DESC LIMIT 1');
+    if (!$t) { return; }
+    lanza(function () use ($t) { Db::exec('UPDATE transacciones SET valor_servicio = valor_servicio WHERE id = ?', [$t['id']]); });
+    Db::tx(function () use ($t) {
+        Db::conEdicion(function () use ($t) { Db::exec('UPDATE transacciones SET valor_servicio = ? WHERE id = ?', [$t['valor_servicio'], $t['id']]); });
+    });
+    lanza(function () use ($t) { Db::exec('UPDATE transacciones SET valor_servicio = valor_servicio WHERE id = ?', [$t['id']]); }, 'la edición se cierra al terminar');
+    lanza(function () { Db::exec('DELETE FROM transacciones ORDER BY id DESC LIMIT 1'); }, 'eliminar sigue prohibido');
+});
+Prueba::caso('PU-CP-03', 'Los resúmenes de transacciones y ventas cuadran con el detalle después de corregir', function () {
+    $x = Db::one('SELECT (SELECT COUNT(*) FROM transacciones WHERE estado = 1) a, (SELECT COALESCE(SUM(n), 0) FROM resumen_transacciones) b,
+        (SELECT COALESCE(SUM(valor_servicio), 0) FROM transacciones WHERE estado = 1) c, (SELECT COALESCE(SUM(valor_servicio), 0) FROM resumen_transacciones) d,
+        (SELECT COALESCE(SUM(cantidad), 0) FROM ventas WHERE estado = 1) e, (SELECT COALESCE(SUM(cantidad), 0) FROM resumen_ventas) f,
+        (SELECT COALESCE(SUM(valor_total), 0) FROM ventas WHERE estado = 1) g, (SELECT COALESCE(SUM(total), 0) FROM resumen_ventas) h');
+    igual((string) $x['a'], (string) $x['b']); igual((string) $x['c'], (string) $x['d']);
+    igual((string) $x['e'], (string) $x['f']); igual((string) $x['g'], (string) $x['h']);
+});
+
+// ---------------------------------------------------------------- ciclo de pruebas 2 del Sprint 2 (17/12/2026)
+Prueba::grupo('Ciclo de pruebas 2 del Sprint 2');
+Prueba::caso('PU-CP-04', 'Plataforma sin palabra clave («NO APLICA»): solo los tipos que no son de ninguna otra plataforma', function () {
+    $todas = 'PUNTORED, PRACTI, PTM, MOVI';
+    afirmar(Plataformas::coincide('Giro Venezuela', '', $todas), 'Giro Venezuela sí');
+    afirmar(Plataformas::coincide('Transacción familiar', '', $todas), 'Transacción familiar sí');
+    afirmar(!Plataformas::coincide('Deposito Nequi Puntored', '', $todas), 'un tipo de Puntored no');
+    afirmar(!Plataformas::coincide('Recargas Y Paquetes Moviired', '', $todas), 'un tipo de Movii no');
+    afirmar(Plataformas::coincide('Bancos Ptm', 'PTM', $todas), 'con palabra clave sigue igual');
+});
+Prueba::caso('PU-CP-05', 'Las operaciones tienen estado (vigente/anulado) y los resúmenes solo cuentan las vigentes', function () {
+    foreach (['transacciones', 'ventas_servicios', 'ventas', 'movimientos'] as $t) {
+        igual('1', (string) Db::val("SELECT COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = 'estado'",
+            [Ambientes::prefijo() . $t]), $t);
+    }
+    $t = Db::one('SELECT * FROM transacciones WHERE estado = 1 ORDER BY id DESC LIMIT 1');
+    if (!$t) { return; }
+    $n = function () use ($t) { return (int) Db::val('SELECT n FROM resumen_transacciones WHERE fecha = ? AND tipo_id = ? AND plataforma_id = ?', [$t['fecha'], $t['tipo_id'], $t['plataforma_id']]); };
+    $antes = $n();
+    Db::tx(function () use ($t) { Db::conEdicion(function () use ($t) { Db::exec('UPDATE transacciones SET estado = 0 WHERE id = ?', [$t['id']]); }); });
+    igual($antes - 1, $n(), 'anulada resta');
+    Db::tx(function () use ($t) { Db::conEdicion(function () use ($t) { Db::exec('UPDATE transacciones SET estado = 1 WHERE id = ?', [$t['id']]); }); });
+    igual($antes, $n(), 'habilitada suma de nuevo');
+    lanza(function () { Db::exec('UPDATE movimientos SET estado = estado ORDER BY id DESC LIMIT 1'); }, 'movimientos protegidos');
+    lanza(function () { Db::exec('UPDATE ventas_servicios SET estado = estado ORDER BY id DESC LIMIT 1'); }, 'otros servicios protegidos');
 });

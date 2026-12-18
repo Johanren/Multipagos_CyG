@@ -23,7 +23,7 @@
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
     <?= Exportar::boton() ?>
-    <a class="btn btn-suave" href="<?= e(url('seguridad/bitacora')) ?>">Últimos 7 días</a>
+    <a class="btn btn-suave" href="<?= e(url('seguridad/bitacora')) ?>" title="Quita los filtros y vuelve a los últimos 7 días">Limpiar</a>
   </div>
 </form>
 

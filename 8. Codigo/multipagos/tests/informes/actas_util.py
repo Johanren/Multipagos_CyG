@@ -17,7 +17,7 @@ import generar_formatos_v2 as F
 from docx_util import reemplazar_parrafo
 
 RAIZ = r'C:\xampp\htdocs\harol_soft'
-PLANTILLA = os.path.join(RAIZ, '10. Actas', 'Acta_Aprobacion_Documento_Funcional_Multipagos_CyG_20112026.docx')
+PLANTILLA = os.path.join(RAIZ, '10. Actas', 'Acta_002_Aprobacion_Documento_Funcional_Multipagos_CyG_20112026.docx')
 # Firma de El Contratista (no se versiona)
 FIRMA = os.path.join(AQUI, 'firma_contratista.png')
 

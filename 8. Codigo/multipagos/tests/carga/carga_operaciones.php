@@ -40,7 +40,8 @@ for ($i = 1; $i <= 3; $i++) {
 }
 $servicio = (int) Db::val("SELECT id FROM servicios WHERE tipo = 'Papelería' AND estado = 1 AND precio_unitario > 0 ORDER BY id LIMIT 1");
 $tipos = array_column(Db::all("SELECT id FROM tipos_transaccion WHERE estado = 1 AND regla <> 'manual'"), 'id');
-$plats = array_column(Db::all('SELECT id FROM plataformas'), 'id');
+// Plataformas sin palabra clave: admiten cualquier tipo (las demás solo los tipos con su palabra)
+$plats = array_column(Db::all("SELECT id FROM plataformas WHERE estado = 1 AND palabra_clave = ''"), 'id');
 $antes = Db::one('SELECT (SELECT COUNT(*) FROM transacciones) t, (SELECT COUNT(*) FROM ventas_servicios) o, (SELECT COUNT(*) FROM ventas) v');
 
 // Sesiones: cajeros y administradores

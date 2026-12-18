@@ -13,7 +13,7 @@
     </select></label>
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('search') ?>Buscar</button>
-    <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('seguridad/usuarios')) ?>">Limpiar</a><?php endif; ?>
+    <a class="btn btn-suave" href="<?= e(url('seguridad/usuarios')) ?>" title="Quita los filtros y la búsqueda">Limpiar</a>
     <?php if ($puedeCrear): ?><a data-modal="Nuevo usuario" class="btn btn-primario" href="<?= e(url('seguridad/usuarios', ['a' => 'nuevo'])) ?>"><?= icon('plus') ?>Nuevo usuario</a><?php endif; ?>
   </div>
 </form>

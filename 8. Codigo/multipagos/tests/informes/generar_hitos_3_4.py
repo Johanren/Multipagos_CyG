@@ -27,7 +27,7 @@ import generar_formatos_v2 as F
 from docx_util import reemplazar_parrafo
 
 RAIZ = r'C:\xampp\htdocs\harol_soft'
-PLANTILLA = os.path.join(RAIZ, '10. Actas', 'Acta_Aprobacion_Documento_Funcional_Multipagos_CyG_20112026.docx')
+PLANTILLA = os.path.join(RAIZ, '10. Actas', 'Acta_002_Aprobacion_Documento_Funcional_Multipagos_CyG_20112026.docx')
 CARPETA = os.path.join(RAIZ, '13. Diseño técnico')
 DOC = os.path.join(CARPETA, 'Documento_Tecnico_Hitos_3_y_4_Multipagos_CyG.docx')
 ER = os.path.join(CARPETA, 'Modelo_ER_Multipagos_CyG.png')

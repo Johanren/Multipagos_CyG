@@ -98,6 +98,21 @@ class Db
         }
     }
 
+    /**
+     * Ejecuta $fn con la edición de transacciones y ventas habilitada (solo la opción de edición
+     * del Administrador la usa). Los triggers de la base rechazan cualquier UPDATE fuera de aquí.
+     */
+    public static function conEdicion(callable $fn)
+    {
+        $pdo = self::pdo();
+        $pdo->exec('SET @mp_edicion = 1');
+        try {
+            return $fn();
+        } finally {
+            $pdo->exec('SET @mp_edicion = NULL');
+        }
+    }
+
     /** Escapa comodines para usar en LIKE. */
     public static function like($texto)
     {

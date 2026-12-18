@@ -39,6 +39,6 @@ view('reportes/reporte', [
     'generado' => $generado, 'filtrosTxt' => Reportes::describirFiltros($f),
     'tipos' => Db::all('SELECT id, nombre FROM tipos_transaccion ORDER BY orden, nombre'),
     'plataformas' => Db::all('SELECT id, nombre FROM plataformas ORDER BY orden'),
-    'servicios' => Db::all("SELECT id, nombre FROM servicios WHERE tipo = 'Papelería' ORDER BY nombre"),
+    'servicios' => Db::all("SELECT id, nombre FROM servicios WHERE tipo IN ('Papelería', 'Otro') ORDER BY nombre"),
     'categorias' => Db::all('SELECT id, nombre FROM categorias ORDER BY nombre'),
 ]);

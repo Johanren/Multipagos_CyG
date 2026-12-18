@@ -410,6 +410,8 @@ a.kpi:hover { transform: translateY(-1px); box-shadow: var(--sombra); }
 .opcion-tipo b, .opcion-rol b { font-size: 14px; }
 .opcion-tipo small, .opcion-rol small { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.35; }
 .opcion-azul { --c: var(--azul); --s: var(--azul-suave); } .opcion-rojo { --c: var(--rojo); --s: var(--rojo-suave); }
+.opcion-oro { --c: var(--oro-osc); --s: var(--oro-suave); }
+.opciones-tipo.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .opcion-rol { --c: var(--oro-osc); --s: var(--oro-suave); }
 .opcion-tipo input:checked + span, .opcion-rol input:checked + span { border-color: var(--c); background: var(--s); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
 .opcion-tipo input:focus-visible + span, .opcion-rol input:focus-visible + span { outline: 3px solid rgba(29,67,180,.45); }
@@ -662,7 +664,7 @@ body.simple { background: var(--papel); }
   .kpi strong { white-space: nowrap; overflow-wrap: normal; letter-spacing: -.02em; }
   .kpi::after, .kpi-ico { display: none; }
   .kpi strong { font-size: clamp(16px, 4.8vw, 24px); }
-  .accesos, .fila-2, .opciones-tipo, .datos, .roles-tarjetas { grid-template-columns: 1fr; }
+  .accesos, .fila-2, .opciones-tipo, .opciones-tipo.tres, .datos, .roles-tarjetas { grid-template-columns: 1fr; }
   .barras li { grid-template-columns: 1fr 96px; }
   .barras-pista { grid-column: 1 / -1; grid-row: 2; }
   .bienvenida { flex-direction: column; align-items: flex-start; padding: 20px; }
@@ -842,13 +844,16 @@ form.enviando { opacity: .7; }
 .tarifa .tabla-tarifa th { background: none; border-bottom: 1px solid var(--linea); padding: 6px 8px; }
 
 /* otros servicios */
-.opciones-servicio { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.opciones-servicio { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
 .opcion-servicio { position: relative; cursor: pointer; }
 .opcion-servicio input { position: absolute; opacity: 0; }
 .opcion-servicio > span { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; padding: 10px 12px;
   border: 1.5px solid var(--linea-2); border-radius: 12px; background: #fff; transition: .15s; height: 100%; }
 .opcion-servicio .ico { grid-row: span 2; color: var(--azul); }
-.opcion-servicio b { font-size: 13.5px; }
+.opcion-servicio b { font-size: 13px; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+/* Nombres largos (p. ej. «CONSULTORÍA EN IMPLEMENTACIÓN DE SOFTWARE»): las tarjetas crecen parejas sin desbordarse */
+.opcion-servicio { display: flex; }
+.opcion-servicio > span { flex: 1; min-width: 0; height: 100%; }
 .opcion-servicio small { color: var(--muted); font-weight: 700; font-size: 12px; }
 .opcion-servicio input:checked + span { border-color: var(--azul); background: var(--azul-suave); box-shadow: 0 0 0 3px rgba(29,67,180,.15); }
 .opcion-servicio input:focus-visible + span { outline: 3px solid rgba(29,67,180,.45); }

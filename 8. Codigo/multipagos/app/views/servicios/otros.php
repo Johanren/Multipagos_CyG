@@ -19,12 +19,12 @@ foreach ($servicios as $s) {
       <div class="opciones-servicio">
         <?php foreach ($servicios as $s): ?>
           <label class="opcion-servicio">
-            <input type="radio" name="servicio_id" value="<?= (int) $s['id'] ?>" data-precio="<?= (int) $s['precio_unitario'] ?>"
+            <input type="radio" name="servicio_id" value="<?= (int) $s['id'] ?>" data-precio="<?= (int) $s['precio_unitario'] ?>"<?= $s['tipo'] === 'Otro' ? ' data-libre="1"' : '' ?>
                    data-resumen-radio="Servicio" data-nombre="<?= e($s['nombre']) ?>"<?= $sel && (int) $sel['id'] === (int) $s['id'] ? ' checked' : '' ?>>
-            <span><?= icon($s['nombre'] === 'Escáner' ? 'copy' : 'printer') ?><b><?= e($s['nombre']) ?></b><small><?= money($s['precio_unitario']) ?> c/u</small></span>
+            <span><?= icon($s['tipo'] === 'Otro' ? 'grid' : ($s['nombre'] === 'Escáner' ? 'copy' : 'printer')) ?><b><?= e($s['nombre']) ?></b><small><?= $s['tipo'] === 'Otro' ? 'Valor a digitar' : money($s['precio_unitario']) . ' c/u' ?></small></span>
           </label>
         <?php endforeach; ?>
-        <?php if (!$servicios): ?><p class="suave">No hay servicios de papelería activos. El administrador los crea en Parametrización › Servicios.</p><?php endif; ?>
+        <?php if (!$servicios): ?><p class="suave">No hay servicios de papelería ni de tipo «Otro» activos. El administrador los crea en Parametrización › Servicios.</p><?php endif; ?>
       </div>
       <?= err_msg($errores, 'servicio_id') ?>
     </div>
@@ -33,8 +33,10 @@ foreach ($servicios as $s) {
       <label class="campo<?= err_clase($errores, 'cantidad') ?>"><span>Cantidad *</span>
         <input type="text" name="cantidad" value="<?= e($form['cantidad']) ?>" inputmode="numeric" maxlength="4" required data-entero data-cantidad data-resumen="Cantidad">
         <?= err_msg($errores, 'cantidad') ?></label>
-      <label class="campo campo-ro campo-calc"><span>Valor unitario</span>
-        <span class="con-prefijo"><b>$</b><input type="text" value="<?= $sel ? e(numero($sel['precio_unitario'])) : '0' ?>" readonly tabindex="-1" data-unitario></span></label>
+      <label class="campo campo-ro campo-calc<?= err_clase($errores, 'valor_unitario') ?>"><span data-etq-unitario>Valor unitario</span>
+        <span class="con-prefijo"><b>$</b><input type="text" name="valor_unitario" value="<?= e(ctype_digit((string) $form['valor_unitario']) ? numero($form['valor_unitario']) : $form['valor_unitario']) ?>"
+          inputmode="numeric" maxlength="13" readonly tabindex="-1" data-unitario data-dinero data-resumen="Valor unitario"></span>
+        <?= err_msg($errores, 'valor_unitario') ?></label>
       <label class="campo campo-ro campo-calc"><span>Valor total</span>
         <span class="con-prefijo"><b>$</b><input type="text" value="0" readonly tabindex="-1" data-total data-resumen="Total"></span></label>
     </div>
@@ -65,7 +67,7 @@ foreach ($servicios as $s) {
       <?php endforeach; ?>
       <?php if (!$porServicio): ?><tr><td class="suave">Sin registros hoy.</td></tr><?php endif; ?>
     </table>
-    <p class="suave">El valor unitario viene de la parametrización de servicios y no se edita aquí.</p>
+    <p class="suave">Papelería: el valor unitario viene de la parametrización. Servicios de tipo «Otro»: el valor unitario se digita en cada registro.</p>
   </aside>
 </div>
 

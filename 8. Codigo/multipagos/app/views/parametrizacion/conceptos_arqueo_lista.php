@@ -25,7 +25,7 @@ $conFijo = !$f && (int) $pag['pagina'] === 1;
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
     <?= Exportar::boton() ?>
-    <?php if ($f): ?><a class="btn btn-suave" href="<?= e(url('parametrizacion/conceptos')) ?>">Limpiar</a><?php endif; ?>
+    <a class="btn btn-suave" href="<?= e(url('parametrizacion/conceptos')) ?>" title="Quita los filtros y la búsqueda">Limpiar</a>
   </div>
 </form>
 

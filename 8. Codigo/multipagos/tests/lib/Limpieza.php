@@ -27,7 +27,7 @@ function retirar_operaciones_de($whereUsuarios, array $params = [], $revertirSto
     try {
         // Antes de borrar movimientos, se revierte su efecto en el stock de los productos que se conservan
         if ($revertirStock) Db::exec("UPDATE productos p JOIN (SELECT producto_id, SUM(sentido * cantidad) neto FROM movimientos
-            WHERE usuario_id IN ($lista) GROUP BY producto_id) m ON m.producto_id = p.id SET p.stock_actual = GREATEST(0, p.stock_actual - m.neto)");
+            WHERE usuario_id IN ($lista) AND estado = 1 GROUP BY producto_id) m ON m.producto_id = p.id SET p.stock_actual = GREATEST(0, p.stock_actual - m.neto)");
         $r['movimientos'] = borrar_por_lotes("DELETE FROM movimientos WHERE usuario_id IN ($lista)");
         $r['ventas'] = borrar_por_lotes("DELETE FROM ventas WHERE usuario_id IN ($lista)");
         $r['transacciones'] = borrar_por_lotes("DELETE FROM transacciones WHERE usuario_id IN ($lista)");
@@ -55,7 +55,8 @@ function borrar_por_lotes($sql)
 function restaurar_triggers_sprint2()
 {
     require_once APP_ROOT . '/app/lib/sql.php';
-    foreach (['03_esquema_sprint2.sql', '06_esquema_sprint3.sql'] as $archivo) {
+    // El script 10 vuelve a dejar la edición controlada del Administrador (transacciones y ventas)
+    foreach (['03_esquema_sprint2.sql', '06_esquema_sprint3.sql', '10_ajustes_ciclo1_sprint2.sql', '11_ajustes_ciclo2_sprint2.sql'] as $archivo) {
         $sql = str_replace('USE multipagos_cyg;', '', file_get_contents(config('sql_dir') . DIRECTORY_SEPARATOR . $archivo));
         foreach (dividir_sql($sql) as $s) {
             Db::pdo()->exec(Ambientes::sql($s));

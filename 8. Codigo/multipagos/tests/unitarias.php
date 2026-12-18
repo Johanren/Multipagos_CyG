@@ -420,8 +420,10 @@ Prueba::caso('PU-PA-05', 'Códigos y nombres únicos en base de datos', function
     $ex = lanza(function () { Db::exec("INSERT INTO servicios (nombre, tipo) VALUES ('Nequi', 'Billetera')"); });
     contiene('Duplicate', $ex->getMessage());
 });
-Prueba::caso('PU-PA-06', 'El tipo de servicio solo admite Billetera o Papelería (modo estricto)', function () {
-    lanza(function () { Db::exec("INSERT INTO servicios (nombre, tipo) VALUES ('X1', 'Otro')"); });
+Prueba::caso('PU-PA-06', 'El tipo de servicio solo admite Billetera, Papelería u Otro (modo estricto)', function () {
+    lanza(function () { Db::exec("INSERT INTO servicios (nombre, tipo) VALUES ('X1', 'Ninguno')"); });
+    contiene("'Otro'", (string) Db::val("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = 'tipo'",
+        [Ambientes::prefijo() . 'servicios']));
 });
 Prueba::caso('PU-PA-07', 'Valores monetarios negativos son rechazados por la base de datos', function () {
     lanza(function () { Db::exec("UPDATE productos SET precio = -1 WHERE id = 1"); });

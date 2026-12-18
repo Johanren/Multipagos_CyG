@@ -43,7 +43,8 @@ Prueba::grupo('Sprint 2 · Transacciones financieras (RF-SER-TRA / RN-SER)');
 Prueba::caso('PI-TR-01', 'CA-04 a 07 y CA-17: el servidor calcula $1.000 / $1.500 / $2.000 / $3.000 / $0', function () use ($admin, $enviar, $tipoId, $platId, $ultimaTra, $base) {
     $casos = [[10000, 1000], [400000, 1500], [600000, 2000], [800000, 3000], [5000, 0], [1000000, 3000]];
     // Solo tipos activos que cobran por la tabla de rangos (recargas, apuestas, giros y SOAT tienen regla propia)
-    $tipos = array_column(Db::all("SELECT id FROM tipos_transaccion WHERE estado = 1 AND regla = 'rangos'"), 'id');
+    // ...y de la plataforma Puntored (palabra clave PUNTORED, ciclo de pruebas 1 del Sprint 2)
+    $tipos = array_column(Db::all("SELECT id FROM tipos_transaccion WHERE estado = 1 AND regla = 'rangos' AND nombre LIKE '%Puntored%'"), 'id');
     foreach ($casos as $c) {
         // Valor y tipo al azar dentro del mismo rango: así una corrida repetida no choca con la regla de duplicados
         $valor = $c[0] === 1000000 ? 1000000 : $c[0] + random_int(0, 999);
@@ -74,7 +75,7 @@ Prueba::caso('PI-TR-04', 'Validaciones: tipo y plataforma obligatorios; texto, n
     contiene('Seleccione el tipo de transacción', $admin->cuerpo);
     contiene('Seleccione la plataforma', $admin->cuerpo);
     foreach (['abc', '-5000', '10.000,50', '0'] as $v) {
-        $enviar($admin, 'servicios/transacciones', ['tipo_id' => $tipoId('Otros'), 'plataforma_id' => $platId('Movii'), 'valor' => $v]);
+        $enviar($admin, 'servicios/transacciones', ['tipo_id' => $tipoId('Otros'), 'plataforma_id' => $platId('Tu dinero'), 'valor' => $v]);
         afirmar(strpos($admin->cuerpo, 'Ingrese el valor') !== false, 'valor «' . $v . '» no fue rechazado');
     }
     $enviar($admin, 'servicios/transacciones', ['tipo_id' => '99999', 'plataforma_id' => '99', 'valor' => '50000']);

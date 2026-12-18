@@ -34,11 +34,11 @@ $actividad = $verBitacora
 $hoy = Operacion::hoy();
 $dia = ['servicios' => null, 'otros' => null, 'ventas' => null];
 if (Acl::puede('servicios', 'ver')) {
-    $dia['servicios'] = Db::one('SELECT COUNT(*) n, COALESCE(SUM(valor_servicio), 0) total, COALESCE(SUM(valor_transaccion), 0) transado FROM transacciones WHERE fecha = ?', [$hoy]);
-    $dia['otros'] = Db::one('SELECT COUNT(*) n, COALESCE(SUM(valor_total), 0) total FROM ventas_servicios WHERE fecha = ?', [$hoy]);
+    $dia['servicios'] = Db::one('SELECT COUNT(*) n, COALESCE(SUM(valor_servicio), 0) total, COALESCE(SUM(valor_transaccion), 0) transado FROM transacciones WHERE fecha = ? AND estado = 1', [$hoy]);
+    $dia['otros'] = Db::one('SELECT COUNT(*) n, COALESCE(SUM(valor_total), 0) total FROM ventas_servicios WHERE fecha = ? AND estado = 1', [$hoy]);
 }
 if (Acl::puede('productos', 'ver')) {
-    $dia['ventas'] = Db::one('SELECT COUNT(*) n, COALESCE(SUM(cantidad), 0) unidades, COALESCE(SUM(valor_total), 0) total FROM ventas WHERE fecha = ?', [$hoy]);
+    $dia['ventas'] = Db::one('SELECT COUNT(*) n, COALESCE(SUM(cantidad), 0) unidades, COALESCE(SUM(valor_total), 0) total FROM ventas WHERE fecha = ? AND estado = 1', [$hoy]);
 }
 // Accesos rápidos: la operación diaria primero, en el mismo orden de las tarjetas
 $accesos = [];

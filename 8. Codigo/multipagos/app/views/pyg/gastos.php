@@ -10,6 +10,7 @@ $total = array_sum(array_column($activos, 'valor'));
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Ver mes</button>
     <?= Exportar::boton() ?>
+    <a class="btn btn-suave" href="<?= e(url('pyg/gastos')) ?>" title="Quita los filtros y vuelve al mes en curso">Limpiar</a>
     <a class="btn btn-suave" href="<?= e(url('pyg/consolidado', ['mes' => $mesSel])) ?>"><?= icon('scale') ?>Consolidado del mes</a>
   </div>
 </form>

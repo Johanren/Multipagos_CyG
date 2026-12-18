@@ -12,7 +12,7 @@
   <div class="filtros-btn">
     <button class="btn btn-tinta" type="submit"><?= icon('filter') ?>Filtrar</button>
     <?= Exportar::boton() ?>
-    <a class="btn btn-suave" href="<?= e(url('servicios/transacciones', ['a' => 'historial'])) ?>">Mes en curso</a>
+    <a class="btn btn-suave" href="<?= e(url('servicios/transacciones', ['a' => 'historial'])) ?>" title="Quita los filtros y vuelve al mes en curso">Limpiar</a>
     <a class="btn btn-primario" href="<?= e(url('servicios/transacciones')) ?>"><?= icon('plus') ?>Registrar</a>
   </div>
 </form>
@@ -24,9 +24,10 @@
 </div>
 
 <section class="tarjeta tarjeta-tabla">
-  <?= Bloques::tabla($urlDatos, [
+  <?= Bloques::tabla($urlDatos, array_merge([
       ['etq' => 'N.º', 'o' => 'numero'], ['etq' => 'Fecha y hora', 'o' => 'fecha'], ['etq' => 'Tipo', 'o' => 'tipo'], ['etq' => 'Plataforma', 'o' => 'plataforma'],
       ['etq' => 'Valor', 'clase' => 'num', 'o' => 'valor'], ['etq' => 'Servicio', 'clase' => 'num', 'o' => 'servicio'], ['etq' => 'Registró', 'o' => 'registro'],
-  ], $bloque, 'No hay transacciones en el período y filtros seleccionados.') ?>
+      ['etq' => 'Estado', 'o' => 'estado'],
+  ], $esAdmin ? [['etq' => 'Acciones', 'clase' => 'acciones-col']] : []), $bloque, 'No hay transacciones en el período y filtros seleccionados.') ?>
 </section>
-<p class="nota-pie"><?= icon('lock') ?>Las transacciones confirmadas no se modifican ni se eliminan: quedan para auditoría y reportes (RN-GEN-02).</p>
+<p class="nota-pie"><?= icon('lock') ?>Las transacciones no se eliminan. Solo el rol Administrador puede corregirlas o anularlas; una transacción anulada no suma en los totales y la acción queda en la bitácora con su motivo.</p>

@@ -32,12 +32,12 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
 
     <div class="campo<?= err_clase($errores, 'tipo') ?>">
       <span>Tipo *</span>
-      <div class="opciones-tipo">
+      <div class="opciones-tipo<?= count($tipos) > 2 ? ' tres' : '' ?>">
         <?php foreach ($tipos as $t): ?>
-          <label class="opcion-tipo opcion-<?= $t === 'Billetera' ? 'azul' : 'rojo' ?>">
+          <label class="opcion-tipo opcion-<?= $t === 'Billetera' ? 'azul' : ($t === 'Otro' ? 'oro' : 'rojo') ?>">
             <input type="radio" name="tipo" value="<?= e($t) ?>"<?= $form['tipo'] === $t ? ' checked' : '' ?> data-tipo-servicio>
-            <span><?= icon($t === 'Billetera' ? 'wallet' : 'printer') ?><b><?= e($t) ?></b>
-              <small><?= $t === 'Billetera' ? 'Nequi, Daviplata, bancos, recargas… su valor se calcula por tarifa' : 'Fotocopias, impresiones y escáner con precio fijo' ?></small></span>
+            <span><?= icon($t === 'Billetera' ? 'wallet' : ($t === 'Otro' ? 'grid' : 'printer')) ?><b><?= e($t) ?></b>
+              <small><?= $t === 'Billetera' ? 'Nequi, Daviplata, bancos, recargas… su valor se calcula por tarifa' : ($t === 'Otro' ? 'Un servicio diferente de billetera o papelería, con precio fijo' : 'Fotocopias, impresiones y escáner con precio fijo') ?></small></span>
           </label>
         <?php endforeach; ?>
       </div>
@@ -75,7 +75,7 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
       <tr><td>$600.000 – $799.999</td><td class="num">$2.000</td></tr>
       <tr><td>$800.000 – $1.000.000</td><td class="num">$3.000</td></tr>
     </table>
-    <p>Los de <b class="t-rojo">Papelería</b> usan el precio unitario definido aquí en cada venta.</p>
+    <p>Los de <b class="t-rojo">Papelería</b> y los de tipo <b>Otro</b> usan el precio unitario definido aquí en cada venta (Servicios › Otros servicios).</p>
     <p class="suave">El código se asigna automáticamente y no se puede modificar.</p>
   </aside>
   <?php endif; ?>

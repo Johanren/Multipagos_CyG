@@ -26,7 +26,7 @@ class Operacion
         if (!isset(self::$tablas[$tabla])) {
             throw new InvalidArgumentException('Tabla no controlada: ' . $tabla);
         }
-        $where = ['usuario_id = ?', 'creado_en >= ?'];
+        $where = ['usuario_id = ?', 'creado_en >= ?', 'estado = 1'];   // un registro anulado no cuenta como duplicado
         $params = [(int) $usuarioId, date('Y-m-d H:i:s', time() - self::VENTANA_DUPLICADO)];
         foreach (self::$tablas[$tabla] as $campo) {
             $where[] = $campo . ' = ?';

@@ -13,9 +13,9 @@ $servTxt = ctype_digit((string) $form['valor_servicio']) ? numero($form['valor_s
       <label class="campo campo-ro"><span>Fecha y hora (automática)</span>
         <input type="text" value="<?= e(date('d/m/Y H:i:s')) ?>" readonly tabindex="-1" data-ahora></label>
       <label class="campo<?= err_clase($errores, 'plataforma_id') ?>"><span>Plataforma *</span>
-        <select name="plataforma_id" required data-resumen="Plataforma">
+        <select name="plataforma_id" required data-resumen="Plataforma" data-autocompletar="Escriba para buscar la plataforma…" data-filtrar="tipo_id" data-todas-claves="<?= e(Plataformas::todasLasClaves($plataformas)) ?>">
           <option value="">Seleccione…</option>
-          <?php foreach ($plataformas as $p): ?><option value="<?= (int) $p['id'] ?>"<?= (string) $form['plataforma_id'] === (string) $p['id'] ? ' selected' : '' ?>><?= e($p['nombre']) ?></option><?php endforeach; ?>
+          <?php foreach ($plataformas as $p): ?><option value="<?= (int) $p['id'] ?>" data-claves="<?= e($p['palabra_clave']) ?>"<?= (string) $form['plataforma_id'] === (string) $p['id'] ? ' selected' : '' ?>><?= e($p['nombre']) ?></option><?php endforeach; ?>
         </select><?= err_msg($errores, 'plataforma_id') ?></label>
     </div>
 

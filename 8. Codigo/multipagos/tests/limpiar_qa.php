@@ -3,7 +3,7 @@
  * Retira los registros que dejan las pruebas automáticas en DEV/UAT:
  * operaciones de las cuentas qa_* (ventas, transacciones, otros servicios,
  * movimientos), los productos de la categoría «Pruebas QA» (QAP) y los
- * servicios «Copia QA …». Restaura los triggers de inmutabilidad al terminar.
+ * servicios «Copia QA …», «QA Libre …» y «QA Otro …». Restaura los triggers de inmutabilidad al terminar.
  *
  *   php tests/limpiar_qa.php
  */
@@ -29,7 +29,7 @@ if ($cat) {
         echo "Aviso: $ajenos movimientos de otros usuarios usan productos QAP; se dejan los productos.\n";
     }
 }
-$serv = Db::exec("DELETE s FROM servicios s LEFT JOIN ventas_servicios v ON v.servicio_id = s.id WHERE v.id IS NULL AND s.nombre LIKE 'Copia QA %'");
+$serv = Db::exec("DELETE s FROM servicios s LEFT JOIN ventas_servicios v ON v.servicio_id = s.id WHERE v.id IS NULL AND (s.nombre LIKE 'Copia QA %' OR s.nombre LIKE 'QA Libre %' OR s.nombre LIKE 'QA Otro %' OR s.nombre LIKE 'QA CONSULTOR%')");
 printf("Pruebas QA retiradas → transacciones: %d · otros servicios: %d · ventas: %d · movimientos: %d · arqueos: %d · gastos: %d · productos QAP: %d · servicios QA: %d\n",
     $r["transacciones"], $r["ventas_servicios"], $r["ventas"], $r["movimientos"], $r["arqueos"], $r["gastos"], $prod, $serv);
 echo "Protección de registros (triggers): activa\n";
