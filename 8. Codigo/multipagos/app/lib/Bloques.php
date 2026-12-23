@@ -83,7 +83,8 @@ class Bloques
             . '" data-pref="' . e(pref_pag_cookie()) . '" data-pref-ruta="' . e(get('r')) . '" data-pref-camino="' . e(pref_pag_ruta_cookie())
             . '" data-vacio="' . e($vacio) . '">'
             . '<script type="application/json" data-bloque-inicial>' . $json . '</script>'
-            . '<template data-iconos><span data-i="eye">' . icon('eye') . '</span><span data-i="edit">' . icon('edit') . '</span></template>'
+            . '<template data-iconos><span data-i="eye">' . icon('eye') . '</span><span data-i="edit">' . icon('edit') . '</span>'
+            . '<span data-i="ban">' . icon('ban') . '</span><span data-i="refresh">' . icon('refresh') . '</span></template>'
             . '<div class="tabla-scroll"><table class="tabla"><thead><tr>' . $th . '</tr></thead>'
             . '<tbody data-bloques-cuerpo><tr><td colspan="' . count($columnas) . '" class="vacio">Cargando…</td></tr></tbody></table></div>'
             . '<nav class="paginador" aria-label="Paginación"><span class="pag-izq">' . selector_por_pagina($opciones, $por, 'data-bloques-por')

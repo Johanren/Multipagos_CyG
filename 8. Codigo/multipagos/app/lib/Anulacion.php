@@ -44,7 +44,7 @@ class Anulacion
     /** Acción para la columna Acciones de un historial (abre la ventana del motivo). */
     public static function accion($ruta, $id, $estado, $nombre)
     {
-        return ['u' => url($ruta, ['a' => 'estado', 'id' => $id]), 'i' => 'power',
+        return ['u' => url($ruta, ['a' => 'estado', 'id' => $id]), 'i' => (int) $estado === 1 ? 'ban' : 'refresh',
             'l' => (int) $estado === 1 ? 'Anular' : 'Habilitar', 'm' => ((int) $estado === 1 ? 'Anular ' : 'Habilitar ') . $nombre];
     }
 }

@@ -50,7 +50,7 @@
         <span>Contraseña</span>
         <span class="con-boton">
           <input type="password" name="clave" maxlength="128" autocomplete="current-password" required data-clave>
-          <button type="button" class="ver-clave" data-ver-clave aria-label="Mostrar contraseña"><?= icon('eye') ?></button>
+          <button type="button" class="ver-clave" data-ver-clave aria-label="Mostrar contraseña" title="Mostrar contraseña"><?= icon('eye') ?></button>
         </span>
       </label>
       <button class="btn btn-primario btn-bloque" type="submit"><?= icon('lock') ?>Ingresar</button>

@@ -37,7 +37,7 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
           <label class="opcion-tipo opcion-<?= $t === 'Billetera' ? 'azul' : ($t === 'Otro' ? 'oro' : 'rojo') ?>">
             <input type="radio" name="tipo" value="<?= e($t) ?>"<?= $form['tipo'] === $t ? ' checked' : '' ?> data-tipo-servicio>
             <span><?= icon($t === 'Billetera' ? 'wallet' : ($t === 'Otro' ? 'grid' : 'printer')) ?><b><?= e($t) ?></b>
-              <small><?= $t === 'Billetera' ? 'Nequi, Daviplata, bancos, recargas… su valor se calcula por tarifa' : ($t === 'Otro' ? 'Un servicio diferente de billetera o papelería, con precio fijo' : 'Fotocopias, impresiones y escáner con precio fijo') ?></small></span>
+              <small><?= $t === 'Billetera' ? 'Nequi, Daviplata, bancos, recargas… su valor se calcula por tarifa' : ($t === 'Otro' ? 'Un servicio diferente de billetera o papelería; el precio es opcional' : 'Fotocopias, impresiones y escáner con precio fijo') ?></small></span>
           </label>
         <?php endforeach; ?>
       </div>
@@ -45,7 +45,7 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
     </div>
 
     <label class="campo<?= err_clase($errores, 'precio_unitario') ?>" data-precio-papeleria>
-      <span>Precio unitario (COP) *</span>
+      <span>Precio unitario (COP) <i class="marca-precio" data-precio-obligatorio<?= $form['tipo'] === 'Otro' ? ' hidden' : '' ?>>*</i><small class="etq-ayuda" data-precio-opcional<?= $form['tipo'] === 'Otro' ? '' : ' hidden' ?>>· opcional</small></span>
       <span class="con-prefijo"><b>$</b><input type="text" name="precio_unitario" value="<?= e($precio) ?>" inputmode="numeric" maxlength="13" data-dinero></span>
       <?= err_msg($errores, 'precio_unitario') ?>
     </label>
@@ -75,7 +75,8 @@ $precio = is_numeric($form['precio_unitario']) ? numero($form['precio_unitario']
       <tr><td>$600.000 – $799.999</td><td class="num">$2.000</td></tr>
       <tr><td>$800.000 – $1.000.000</td><td class="num">$3.000</td></tr>
     </table>
-    <p>Los de <b class="t-rojo">Papelería</b> y los de tipo <b>Otro</b> usan el precio unitario definido aquí en cada venta (Servicios › Otros servicios).</p>
+    <p>Los de <b class="t-rojo">Papelería</b> usan el precio unitario definido aquí en cada venta (Servicios › Otros servicios).</p>
+    <p>En los de tipo <b>Otro</b> el precio es opcional: el valor unitario se digita en cada registro.</p>
     <p class="suave">El código se asigna automáticamente y no se puede modificar.</p>
   </aside>
   <?php endif; ?>

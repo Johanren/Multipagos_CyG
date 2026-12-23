@@ -580,6 +580,9 @@ require __DIR__ . '/integracion_ciclo1_sprint2.inc.php';
 // ============================================================ ciclo de pruebas 2 del Sprint 2 (17/12/2026)
 require __DIR__ . '/integracion_ciclo2_sprint2.inc.php';
 
+// ============================================================ ciclo de pruebas 3 del Sprint 2 (22/12/2026)
+require __DIR__ . '/integracion_ciclo3_sprint2.inc.php';
+
 // ============================================================ consola
 Prueba::grupo('Consola del propietario');
 $consola = $nuevo();

@@ -20,23 +20,27 @@ $ambitoClave = isset($ambitoClave) ? $ambitoClave : 'app';
     <?= Csrf::field() ?>
     <label class="campo<?= isset($errores['actual']) ? ' con-error' : '' ?>">
       <span>Contraseña actual <?= $forzado ? '(temporal)' : '' ?> *</span>
-      <input type="password" name="actual" maxlength="128" autocomplete="current-password" required>
+      <span class="con-boton"><input type="password" name="actual" maxlength="128" autocomplete="current-password" required>
+        <button type="button" class="ver-clave" data-ver-clave aria-label="Mostrar contraseña" title="Mostrar contraseña"><?= icon('eye') ?></button></span>
       <?php if (isset($errores['actual'])): ?><small class="error-campo"><?= e($errores['actual']) ?></small><?php endif; ?>
     </label>
     <label class="campo<?= isset($errores['nueva']) ? ' con-error' : '' ?>">
       <span>Nueva contraseña *</span>
-      <input type="password" name="nueva" maxlength="128" autocomplete="new-password" required data-medidor>
+      <span class="con-boton"><input type="password" name="nueva" maxlength="128" autocomplete="new-password" required data-medidor data-clave-nueva>
+        <button type="button" class="ver-clave" data-ver-clave aria-label="Mostrar contraseña" title="Mostrar contraseña"><?= icon('eye') ?></button></span>
       <span class="medidor" data-medidor-barra><i></i></span>
       <?php if (isset($errores['nueva'])): ?><small class="error-campo"><?= e($errores['nueva']) ?></small><?php endif; ?>
     </label>
     <label class="campo<?= isset($errores['confirma']) ? ' con-error' : '' ?>">
       <span>Confirmar nueva contraseña *</span>
-      <input type="password" name="confirma" maxlength="128" autocomplete="new-password" required>
+      <span class="con-boton"><input type="password" name="confirma" maxlength="128" autocomplete="new-password" required data-clave-confirma>
+        <button type="button" class="ver-clave" data-ver-clave aria-label="Mostrar contraseña" title="Mostrar contraseña"><?= icon('eye') ?></button></span>
       <?php if (isset($errores['confirma'])): ?><small class="error-campo"><?= e($errores['confirma']) ?></small><?php endif; ?>
     </label>
-    <ul class="reglas">
-      <li>Mínimo <?= e($minimo) ?> caracteres</li>
-      <li>Mayúsculas, minúsculas y números<?= $ambitoClave === 'consola' ? ' y un símbolo' : '' ?></li>
+    <ul class="reglas" data-reglas-clave data-minimo="<?= (int) $minimo ?>" data-simbolo="<?= $ambitoClave === 'consola' ? 1 : 0 ?>">
+      <li data-regla="largo">Mínimo <?= e($minimo) ?> caracteres</li>
+      <li data-regla="mezcla">Mayúsculas, minúsculas y números<?= $ambitoClave === 'consola' ? ' y un símbolo' : '' ?></li>
+      <li data-regla="igual">Las dos contraseñas nuevas coinciden</li>
       <li>Sin su nombre de usuario ni palabras comunes</li>
     </ul>
     <button class="btn btn-primario btn-bloque" type="submit"><?= icon('check') ?>Guardar contraseña</button>

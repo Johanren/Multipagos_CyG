@@ -767,6 +767,11 @@
       var actTipo = function () {
         var sel = radiosTipo.filter(function (r) { return r.checked; })[0];
         bloquePrecio.hidden = !sel || sel.value === 'Billetera';
+        // El precio solo es obligatorio en Papelería; en «Otro» es opcional (ciclo de pruebas 3, 22/12/2026)
+        var oblig = $('[data-precio-obligatorio]', bloquePrecio), opc = $('[data-precio-opcional]', bloquePrecio);
+        var opcional = !!sel && sel.value === 'Otro';
+        if (oblig) { oblig.hidden = opcional; }
+        if (opc) { opc.hidden = !opcional; }
       };
       radiosTipo.forEach(function (r) { r.addEventListener('change', actTipo); });
       actTipo();
@@ -802,12 +807,33 @@
       if (!una(b, 'Ver')) { return; }
       b.addEventListener('click', function () {
         var inp = b.parentNode.querySelector('input'), ver = inp.type === 'password';
+        var txt = ver ? 'Ocultar contraseña' : 'Mostrar contraseña';
         inp.type = ver ? 'text' : 'password';
-        b.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        b.setAttribute('aria-label', txt);
+        b.title = txt;
+        b.classList.toggle('viendo', ver);
       });
     });
+    // Parámetros de la contraseña: cada regla se marca al cumplirse, mientras se escribe
+    $$('[data-reglas-clave]', ctx).forEach(function (ul) {
+      if (!una(ul, 'Reg')) { return; }
+      var f = ul.closest('form'), nueva = $('[data-clave-nueva]', f), confirma = $('[data-clave-confirma]', f);
+      if (!nueva || !confirma) { return; }
+      var revisar = function () {
+        var v = nueva.value, ok = {
+          largo: v.length >= parseInt(ul.getAttribute('data-minimo'), 10),
+          mezcla: /[a-záéíóúñ]/.test(v) && /[A-ZÁÉÍÓÚÑ]/.test(v) && /[0-9]/.test(v)
+            && (ul.getAttribute('data-simbolo') !== '1' || /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/.test(v)),
+          igual: v !== '' && v === confirma.value
+        };
+        $$('[data-regla]', ul).forEach(function (li) { li.classList.toggle('cumple', ok[li.getAttribute('data-regla')]); });
+      };
+      nueva.addEventListener('input', revisar);
+      confirma.addEventListener('input', revisar);
+      revisar();
+    });
     $$('[data-medidor]', ctx).forEach(function (inp) {
-      var barra = inp.parentNode.querySelector('[data-medidor-barra]');
+      var barra = inp.closest('.campo').querySelector('[data-medidor-barra]');
       if (!barra || !una(inp, 'Med')) { return; }
       inp.addEventListener('input', function () {
         var v = inp.value, n = 0;

@@ -1,6 +1,6 @@
-"""Documentos del Sprint 2 adelantados frente al cronograma (18/12/2026):
-  1. Informe de re-pruebas y regresión de los ciclos de pruebas 1 y 2 de El Contratante
-     (5. Pruebas unitarias/Sprint 2), con los resultados reales de la ejecución del 18/12/2026.
+"""Documentos del Sprint 2 adelantados frente al cronograma (22/12/2026):
+  1. Informe de re-pruebas y regresión de los ciclos de pruebas 1, 2 y 3 de El Contratante
+     (5. Pruebas unitarias/Sprint 2), con los resultados reales de la ejecución del 22/12/2026.
   2. Informe de cumplimiento de las actividades 15 a 19 del cronograma (2. Cronograma).
   python tests/informes/generar_seguimiento_s2.py
 """
@@ -11,9 +11,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from actas_util import Plantilla, RAIZ
 
-FECHA, FECHA_TXT = '18/12/2026', '18 de diciembre de 2026'
-EV = os.path.join(RAIZ, '5. Pruebas unitarias', 'Sprint 2', 'evidencias', 'regresion_ciclos_18122026')
-REGRESION = os.path.join(RAIZ, '5. Pruebas unitarias', 'Sprint 2', 'Informe_Regresion_Ciclos_1_y_2_Sprint2_Multipagos_CyG.docx')
+FECHA, FECHA_TXT = '22/12/2026', '22 de diciembre de 2026'
+EV = os.path.join(RAIZ, '5. Pruebas unitarias', 'Sprint 2', 'evidencias', 'regresion_ciclo3_22122026')
+REGRESION = os.path.join(RAIZ, '5. Pruebas unitarias', 'Sprint 2', 'Informe_Regresion_Ciclos_1_a_3_Sprint2_Multipagos_CyG.docx')
 INFORME = os.path.join(RAIZ, '2. Cronograma', 'Informe_Cumplimiento_Actividades_15_a_19_Sprint2_Multipagos_CyG.docx')
 
 U = json.load(open(os.path.join(EV, '01_unitarias.json'), encoding='utf-8'))
@@ -32,17 +32,17 @@ def res(ids):
 
 # ------------------------------------------------------------------ 1. informe de re-pruebas y regresión
 d = Plantilla()
-d.titulo('INFORME DE RE-PRUEBAS Y REGRESIÓN – CICLOS DE PRUEBAS 1 Y 2', 'Sprint 2 · Sistema de Gestión Operativa – Multipagos C&G')
+d.titulo('INFORME DE RE-PRUEBAS Y REGRESIÓN – CICLOS DE PRUEBAS 1, 2 Y 3', 'Sprint 2 · Sistema de Gestión Operativa – Multipagos C&G')
 d.datos([
-    ('Origen', 'Ciclo de pruebas 1 de El Contratante (14/12/2026, 8 puntos) y ciclo de pruebas 2 (17/12/2026, 9 puntos)'),
+    ('Origen', 'Ciclo de pruebas 1 de El Contratante (14/12/2026, 8 puntos), ciclo 2 (17/12/2026, 9 puntos) y ciclo 3 (22/12/2026, 3 puntos)'),
     ('Fecha de ejecución', FECHA + ' · ambiente DEV (servidor local del contratista)'),
     ('Resultado', 'Pruebas unitarias: %s aprobadas · Integración y seguridad: %s aprobadas · Concurrencia de ventas: %s'
      % (RES_U, RES_I, 'cumple' if CONC_OK else 'no cumple')),
-    ('Evidencias', '5. Pruebas unitarias/Sprint 2/evidencias/regresion_ciclos_18122026 (00_entorno, 01_unitarias, 02_integracion, 03_concurrencia_ventas, 04_limpieza)'),
+    ('Evidencias', '5. Pruebas unitarias/Sprint 2/evidencias/regresion_ciclo3_22122026 (00_entorno, 01_unitarias, 02_integracion, 03_concurrencia_ventas, 04_limpieza)'),
     ('Elaboró', 'Jogan Felipe Rengifo Solarte – El Contratista'),
 ])
 d.h('1. Objeto')
-d.p('Dejar constancia de las pruebas que se agregaron por cada punto reportado por El Contratante en los ciclos de pruebas 1 y 2 del Sprint 2, '
+d.p('Dejar constancia de las pruebas que se agregaron por cada punto reportado por El Contratante en los ciclos de pruebas 1, 2 y 3 del Sprint 2, '
     'y de la regresión completa (todas las pruebas de los Sprints 1, 2 y 3) ejecutada después de las correcciones.')
 d.h('2. Resultado de la regresión completa')
 d.tabla([3600, 1900, 1900, 1955], ['Conjunto', 'Pruebas', 'Aprobadas', 'Fallidas'], [
@@ -66,11 +66,14 @@ d.tabla([700, 4300, 2700, 1655], ['Ciclo', 'Punto reportado', 'Pruebas', 'Result
     ['2', 'Productos 1: anular una venta (las unidades vuelven al inventario)', 'PI-C2-05', res(['PI-C2-05'])],
     ['2', 'Inventario 1: editar o anular un movimiento (solo Administrador)', 'PI-C2-06', res(['PI-C2-06'])],
     ['2', 'Inventario 2: botón Salida / ajuste en Existencias', 'PI-C2-06', res(['PI-C2-06'])],
+    ['3', '1: el precio unitario de «Otro» ya no muestra el asterisco de obligatorio', 'PI-C3-01', res(['PI-C3-01'])],
+    ['3', '2: ícono claro para anular (y habilitar) en todos los módulos', 'PI-C3-02', res(['PI-C3-02'])],
+    ['3', '3: ver la contraseña que se escribe y los parámetros que cumple', 'PI-C3-03', res(['PI-C3-03'])],
 ])
 d.h('4. Detalle de las pruebas nuevas')
 d.tabla([1300, 6300, 1755], ['Prueba', 'Qué verifica', 'Resultado'],
         [[c, CASOS[c]['caso'], 'Aprobada' if CASOS[c]['ok'] else 'Fallida']
-         for c in sorted(CASOS) if c.startswith(('PU-CP', 'PI-CP', 'PI-C2'))])
+         for c in sorted(CASOS) if c.startswith(('PU-CP', 'PI-CP', 'PI-C2', 'PI-C3'))])
 d.h('5. Controles que se mantienen')
 d.vinetas([
     'Los registros no se eliminan: editar y anular solo los puede hacer el rol Administrador, con motivo obligatorio que queda en la bitácora.',
@@ -81,6 +84,12 @@ d.vinetas([
 ])
 d.h('6. Firmas')
 d.firmas(FECHA)
+# El Contratante aún no firma: su fecha queda en blanco
+for p in d.doc.tables[-1].rows[0].cells[0].paragraphs:
+    if FECHA in p.text:
+        p.runs[0].text = p.text.replace(FECHA, '____/____/202__')
+        for r in p.runs[1:]:
+            r._r.getparent().remove(r._r)
 d.guardar(REGRESION)
 
 # ------------------------------------------------------------------ 2. informe de cumplimiento de las actividades 15 a 19
@@ -92,7 +101,7 @@ c.datos([
     ('Actividades revisadas (Anexo 2)', '15. Transacciones financieras y tarifas · 16. Otros servicios · 17. Venta de artículos integrada con inventario · '
                                         '18. Inventario: entradas, salidas, ajustes y alertas · 19. Pruebas unitarias del Sprint 2 y DEMO'),
     ('Fechas del cronograma', 'Desarrollo del 14/12 al 28/12/2026 · Pruebas unitarias y DEMO 29 y 30/12/2026'),
-    ('Estado frente al cronograma', 'Adelantado: el desarrollo y las correcciones de dos ciclos de pruebas de El Contratante están terminados al ' + FECHA),
+    ('Estado frente al cronograma', 'Adelantado: el desarrollo y las correcciones de tres ciclos de pruebas de El Contratante están terminados al ' + FECHA),
     ('Pruebas ejecutadas', FECHA + ': %s pruebas unitarias y %s de integración y seguridad aprobadas' % (RES_U, RES_I)),
     ('Fecha del informe', FECHA_TXT),
     ('Elaboró', 'Jogan Felipe Rengifo Solarte – El Contratista'),
@@ -138,17 +147,17 @@ c.tabla(ANCHOS, CAB, [
 c.h('6. Actividad 19 – Pruebas unitarias del Sprint 2 y DEMO')
 c.tabla([3500, 2700, 3155], ['Entregable', 'Estado', 'Ubicación'], [
     ['Informe de pruebas unitarias PU-01 del Sprint 2 (v1 y v2) e historial', 'Entregado', 'Repositorio · 5. Pruebas unitarias/Sprint 2'],
-    ['Informe de re-pruebas y regresión de los ciclos 1 y 2', 'Entregado', 'Repositorio · 5. Pruebas unitarias/Sprint 2'],
-    ['Informe de pruebas QA-01 del Sprint 2 (avance y v2) e historial', 'Entregado', 'Repositorio · 6. Pruebas QAs/Sprint 2'],
-    ['Formato UAT-01 del Sprint 2 con la matriz de incidencias de los ciclos 1 y 2', 'Entregado', 'Repositorio · 7. Pruebas UAT/Sprint 2'],
+    ['Informe de re-pruebas y regresión de los ciclos 1, 2 y 3', 'Entregado', 'Repositorio · 5. Pruebas unitarias/Sprint 2'],
+    ['Informe de pruebas QA-01 del Sprint 2 (avance y v2), re-prueba de los ciclos 1 a 3 e historial', 'Entregado', 'Repositorio · 6. Pruebas QAs/Sprint 2'],
+    ['Formato UAT-01 del Sprint 2 con la matriz de incidencias de los ciclos 1, 2 y 3', 'Entregado', 'Repositorio · 7. Pruebas UAT/Sprint 2'],
     ['DEMO del Sprint 2 con El Contratante', 'Pendiente', 'Por agendar'],
 ])
 c.h('7. Próximos pasos del cronograma')
 c.vinetas([
-    '20. Despliegue del Sprint 2 en UAT (cronograma: 31/12/2026): se puede adelantar en cuanto El Contratante lo apruebe; incluye ejecutar el script 11 de la base de datos desde la consola.',
-    '21 y 22. Recorrido UAT del Sprint 2 y corrección de incidencias (cronograma: 04 al 06/01/2027): los ciclos 1 y 2 ya cubrieron buena parte; '
-    'las incidencias del ciclo 2 quedan corregidas y pendientes de verificación de El Contratante.',
-    '23. Acta de entrega y aprobación del Sprint 2 (cronograma: 07/01/2027): se deja el borrador del Acta 005 para revisión.',
+    '20. Despliegue del Sprint 2 en UAT (cronograma: 31/12/2026): adelantado; falta subir a UAT las correcciones del ciclo 3 (no cambian la base de datos).',
+    '21 y 22. Recorrido UAT del Sprint 2 y corrección de incidencias (cronograma: 04 al 06/01/2027): adelantados con los ciclos 1, 2 y 3; '
+    'las 3 incidencias del ciclo 3 quedan corregidas y pendientes de verificación de El Contratante.',
+    '23. Acta de entrega y aprobación del Sprint 2 (cronograma: 07/01/2027): Acta 005, con fecha 23/12/2026.',
     '24. Despliegue del Sprint 2 a producción (cronograma: 08/01/2027), una vez firmada el acta.',
 ])
 c.guardar(INFORME)

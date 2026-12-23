@@ -319,6 +319,7 @@ function icon($nombre, $clase = 'ico')
         'alert'   => '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/>',
         'check'   => '<path d="m5 12 5 5L20 7"/>',
         'x'       => '<path d="M6 6l12 12M18 6 6 18"/>',
+        'ban'     => '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
         'power'   => '<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>',
         'lock'    => '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
         'unlock'  => '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 7.7-1.5"/>',

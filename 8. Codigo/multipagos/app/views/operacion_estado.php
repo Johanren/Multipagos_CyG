@@ -19,7 +19,7 @@ $anular = (int) $estado === 1;
       <textarea name="motivo" rows="2" maxlength="300" required data-contador placeholder="<?= $anular ? 'Ej. El cajero lo registró por equivocación' : 'Ej. Se anuló por error' ?>"><?= e($motivo) ?></textarea>
       <?= err_msg($errores, 'motivo') ?><?= err_msg($errores, 'estado') ?></label>
     <div class="form-botones">
-      <button class="btn <?= $anular ? 'btn-primario' : 'btn-exito-solido' ?>" type="submit"><?= icon('power') ?><?= $anular ? 'Anular' : 'Habilitar' ?></button>
+      <button class="btn <?= $anular ? 'btn-primario' : 'btn-exito-solido' ?>" type="submit"><?= icon($anular ? 'ban' : 'refresh') ?><?= $anular ? 'Anular' : 'Habilitar' ?></button>
       <a class="btn btn-suave" data-cancelar href="<?= e($volver) ?>">Cancelar</a>
     </div>
     <p class="suave">El registro no se elimina: queda en el historial marcado como anulado, deja de sumar en los totales, reportes, arqueo y PYG, y la acción queda en la bitácora con su motivo.</p>
