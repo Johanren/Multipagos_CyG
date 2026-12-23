@@ -112,7 +112,7 @@ c.tabla([1100, 4300, 1900, 2055], ['Actividad', 'Entregable del cronograma', 'Es
     ['16', 'Otros servicios RF-SER-OTR-01 a 05', 'Cumple', '—'],
     ['17', 'Venta de artículos RF-PRO-VTA-01 a 05', 'Cumple', '—'],
     ['18', 'Inventario RF-INV-ENT / RF-INV-SAL', 'Cumple', '—'],
-    ['19', 'Informe de pruebas unitarias del Sprint 2 y DEMO', 'Cumple parcialmente', 'DEMO con El Contratante'],
+    ['19', 'Informe de pruebas unitarias del Sprint 2 y DEMO', 'Cumple', '—'],
 ])
 c.h('2. Actividad 15 – Transacciones financieras y tarifas')
 c.tabla(ANCHOS, CAB, [
@@ -150,7 +150,7 @@ c.tabla([3500, 2700, 3155], ['Entregable', 'Estado', 'Ubicación'], [
     ['Informe de re-pruebas y regresión de los ciclos 1, 2 y 3', 'Entregado', 'Repositorio · 5. Pruebas unitarias/Sprint 2'],
     ['Informe de pruebas QA-01 del Sprint 2 (avance y v2), re-prueba de los ciclos 1 a 3 e historial', 'Entregado', 'Repositorio · 6. Pruebas QAs/Sprint 2'],
     ['Formato UAT-01 del Sprint 2 con la matriz de incidencias de los ciclos 1, 2 y 3', 'Entregado', 'Repositorio · 7. Pruebas UAT/Sprint 2'],
-    ['DEMO del Sprint 2 con El Contratante', 'Pendiente', 'Por agendar'],
+    ['DEMO del Sprint 2 con El Contratante', 'Realizada', 'Grabación por publicar en la página «Sprint 2» del repositorio'],
 ])
 c.h('7. Próximos pasos del cronograma')
 c.vinetas([
