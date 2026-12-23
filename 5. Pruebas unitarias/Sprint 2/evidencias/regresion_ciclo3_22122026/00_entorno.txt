@@ -1,0 +1,5 @@
+RE-EJECUCIÓN DE PRUEBAS · SPRINT 2 · CICLO DE PRUEBAS 3 DE EL CONTRATANTE · Multipagos C&G
+Fecha: 22/12/2026 20:23:06 -0500
+Equipo: PHP 7.4.33 Windows NT 10.0
+Base de datos: 10.4.27-MariaDB
+Servidor web: Server version: Apache/2.4.54 (Win64)

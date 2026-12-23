@@ -1,0 +1,6 @@
+
+CONCURRENCIA DE INVENTARIO · 24 cajas vendiendo el mismo artículo (15 intentos c/u) + 6 procesos registrando entradas (5 c/u) · 2.1 s
+Stock inicial: 200 · intentos de venta: 360 · ventas confirmadas: 230 · rechazadas por falta de stock: 130
+Entradas confirmadas: 30 de 30 · stock final: 0 (esperado 0) · stock mínimo alcanzado: 0
+Ventas en base: 230 · salidas de venta: 230 · entradas en base: 30 · kárdex encadenado: sí · errores técnicos: 0
+CUMPLE: nunca hay stock negativo, no se vende más de lo disponible, cada venta tiene su salida y el kárdex cuadra

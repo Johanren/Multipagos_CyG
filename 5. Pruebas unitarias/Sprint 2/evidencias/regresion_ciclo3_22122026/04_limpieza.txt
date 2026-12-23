@@ -1,0 +1,2 @@
+Pruebas QA retiradas → transacciones: 17 · otros servicios: 3 · ventas: 6 · movimientos: 20 · arqueos: 7 · gastos: 2 · productos QAP: 5 · servicios QA: 2
+Protección de registros (triggers): activa
